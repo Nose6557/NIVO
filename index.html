@@ -119,15 +119,19 @@
   </div>
 </section>
 
-<!-- ЕКРАН: головна -->
-<section id="screen-home" class="screen">
-  <header class="topbar">
-      <div class="brand-sm">
+<!-- Спільна шапка: головна й розділи (список теорії). Деталі мають власну панель. -->
+<header class="topbar" id="app-topbar" hidden>
+      <div class="topbar-left">
+        <button class="icon-btn" id="btn-topbar-back" type="button" aria-label="На головну" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="brand-sm">
         <svg class="mark-glyph" viewBox="0 0 512 512" role="img" aria-hidden="true">
           <rect class="logo-bar logo-bar-1" x="99" y="270" width="86" height="143" rx="18" fill="#ffcc00"/>
           <rect class="logo-bar logo-bar-2" x="213" y="200" width="86" height="213" rx="18" fill="#00c0e8"/>
           <rect class="logo-bar logo-bar-3" x="327" y="130" width="86" height="283" rx="18" fill="#6155f5"/>
         </svg> NIVO</div>
+      </div>
       <div class="topbar-right">
         <div class="avatar-menu">
           <button class="avatar-btn" id="avatar-btn" aria-haspopup="true" aria-expanded="false">
@@ -159,7 +163,10 @@
           </div>
         </div>
       </div>
-    </header>
+</header>
+
+<!-- ЕКРАН: головна -->
+<section id="screen-home" class="screen">
   <div class="shell">
       <div class="hero">
         <p class="eyebrow">NIVO</p>
@@ -227,7 +234,6 @@
 <!-- ЕКРАН: бібліотека теорії -->
 <section id="screen-theory-list" class="screen">
   <div class="shell narrow th-lib">
-    <button class="back-btn" id="btn-theory-list-back" type="button">← На головну</button>
     <h1>Теорія</h1>
     <p class="note dim">Обери тему — прочитай коротке пояснення й одразу потренуйся.</p>
     <button type="button" class="th-weak-btn" id="th-weak" aria-pressed="false" hidden></button>
@@ -238,15 +244,39 @@
 
 <!-- ЕКРАН: картка теорії -->
 <section id="screen-theory" class="screen">
+  <div class="appbar" id="th-appbar">
+    <button class="icon-btn" id="btn-theory-back" type="button" aria-label="Назад">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <p class="appbar-title" id="th-bar-title" aria-hidden="true"></p>
+    <span class="icon-btn-spacer"></span>
+  </div>
   <div class="shell narrow theory-screen">
-    <button class="back-btn" id="btn-theory-back" type="button">← Назад</button>
     <div id="th-card"></div>
-    <div class="theory-actions">
-      <button class="btn primary" id="btn-theory-practice">Вправи з теми</button>
-      <p class="note dim" id="th-practice-note">Відповіді у вправах не змінюють рівень, але помилки потраплять у слабкі місця.</p>
-    </div>
+    <p class="note dim th-practice-note" id="th-practice-note">Відповіді у вправах не змінюють рівень, але помилки потраплять у слабкі місця.</p>
+  </div>
+  <div class="cta-bar" id="th-cta">
+    <button class="btn primary" id="btn-theory-practice">Вправи з теми</button>
   </div>
 </section>
+
+<!-- Шторка теорії поверх питання: відкривається з пояснення після відповіді -->
+<div class="sheet" id="th-sheet" hidden>
+  <div class="sheet-backdrop" id="th-sheet-backdrop"></div>
+  <div class="sheet-panel" id="th-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="th-sheet-title">
+    <div class="sheet-head" id="th-sheet-head">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <p class="sheet-title" id="th-sheet-title"></p>
+      <button class="icon-btn" id="th-sheet-close" type="button" aria-label="Закрити теорію">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="th-sheet-body"></div>
+    <div class="sheet-foot">
+      <button class="btn primary" id="th-sheet-back" type="button">Повернутися до питання</button>
+    </div>
+  </div>
+</div>
 
 <!-- ЕКРАН: підсумок -->
 <section id="screen-result" class="screen">

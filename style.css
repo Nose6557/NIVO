@@ -285,6 +285,9 @@ h1,h2,h3{font-family:'Unbounded',sans-serif; font-weight:700; letter-spacing:-.0
    щоб значок оптично врівноважився з написом. */
 .brand-sm .mark-glyph{width:32px; height:32px; margin-right:4px; transform:translateY(-1px)}
 .topbar-right{display:flex; align-items:center; gap:16px}
+.topbar[hidden]{display:none}
+.topbar-left{display:flex; align-items:center; gap:4px}
+.topbar-left .icon-btn{margin-left:-10px}
 .who{font-family:'IBM Plex Sans',sans-serif; font-size:14px; color:var(--text-muted); word-break:break-all}
 
 /* ——— аватар і дропдаун ——— */
@@ -338,14 +341,14 @@ h1,h2,h3{font-family:'Unbounded',sans-serif; font-weight:700; letter-spacing:-.0
 
 @media (prefers-reduced-motion:reduce){
   .avatar-dropdown:not([hidden]),
-  body:has(#avatar-dropdown:not([hidden])) #screen-home::after{animation:none}
+  body:has(#avatar-dropdown:not([hidden])) .screen.active::after{animation:none}
 }
 
 /* Затемнення контенту, поки відкрите меню аватара (як у модалок).
-   Оверлей — псевдоелемент #screen-home (z-index:1, свій контекст накладання):
+   Оверлей — псевдоелемент активного екрана (z-index:1, свій контекст накладання):
    z-index:5 кладе його над контентом .shell, але під .topbar (z-index:10),
    тож шапка з аватаром і дропдаун лишаються поверх затемнення. */
-body:has(#avatar-dropdown:not([hidden])) #screen-home::after{
+body:has(#avatar-dropdown:not([hidden])) .screen.active::after{
   content:"";
   position:fixed; inset:0; z-index:5;
   background:rgba(0,0,0,.5);
@@ -508,7 +511,7 @@ body:has(#avatar-dropdown:not([hidden])) #screen-home::after{
   .shell{padding:24px 16px 48px}
   .card{padding:24px}
   #screen-home .shell{padding-left:24px; padding-right:24px}
-  #screen-home .topbar{padding-left:24px; padding-right:24px}
+  .topbar{padding-left:24px; padding-right:24px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -728,12 +731,60 @@ body:has(#avatar-dropdown:not([hidden])) #screen-home::after{
 .theory-link{display:inline-block; width:auto; margin-top:12px; text-align:left; color:var(--green-fg);
   text-decoration:none; min-height:44px}
 .theory-link:hover{color:var(--text)}
-.back-btn{display:inline-flex; align-items:center; min-height:44px; font-size:14px; color:var(--text-muted);
-  text-decoration:none; margin-bottom:8px}
-.back-btn:hover{color:var(--text)}
-.theory-screen .theory{margin-bottom:24px}
-.theory-actions{display:flex; flex-direction:column; gap:12px; margin-bottom:24px}
-.theory-actions .note{text-align:center; font-size:13px}
+/* Кругла кнопка-іконка: «назад», «закрити». Ціль 44×44, як у решти кнопок. */
+.icon-btn{display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; width:44px; height:44px;
+  border-radius:50%; border:0; background:transparent; color:var(--text); cursor:pointer; padding:0}
+.icon-btn svg{width:24px; height:24px}
+.icon-btn:hover{background:var(--surface)}
+.icon-btn:focus-visible{outline:2px solid var(--text); outline-offset:2px}
+.icon-btn[hidden]{display:none}
+.icon-btn-spacer{width:44px; flex-shrink:0}
+
+/* Панель картки: завжди нагорі. Назва проявляється, коли великий заголовок
+   картки сховався під час прокрутки (IntersectionObserver у app.js). */
+.appbar{position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:4px; padding:6px 8px;
+  background:color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter:blur(20px) saturate(180%); -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid transparent; transition:border-color .2s}
+.appbar.scrolled{border-bottom-color:var(--border)}
+.appbar-title{flex:1; min-width:0; text-align:center; font-weight:600; font-size:16px; color:#fff;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; opacity:0; transform:translateY(4px);
+  transition:opacity .2s, transform .2s}
+.appbar.scrolled .appbar-title{opacity:1; transform:none}
+.theory-screen{padding-top:8px; padding-bottom:120px}
+.theory-screen .theory{margin-bottom:16px}
+.th-practice-note{text-align:center; font-size:13px}
+.th-practice-note[hidden]{display:none}
+
+/* Головна дія — внизу, під великим пальцем */
+.cta-bar{position:fixed; left:0; right:0; bottom:0; z-index:10;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top, var(--bg) 70%, transparent)}
+.cta-bar .btn{display:block; width:100%; max-width:628px; margin:0 auto}
+.cta-bar[hidden]{display:none}
+
+/* Шторка теорії поверх питання */
+.sheet{position:fixed; inset:0; z-index:50}
+.sheet[hidden]{display:none}
+.sheet-backdrop{position:absolute; inset:0; background:rgba(0,0,0,.6); animation:sheet-fade .22s ease}
+.sheet-panel{position:absolute; left:0; right:0; bottom:0; max-width:680px; margin:0 auto; max-height:92vh;
+  max-height:92dvh; display:flex; flex-direction:column; background:var(--bg); border:1px solid var(--border);
+  border-bottom:0; border-radius:28px 28px 0 0; animation:sheet-up .28s cubic-bezier(.2,.8,.2,1);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.sheet-panel.dragging{transition:none}
+.sheet-head{position:relative; display:flex; align-items:center; gap:8px; padding:14px 8px 0 20px;
+  touch-action:none; cursor:grab}
+.sheet-grabber{position:absolute; top:6px; left:50%; width:40px; height:5px; margin-left:-20px;
+  border-radius:99px; background:var(--border)}
+/* Назва картки вже є великим заголовком у тілі шторки — тут лише для читачів екрана */
+.sheet-title{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.sheet-head .icon-btn{margin-left:auto}
+.sheet-body{flex:1; overflow-y:auto; overscroll-behavior:contain; padding:4px 16px 16px}
+.sheet-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--border)}
+.sheet-foot .btn{width:100%}
+body.sheet-open{overflow:hidden}
+@keyframes sheet-up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes sheet-fade{from{opacity:0}to{opacity:1}}
 
 .th-home{max-width:640px; margin:0 auto 24px; text-align:center}
 .th-home .th-chips{justify-content:center}

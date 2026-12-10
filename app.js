@@ -82,11 +82,19 @@ function mapAuthError(err) {
 }
 
 /* ---------- навігація між екранами ---------- */
-function show(name) {
+/* Спільна шапка видна на розділах (головна, список теорії). Деталі (картка) мають
+   власну компактну панель, гра й онбординг — без шапки. */
+const TOPBAR_SCREENS = new Set(["home", "theory-list"]);
+
+function show(name, { scroll = 0 } = {}) {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
   $("screen-" + name).classList.add("active");
-  window.scrollTo(0, 0);
+  currentScreen = name;
+  $("app-topbar").hidden = !TOPBAR_SCREENS.has(name);
+  $("btn-topbar-back").hidden = name === "home";
+  window.scrollTo(0, scroll);
 }
+let currentScreen = "auth";
 
 /* ---------- завантаження питань ---------- */
 /* Питання, яке не можна пройти, краще пропустити, ніж показати гравцеві.
@@ -224,9 +232,62 @@ function track(name, data) {
 let theoryFrom = "home";
 let theoryCard = null;
 
+/* ---------- навігація теорії й системне «назад» ----------
+   Кожен крок у теорії пишемо в історію браузера, тож свайп «назад» на iPhone
+   і кнопка «назад» на Android повертають на крок, а не закривають застосунок.
+   navBase — звідки зайшли в теорію (головна або підсумок): туди веде останній крок. */
+let navBase = "home";
+// Прокрутку відновлюємо самі (список тем), інакше браузер стрибає на стару позицію.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+let navDepth = 0;
+let listScroll = 0;
+
+function navPush(state) {
+  history.pushState({ nivo: state }, "");
+  navDepth++;
+}
+
+/* Виходячи з теорії не через «назад» (почали вправи), прибираємо її кроки з історії,
+   інакше пізніше «назад» відкрив би стару картку. */
+let navUnwinding = false;
+function navReset() {
+  if (!navDepth) return;
+  navUnwinding = true;
+  history.go(-navDepth);
+  navDepth = 0;
+}
+
+// Кнопки «назад» у застосунку роблять те саме, що й системне «назад»
+function navBack(fallback) {
+  if (navDepth > 0) history.back();
+  else fallback();
+}
+
+window.addEventListener("popstate", e => {
+  if (navUnwinding) { navUnwinding = false; return; }
+  navDepth = Math.max(0, navDepth - 1);
+  const st = e.state && e.state.nivo;
+  if (sheetOpen) { closeSheet({ fromHistory: true }); return; }
+  // Поза теорією системне «назад» нічого не робить: так випадково не загубиш сесію.
+  if (currentScreen !== "theory" && currentScreen !== "theory-list") return;
+  if (st && st.screen === "theory-list") { show("theory-list", { scroll: listScroll }); return; }
+  if (st && st.screen === "theory") { renderTheoryScreen(st.id, st.from); return; }
+  if (navBase === "result") show("result");
+  else renderHome().then(() => show("home"));
+});
+
 function openTheory(id, from) {
+  if (!THEORY.some(c => c.id === id)) return;
+  // Із питання — шторка поверх гри, а не окрема сторінка
+  if (from === "play") { openSheet(id); return; }
+  if (from === "list") listScroll = window.scrollY;
+  else navBase = from;
+  navPush({ screen: "theory", id, from });
+  renderTheoryScreen(id, from);
+}
+
+function renderTheoryScreen(id, from) {
   const card = THEORY.find(c => c.id === id);
-  if (!card) return;
   theoryCard = card;
   theoryFrom = from;
   const box = $("th-card");
@@ -236,25 +297,101 @@ function openTheory(id, from) {
     levels: cardLevels(card),
     eyebrow: "Теорія · " + (CAT_UA[card.category] || card.category)
   }));
-  const back = { play: "← Повернутися до питання", list: "← Усі теми", result: "← До підсумку", home: "← На головну" };
-  $("btn-theory-back").textContent = back[from] || "← Назад";
-  // Посеред сесії вправи не пропонуємо: вони б перервали поточну сесію.
+  $("th-bar-title").textContent = card.title;
+  const label = { list: "До списку тем", result: "До підсумку", home: "На головну" };
+  $("btn-theory-back").setAttribute("aria-label", label[from] || "Назад");
   const n = Math.min(PRACTICE_LEN, cardQuestions(card).length);
-  const canPractice = from !== "play" && n > 0;
-  $("btn-theory-practice").hidden = !canPractice;
-  $("th-practice-note").hidden = !canPractice;
+  $("th-cta").hidden = !n;
+  $("th-practice-note").hidden = !n;
   $("btn-theory-practice").textContent = "Вправи з теми · " + n;
   track("theory-open", { card: card.id, from });
   show("theory");
+  watchTitle();
 }
 
-async function closeTheory() {
-  if (theoryFrom === "play") { show("play"); return; }
-  if (theoryFrom === "list") { show("theory-list"); return; }
-  if (theoryFrom === "result") { show("result"); return; }
+// Назва в панелі проявляється, коли великий заголовок картки пішов під панель
+let titleObserver = null;
+function watchTitle() {
+  const bar = $("th-appbar");
+  bar.classList.remove("scrolled");
+  if (titleObserver) titleObserver.disconnect();
+  const h = $("th-card").querySelector(".th-title");
+  if (!h || !("IntersectionObserver" in window)) return;
+  titleObserver = new IntersectionObserver(([en]) => {
+    bar.classList.toggle("scrolled", !en.isIntersecting && en.boundingClientRect.top < 60);
+  }, { rootMargin: "-56px 0px 0px 0px" });
+  titleObserver.observe(h);
+}
+
+async function goHomeFromTheory() {
   await renderHome();
   show("home");
 }
+
+/* ---------- шторка теорії поверх питання ---------- */
+let sheetOpen = false;
+let sheetReturnFocus = null;
+
+function openSheet(id) {
+  const card = THEORY.find(c => c.id === id);
+  sheetReturnFocus = document.activeElement;
+  $("th-sheet-title").textContent = card.title;
+  const body = $("th-sheet-body");
+  body.innerHTML = "";
+  body.appendChild(NivoUI.createTheoryCard({
+    card,
+    levels: cardLevels(card),
+    eyebrow: "Теорія · " + (CAT_UA[card.category] || card.category)
+  }));
+  body.scrollTop = 0;
+  $("th-sheet-panel").style.transform = "";
+  $("th-sheet").hidden = false;
+  document.body.classList.add("sheet-open");
+  sheetOpen = true;
+  navPush({ screen: "sheet" });
+  track("theory-open", { card: card.id, from: "play" });
+  $("th-sheet-close").focus({ preventScroll: true });
+}
+
+function closeSheet({ fromHistory = false } = {}) {
+  if (!sheetOpen) return;
+  if (!fromHistory) { history.back(); return; }   // закриє popstate
+  sheetOpen = false;
+  $("th-sheet").hidden = true;
+  document.body.classList.remove("sheet-open");
+  if (sheetReturnFocus && sheetReturnFocus.focus) sheetReturnFocus.focus({ preventScroll: true });
+}
+
+// Свайп униз за «ручку» шторки: далі 120 px або різкий рух — закрити, інакше повернути
+(function sheetDrag() {
+  const head = $("th-sheet-head"), panel = $("th-sheet-panel");
+  let y0 = null, t0 = 0, dy = 0;
+  head.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    y0 = e.clientY; t0 = performance.now(); dy = 0;
+    panel.classList.add("dragging");
+    head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener("pointermove", e => {
+    if (y0 === null) return;
+    dy = Math.max(0, e.clientY - y0);
+    panel.style.transform = `translateY(${dy}px)`;
+  });
+  const end = () => {
+    if (y0 === null) return;
+    const fast = dy / Math.max(1, performance.now() - t0) > 0.6;
+    panel.classList.remove("dragging");
+    y0 = null;
+    if (dy > 120 || (fast && dy > 30)) {
+      panel.style.transform = "translateY(100%)";
+      setTimeout(() => closeSheet(), 180);
+    } else {
+      panel.style.transform = "";
+    }
+  };
+  head.addEventListener("pointerup", end);
+  head.addEventListener("pointercancel", end);
+})();
 
 /* Фільтр списку теорії: null — усі рівні, "weak" — теми з помилками (з усіх рівнів),
    інакше рівень. undefined — ще не обирали: тоді відкриваємо на рівні користувача. */
@@ -262,8 +399,10 @@ let theoryFilter;
 
 async function openTheoryList() {
   theoryFilter = undefined;   // з головної список щоразу відкривається на твоєму рівні
+  navBase = "home";
   const stats = await Store.getStats();
   renderTheoryList(stats.weak);
+  navPush({ screen: "theory-list" });
   show("theory-list");
 }
 
@@ -382,6 +521,7 @@ function startTopicSession(card) {
   const dist = q => lv ? Math.abs(Level.ORDER.indexOf(q.level) - Level.ORDER.indexOf(lv)) : 0;
   const pool = shuffle(cardQuestions(card)).sort((a, b) => dist(a) - dist(b));
   if (!pool.length) return;
+  navReset();
   PRACTICE = card;
   PROBES = new Set();
   WEAK_IDS = new Set();
@@ -1227,8 +1367,13 @@ async function quitSession() {
 $("btn-again").onclick = () => PRACTICE ? startTopicSession(PRACTICE) : startSession(false);
 
 $("btn-theory").onclick = openTheoryList;
-$("btn-theory-list-back").onclick = async () => { await renderHome(); show("home"); };
-$("btn-theory-back").onclick = closeTheory;
+$("btn-topbar-back").onclick = () => navBack(goHomeFromTheory);
+$("btn-theory-back").onclick = () => navBack(() => theoryFrom === "list" ? show("theory-list", { scroll: listScroll })
+  : theoryFrom === "result" ? show("result") : goHomeFromTheory());
+$("th-sheet-close").onclick = () => closeSheet();
+$("th-sheet-back").onclick = () => closeSheet();
+$("th-sheet-backdrop").onclick = () => closeSheet();
+document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetOpen) closeSheet(); });
 $("btn-theory-practice").onclick = () => theoryCard && startTopicSession(theoryCard);
 
 $("btn-home").onclick = async () => { await renderHome(); show("home"); };

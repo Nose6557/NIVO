@@ -7,7 +7,7 @@ const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 /* Меню акаунта: аватар із бейджем і дропдаун. Стан виставляємо так само,
    як renderHome / renderLevelBadge / renderLevelMenu в app.js. */
 function menu({ email, level, auto, estimate, open }) {
-  const el = pick("#screen-home .avatar-menu");
+  const el = pick("#app-topbar .avatar-menu");
   const btn = el.querySelector(".avatar-btn");
   const dd = el.querySelector(".avatar-dropdown");
 
