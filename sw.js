@@ -2,7 +2,9 @@
    Стратегії:
    - навігація (HTML)       → network-first, фолбек на кешований index.html
    - banks/*.json           → network-first (щоб BANK_VERSION завжди підтягував свіже), фолбек на кеш
-   - інші свої статики       → stale-while-revalidate (швидко + оновлюється у фоні)
+   - інші свої статики       → network-first, фолбек на кеш. Раніше було stale-while-revalidate,
+                               але тоді після релізу свіжий HTML зустрічався зі старими CSS/JS
+                               і верстка ламалась (шапка опинялась унизу)
    - крос-домен (Supabase,   → не перехоплюємо, віддаємо браузеру
      jsDelivr, Umami, шрифти)
    Бампни NIVO_VERSION у version.js при кожному релізі оболонки — старий кеш видалиться сам. */
@@ -37,7 +39,10 @@ const SHELL = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache: "reload" — повз HTTP-кеш браузера, інакше в новий кеш потрапила б стара версія файлу
+  e.waitUntil(caches.open(CACHE)
+    .then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -76,13 +81,11 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // Решта своїх статик → stale-while-revalidate.
+  // Решта своїх статик → network-first: CSS і JS завжди тієї ж версії, що й HTML.
+  // Офлайн — з кешу.
   e.respondWith(
-    caches.match(req).then((cached) => {
-      const network = fetch(req)
-        .then((res) => { caches.open(CACHE).then((c) => c.put(req, res.clone())); return res; })
-        .catch(() => cached);
-      return cached || network;
-    })
+    fetch(req)
+      .then((res) => { if (res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone())); return res; })
+      .catch(() => caches.match(req))
   );
 });
