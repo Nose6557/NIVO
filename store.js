@@ -187,11 +187,33 @@
       }
     },
 
+    /* Вправи з теми (після картки теорії). Сесію й відповіді НЕ пишемо: рівень
+       рахується з таблиці answers, а відповідь одразу після прочитаного правила
+       його б завищувала. Оновлюємо лише слабкі місця: помилка робить тему слабкою,
+       а правильна відповідь тут тему не закриває — закривають її дві правильні
+       поспіль у звичайних сесіях, коли правило вже не перед очима. */
+    async savePractice(answers) {
+      if (!answers.length) return;
+      if (mode === "supabase" && sb && user) {
+        await this._bumpWeak(answers, true);
+        return;
+      }
+      const d = readLocal();
+      answers.forEach(a => {
+        const k = a.item_key;
+        if (!d.weak[k]) d.weak[k] = { item_key: k, category: a.category, attempts: 0, errors: 0 };
+        d.weak[k].attempts++;
+        if (!a.is_correct) { d.weak[k].errors++; d.weak[k].ok_streak = 0; }
+        d.weak[k].last_seen = new Date().toISOString();
+      });
+      writeLocal(d);
+    },
+
     // Колонка ok_streak додалася пізніше. Поки міграцію не виконано, пишемо
     // рядки без неї — решта лічильників не має від цього страждати.
     _okStreakCol: true,
 
-    async _bumpWeak(answers) {
+    async _bumpWeak(answers, practice = false) {
       // читаємо наявні записи, оновлюємо лічильники, пишемо назад
       const keys = [...new Set(answers.map(a => a.item_key))];
       const { data: existing } = await sb.from("weak_items")
@@ -203,7 +225,8 @@
         const mine = answers.filter(a => a.item_key === k);
         const prev = map[k] || { attempts: 0, errors: 0 };
         // відповіді сесії йдуть по черзі: правильна +1, помилка обнуляє
-        const okStreak = mine.reduce((n, a) => a.is_correct ? n + 1 : 0, prev.ok_streak || 0);
+        // у вправах з теми правильна відповідь серію не нарощує (див. savePractice)
+        const okStreak = mine.reduce((n, a) => a.is_correct ? (practice ? n : n + 1) : 0, prev.ok_streak || 0);
         return {
           user_id: user.id,
           item_key: k,

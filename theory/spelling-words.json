@@ -18,8 +18,12 @@
       ],
       "examples": [
         [
-          "cancelled · travelled · partially",
-          "британський правопис подвоює l"
+          "cancelled · travelled",
+          "британський правопис подвоює l (американський — canceled)"
+        ],
+        [
+          "partial + ly → partially",
+          "дві l, бо одна від основи, друга від суфікса"
         ]
       ]
     },

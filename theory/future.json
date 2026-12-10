@@ -55,8 +55,8 @@
       "why": "Після will — базова форма без to."
     },
     {
-      "wrong": "Tomorrow will be sunny and warm.",
-      "right": "Tomorrow it will be sunny and warm.",
+      "wrong": "Will be sunny tomorrow.",
+      "right": "It will be sunny tomorrow.",
       "why": "Про погоду підмет it обов'язковий, як і в теперішньому: it is sunny."
     },
     {

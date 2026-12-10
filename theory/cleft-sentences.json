@@ -40,9 +40,9 @@
   ],
   "mistakes": [
     {
-      "wrong": "What the department needs most are clear priorities.",
-      "right": "What the department needs most is a clear set of priorities.",
-      "why": "Після What-частини присудок у однині."
+      "wrong": "What we need it is a clearer flow.",
+      "right": "What we need is a clearer flow.",
+      "why": "Після What-частини одразу is — займенник it зайвий."
     },
     {
       "wrong": "All we did was to rename it.",

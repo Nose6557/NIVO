@@ -21,3 +21,6 @@ export const Correct = {};
 export const Incorrect = { args: { correct: false } };
 export const TranslationOpen = { args: { uaOpen: true } };
 export const NoTranslation = { args: { ua: null } };
+export const WithTheory = {
+  args: { correct: false, theory: { label: "Present Perfect", onOpen: () => {} } }
+};

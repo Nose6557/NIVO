@@ -24,9 +24,9 @@
       "why": "during — «під час чогось», для тривалості — for."
     },
     {
-      "wrong": "from Monday till to Friday",
+      "wrong": "since Monday to Friday",
       "right": "from Monday to Friday",
-      "why": "Одне слово для кінця діапазону."
+      "why": "Діапазон — from … to. since означає «відтоді» й кінця не має."
     }
   ]
 }

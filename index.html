@@ -177,6 +177,15 @@
         </div>
       </div>
 
+    <div class="th-home" id="th-home" hidden>
+      <div class="temper-head">
+        <h2>Теорія</h2>
+        <p class="note dim" id="th-home-note">Коротко про правило з прикладами, а потім вправи саме з цієї теми.</p>
+      </div>
+      <div class="th-chips" id="th-home-chips"></div>
+      <button class="btn ghost" id="btn-theory">Усі теми</button>
+    </div>
+
     <div class="temper">
       <div class="temper-head">
         <h2>Шкала рівнів</h2>
@@ -215,14 +224,41 @@
   <div class="shell narrow" id="play-body"></div>
 </section>
 
+<!-- ЕКРАН: бібліотека теорії -->
+<section id="screen-theory-list" class="screen">
+  <div class="shell narrow th-lib">
+    <button class="back-btn" id="btn-theory-list-back" type="button">← На головну</button>
+    <h1>Теорія</h1>
+    <p class="note dim">Обери тему — прочитай коротке пояснення й одразу потренуйся.</p>
+    <div class="seg-row" role="group" aria-label="Які теми показати">
+      <button type="button" id="th-f-mine" aria-pressed="true">Мій рівень</button>
+      <button type="button" id="th-f-all" aria-pressed="false">Усі теми</button>
+    </div>
+    <div id="th-list"></div>
+  </div>
+</section>
+
+<!-- ЕКРАН: картка теорії -->
+<section id="screen-theory" class="screen">
+  <div class="shell narrow theory-screen">
+    <button class="back-btn" id="btn-theory-back" type="button">← Назад</button>
+    <div id="th-card"></div>
+    <div class="theory-actions">
+      <button class="btn primary" id="btn-theory-practice">Вправи з теми</button>
+      <p class="note dim" id="th-practice-note">Відповіді у вправах не змінюють рівень, але помилки потраплять у слабкі місця.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ЕКРАН: підсумок -->
 <section id="screen-result" class="screen">
   <div class="shell narrow">
     <div class="panel result">
-      <p class="eyebrow">Сесію завершено</p>
+      <p class="eyebrow" id="res-eyebrow">Сесію завершено</p>
       <h1 class="result-score" id="res-score">0 / 15</h1>
       <p class="result-line" id="res-line"></p>
       <div id="res-breakdown" class="res-breakdown"></div>
+      <div id="res-theory" class="res-theory" hidden></div>
       <button class="btn primary" id="btn-again">Ще одна сесія</button>
       <button class="btn ghost" id="btn-home">На головну</button>
     </div>
