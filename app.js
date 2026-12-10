@@ -256,8 +256,8 @@ async function closeTheory() {
   show("home");
 }
 
-/* Фільтр списку теорії: null — усі рівні, інакше рівень. undefined — ще не обирали:
-   тоді відкриваємо на рівні користувача. */
+/* Фільтр списку теорії: null — усі рівні, "weak" — теми з помилками (з усіх рівнів),
+   інакше рівень. undefined — ще не обирали: тоді відкриваємо на рівні користувача. */
 let theoryFilter;
 
 async function openTheoryList() {
@@ -270,7 +270,17 @@ async function openTheoryList() {
 function renderTheoryList(weak) {
   const lv = window.Level ? Level.current().level : null;
   if (theoryFilter === undefined) theoryFilter = lv || null;
-  const mine = theoryFilter;
+  const weakCount = THEORY.filter(c => cardIsWeak(c, weak)).length;
+  if (theoryFilter === "weak" && !weakCount) theoryFilter = lv || null;   // усе вже закрито
+  const onlyWeak = theoryFilter === "weak";
+  const mine = onlyWeak ? null : theoryFilter;
+
+  // «Повторити» — окремо від рівнів: теми з помилками бувають з будь-якого рівня.
+  const wb = $("th-weak");
+  wb.hidden = !weakCount;
+  wb.textContent = "Повторити · " + weakCount;
+  wb.setAttribute("aria-pressed", String(onlyWeak));
+  wb.onclick = () => { theoryFilter = onlyWeak ? (lv || null) : "weak"; renderTheoryList(weak); track("theory-filter", { level: "weak" }); };
 
   // Кнопки рівнів: «Усі» і лише ті рівні, для яких є хоч одна картка.
   const seg = $("th-levels");
@@ -283,7 +293,7 @@ function renderTheoryList(weak) {
     if (l) b.dataset.level = l;
     if (l && l === lv) b.classList.add("mine");
     b.title = l === lv ? "Твій рівень" : "";
-    b.setAttribute("aria-pressed", String(l === mine));
+    b.setAttribute("aria-pressed", String(!onlyWeak && l === mine));
     b.onclick = () => { theoryFilter = l; renderTheoryList(weak); track("theory-filter", { level: l || "all" }); };
     seg.appendChild(b);
   });
@@ -295,7 +305,7 @@ function renderTheoryList(weak) {
     const cards = THEORY
       .filter(c => c.category === cat)
       .map(c => ({ c, levels: cardLevels(c), weak: cardIsWeak(c, weak) }))
-      .filter(x => x.levels.length && (!mine || x.levels.includes(mine)))
+      .filter(x => x.levels.length && (!mine || x.levels.includes(mine)) && (!onlyWeak || x.weak))
       .sort((a, b) => (b.weak - a.weak) ||
         (Level.ORDER.indexOf(a.levels[0]) - Level.ORDER.indexOf(b.levels[0])));
     if (!cards.length) return;
@@ -312,10 +322,10 @@ function renderTheoryList(weak) {
       t.className = "t";
       t.textContent = c.title;
       row.appendChild(t);
-      if (wk) {
+      if (wk && !onlyWeak) {   // у фільтрі «Повторити» мітка на кожному рядку зайва
         const w = document.createElement("span");
         w.className = "wk";
-        w.textContent = "слабка";
+        w.textContent = "повторити";
         row.appendChild(w);
       }
       const lvBox = document.createElement("span");

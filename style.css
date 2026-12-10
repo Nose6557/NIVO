@@ -745,6 +745,11 @@ body:has(#avatar-dropdown:not([hidden])) #screen-home::after{
 .th-chip.weak{border-color:var(--orange)}
 
 .th-lib h1{font-size:28px; margin-bottom:8px}
+.th-weak-btn{display:block; width:100%; margin-top:12px; font:inherit; font-size:15px; font-weight:600; color:var(--orange);
+  border:1px solid var(--orange); border-radius:99px; min-height:44px; cursor:pointer}
+.th-weak-btn[hidden]{display:none}
+.th-weak-btn[aria-pressed="true"]{color:var(--gray-900); background:var(--orange)}
+.th-weak-btn:focus-visible{outline:2px solid var(--orange); outline-offset:2px}
 .th-lib .seg-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(40px,1fr)); gap:6px; margin:12px 0 20px}
 .th-lib .seg-row button{font:inherit; font-size:14px; font-weight:600; color:var(--text-muted); border:1px solid var(--border);
   border-radius:99px; padding:8px 0; min-height:44px; cursor:pointer; position:relative}
