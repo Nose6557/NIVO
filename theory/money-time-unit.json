@@ -1,0 +1,30 @@
+{
+  "id": "money-time-unit",
+  "title": "Гроші, час, відстань як одне ціле",
+  "category": "agreement",
+  "topics": [
+    "a2-agr-money-time"
+  ],
+  "lead": "Суму, проміжок часу чи відстань сприймаємо як **одне ціле**, тому дієслово в однині, навіть якщо число велике.",
+  "examples": [
+    [
+      "Ten dollars is enough for lunch.",
+      "Десяти доларів вистачить на обід."
+    ],
+    [
+      "Two hours is too long to wait.",
+      "Дві години — задовго чекати."
+    ],
+    [
+      "Five kilometres is a long way to walk.",
+      "П'ять кілометрів — це далеко пішки."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "Ten dollars are enough.",
+      "right": "Ten dollars is enough.",
+      "why": "Сума — одне ціле."
+    }
+  ]
+}

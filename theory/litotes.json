@@ -1,0 +1,20 @@
+{
+  "id": "litotes",
+  "title": "Літота: not uncommon",
+  "category": "register",
+  "topics": [
+    "c2-reg-litotes"
+  ],
+  "lead": "Подвійне заперечення, що **применшує**: стримано, по-британськи.",
+  "note": "`not bad` = досить добре, `not unlike` = схожий на, `not without reason` = недарма.",
+  "examples": [
+    [
+      "Latency spikes are not uncommon here.",
+      "Сплески затримки тут трапляються доволі часто."
+    ],
+    [
+      "It's not unreasonable to ask for more time.",
+      "Цілком розумно попросити більше часу."
+    ]
+  ]
+}

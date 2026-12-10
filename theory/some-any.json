@@ -1,0 +1,55 @@
+{
+  "id": "some-any",
+  "title": "some / any",
+  "category": "vocabulary",
+  "topics": [
+    "a1-some-any",
+    "a2-voc-some-any",
+    "a2-voc-some-offer"
+  ],
+  "lead": "Обидва означають «трохи, кілька, якісь». Вибір залежить від типу речення.",
+  "cases": [
+    {
+      "title": "some — ствердження",
+      "examples": [
+        [
+          "I have some apples in my bag.",
+          "У мене в сумці є яблука."
+        ]
+      ]
+    },
+    {
+      "title": "any — заперечення й питання",
+      "examples": [
+        [
+          "I don't have any questions.",
+          "У мене немає питань."
+        ],
+        [
+          "Do you have any brothers?",
+          "У тебе є брати?"
+        ]
+      ]
+    },
+    {
+      "title": "some — у пропозиціях і проханнях, навіть у питанні",
+      "examples": [
+        [
+          "Would you like some tea?",
+          "Хочеш чаю?"
+        ],
+        [
+          "Can I have some water?",
+          "Можна мені води?"
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "I don't have some money.",
+      "right": "I don't have any money.",
+      "why": "Заперечення — any."
+    }
+  ]
+}

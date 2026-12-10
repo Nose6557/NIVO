@@ -1,0 +1,45 @@
+{
+  "id": "style-conventions",
+  "title": "Редакторські умовності: числа, e.g.",
+  "category": "register",
+  "topics": [
+    "reg-style-conventions"
+  ],
+  "lead": "Не граматика, а правила оформлення, яких дотримуються в діловому тексті.",
+  "cases": [
+    {
+      "title": "Числа до десяти — словами",
+      "examples": [
+        [
+          "The report has three main sections.",
+          "У звіті три основні розділи."
+        ]
+      ]
+    },
+    {
+      "title": "e.g. — з крапками й комою після",
+      "markers": [
+        "e.g. — наприклад",
+        "i.e. — тобто"
+      ],
+      "examples": [
+        [
+          "We support several formats, e.g., CSV and JSON.",
+          "Ми підтримуємо кілька форматів, наприклад CSV і JSON."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "split into 2 pages",
+      "right": "split into two pages",
+      "why": "У тексті числа до десяти — словами."
+    },
+    {
+      "wrong": "eg CSV",
+      "right": "e.g., CSV",
+      "why": "Дві крапки й кома."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "unreal-past",
+  "title": "Минулий час про теперішнє: wish, would rather, it's high time",
+  "category": "tenses",
+  "topics": [
+    "cond-wish",
+    "c1-ten-would-rather",
+    "c1-ten-high-time"
+  ],
+  "lead": "Після цих зворотів **минулий час** означає не минуле, а нереальне або бажане **тепер**.",
+  "formula": [
+    "I **wish** + Past Simple — шкода, що зараз не так",
+    "I'd **rather** you + Past Simple — волів би, щоб ти …",
+    "It's **high time** we + Past Simple — давно час …"
+  ],
+  "note": "Про минуле: `I wish I had known` — шкода, що я не знав.",
+  "examples": [
+    [
+      "I wish I were more confident in meetings.",
+      "Шкода, що я не впевненіший на зустрічах."
+    ],
+    [
+      "I'd rather you didn't tell the client yet.",
+      "Я б волів, щоб ти поки не казав клієнтові."
+    ],
+    [
+      "It's high time we took this seriously.",
+      "Давно час поставитися до цього серйозно."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "I wish I am taller.",
+      "right": "I wish I were taller.",
+      "why": "Після wish про теперішнє — минулий час; з be у книжній нормі were."
+    },
+    {
+      "wrong": "It's high time we take action.",
+      "right": "It's high time we took action.",
+      "why": "Зворот вимагає минулого часу."
+    },
+    {
+      "wrong": "I'd rather you don't say that.",
+      "right": "I'd rather you didn't say that.",
+      "why": "З іншим підметом — минулий час."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "prep-duration",
+  "title": "for, from … to: тривалість і діапазон",
+  "category": "prepositions",
+  "topics": [
+    "prep-for-duration",
+    "prep-from-to-dates"
+  ],
+  "lead": "**for** — скільки тривало. **from … to** — від якого моменту до якого.",
+  "examples": [
+    [
+      "We stayed in Rome for a week.",
+      "Ми пробули в Римі тиждень."
+    ],
+    [
+      "The office is open from Monday to Friday.",
+      "Офіс працює з понеділка по п'ятницю."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "We stayed in Rome during a week.",
+      "right": "We stayed in Rome for a week.",
+      "why": "during — «під час чогось», для тривалості — for."
+    },
+    {
+      "wrong": "from Monday till to Friday",
+      "right": "from Monday to Friday",
+      "why": "Одне слово для кінця діапазону."
+    }
+  ]
+}

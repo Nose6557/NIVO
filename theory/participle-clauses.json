@@ -1,0 +1,52 @@
+{
+  "id": "participle-clauses",
+  "title": "Дієприслівникові звороти",
+  "category": "syntax",
+  "topics": [
+    "syn-participle-clause",
+    "c1-syn-participle-having",
+    "c1-syn-participle-reduced",
+    "c2-syn-absolute-participle"
+  ],
+  "lead": "Зворот із -ing, V3 або **Having + V3** стискає підрядне речення. Головне правило — **спільний підмет**: хто виконує дію звороту, той і підмет головного речення.",
+  "cases": [
+    {
+      "title": "Having + V3 — спершу одне, потім інше",
+      "examples": [
+        [
+          "Having finished the report, she sent it to everyone.",
+          "Закінчивши звіт, вона розіслала його всім."
+        ]
+      ]
+    },
+    {
+      "title": "V3 замість which were …",
+      "examples": [
+        [
+          "The documents sent yesterday must be signed.",
+          "Документи, надіслані вчора, треба підписати."
+        ]
+      ]
+    },
+    {
+      "title": "Абсолютні звороти-кліше (свій підмет)",
+      "examples": [
+        [
+          "All things considered, the migration went smoothly.",
+          "Зважаючи на все, міграція пройшла гладко."
+        ],
+        [
+          "Weather permitting, we'll start at nine.",
+          "Якщо дозволить погода, почнемо о дев'ятій."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Having finished the report, the email was sent.",
+      "right": "Having finished the report, she sent the email.",
+      "why": "Звіт закінчив не лист — підмет має бути той самий."
+    }
+  ]
+}

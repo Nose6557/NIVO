@@ -1,0 +1,83 @@
+{
+  "id": "verb-ing-to",
+  "title": "Дієслово + -ing чи to",
+  "category": "syntax",
+  "topics": [
+    "a1-like-ing",
+    "a2-syn-enjoy-ing",
+    "a2-syn-want-to",
+    "a2-syn-purpose-to"
+  ],
+  "lead": "Після одних дієслів іде **-ing**, після інших — **to + дієслово**. Це треба запам'ятати разом зі словом.",
+  "cases": [
+    {
+      "title": "+ -ing",
+      "markers": [
+        "enjoy",
+        "like",
+        "love",
+        "hate",
+        "finish",
+        "mind",
+        "avoid"
+      ],
+      "examples": [
+        [
+          "My father enjoys walking in the mountains.",
+          "Мій тато любить гуляти в горах."
+        ],
+        [
+          "I love listening to music.",
+          "Я обожнюю слухати музику."
+        ]
+      ]
+    },
+    {
+      "title": "+ to",
+      "markers": [
+        "want",
+        "need",
+        "decide",
+        "plan",
+        "hope",
+        "would like"
+      ],
+      "examples": [
+        [
+          "I want to go home early.",
+          "Я хочу піти додому раніше."
+        ],
+        [
+          "We need to talk.",
+          "Нам треба поговорити."
+        ]
+      ]
+    },
+    {
+      "title": "to — мета: «щоб»",
+      "examples": [
+        [
+          "I went to the shop to buy some milk.",
+          "Я пішов у магазин купити молока."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "I enjoy to walk.",
+      "right": "I enjoy walking.",
+      "why": "enjoy — тільки з -ing."
+    },
+    {
+      "wrong": "I want go home.",
+      "right": "I want to go home.",
+      "why": "want вимагає to."
+    },
+    {
+      "wrong": "I went to the shop for buy milk.",
+      "right": "I went to the shop to buy milk.",
+      "why": "Мета — to, а не for."
+    }
+  ]
+}

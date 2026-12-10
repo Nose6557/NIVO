@@ -1,0 +1,53 @@
+{
+  "id": "achieve-reach-gain",
+  "title": "achieve, reach, gain",
+  "category": "vocabulary",
+  "topics": [
+    "voc-achieve"
+  ],
+  "lead": "Три «досягти, отримати» з різною сполучуваністю.",
+  "cases": [
+    {
+      "title": "achieve — мети, результату, зусиллями",
+      "markers": [
+        "achieve a goal",
+        "achieve results",
+        "achieve success"
+      ],
+      "examples": [
+        [
+          "It took two years to achieve profitability.",
+          "Щоб вийти на прибуток, знадобилося два роки."
+        ]
+      ]
+    },
+    {
+      "title": "reach — точки, рівня, домовленості",
+      "markers": [
+        "reach a target",
+        "reach a decision",
+        "reach 1,000 users"
+      ],
+      "examples": [
+        [
+          "We reached an agreement.",
+          "Ми дійшли згоди."
+        ]
+      ]
+    },
+    {
+      "title": "gain — поступово набувати",
+      "markers": [
+        "gain experience",
+        "gain weight",
+        "gain access"
+      ],
+      "examples": [
+        [
+          "She gained a lot of experience.",
+          "Вона набула багато досвіду."
+        ]
+      ]
+    }
+  ]
+}

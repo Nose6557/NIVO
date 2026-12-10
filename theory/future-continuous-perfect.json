@@ -1,0 +1,46 @@
+{
+  "id": "future-continuous-perfect",
+  "title": "Future Continuous і Future Perfect",
+  "category": "tenses",
+  "topics": [
+    "ten-future-continuous",
+    "ten-future-perfect"
+  ],
+  "lead": "Два способи поглянути на момент у майбутньому: що **триватиме** в ту мить і що **вже буде зроблено** до неї.",
+  "cases": [
+    {
+      "title": "Future Continuous: will be + -ing",
+      "markers": [
+        "at 3 p.m. tomorrow",
+        "this time next week"
+      ],
+      "examples": [
+        [
+          "Don't call me at three — I'll be presenting to the client.",
+          "Не дзвони о третій — я саме презентуватиму клієнту."
+        ]
+      ]
+    },
+    {
+      "title": "Future Perfect: will have + V3",
+      "markers": [
+        "by Friday",
+        "by the end of the year",
+        "by then"
+      ],
+      "examples": [
+        [
+          "By December we will have finished the migration.",
+          "До грудня ми вже завершимо міграцію."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "By Friday I will finish it.",
+      "right": "By Friday I will have finished it.",
+      "why": "by + момент у майбутньому — дія буде завершена до нього, тому Future Perfect."
+    }
+  ]
+}

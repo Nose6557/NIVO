@@ -1,0 +1,26 @@
+{
+  "id": "missing-missed",
+  "title": "missing чи missed",
+  "category": "vocabulary",
+  "topics": [
+    "voc-missing-missed"
+  ],
+  "lead": "**missing** — прикметник: відсутній, зниклий. **missed** — минулий час: пропустив, не встиг.",
+  "examples": [
+    [
+      "Some settings are missing in version three.",
+      "У третій версії бракує деяких налаштувань."
+    ],
+    [
+      "I missed yesterday's standup.",
+      "Я пропустив учорашній стендап."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "Two of my bags are missed.",
+      "right": "Two of my bags are missing.",
+      "why": "Стан речі — missing."
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nivo — теорія</title>
+<link rel="icon" href="favicon/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .tv{max-width:720px; margin:0 auto; padding:24px 16px 80px}
+  .tv h1{font-size:26px; margin-bottom:4px}
+  .tv .sub{color:var(--text-muted); font-size:14px; margin-bottom:16px; line-height:1.5}
+  .tv .sub a{color:var(--text-muted)}
+
+  .bar{position:sticky; top:0; z-index:5; background:var(--bg); padding:10px 0 12px;
+       border-bottom:1px solid var(--border); margin-bottom:16px}
+  .bar .search{width:100%; box-sizing:border-box; font:inherit; font-size:15px; color:var(--text);
+       background:var(--fill); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:8px}
+  .bar .search:focus{outline:none; border-color:var(--text-muted)}
+  .filters{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+  .filters select{font:inherit; font-size:13px; color:var(--text); background:var(--fill);
+       border:1px solid var(--border); border-radius:10px; padding:6px 8px; max-width:100%}
+  .filters select.on{border-color:var(--text-muted)}
+  .filters label{display:flex; align-items:center; gap:6px; font-size:13px; color:var(--text-muted); cursor:pointer}
+  .filters .count{margin-left:auto; font-size:13px; color:var(--text); font-variant-numeric:tabular-nums}
+
+  .report{border:1px solid var(--border); border-radius:16px; padding:12px 14px; margin-bottom:16px; font-size:14px; line-height:1.5}
+  .report.ok{border-color:var(--ok)} .report.bad{border-color:var(--no)}
+  .report b{font-weight:600}
+  .report ul{margin:6px 0 0 18px}
+  .report code{font-size:13px}
+
+  .toc{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:20px}
+  .toc a{font-size:13px; color:var(--text-muted); text-decoration:none; border:1px solid var(--border);
+         border-radius:99px; padding:4px 10px}
+  .toc a:hover{color:var(--text)}
+
+  .entry{margin-bottom:40px; scroll-margin-top:120px}
+  .meta{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:12px; font-size:13px}
+  .meta a{color:var(--text-muted)}
+  .meta .id{font-family:ui-monospace,monospace; font-size:12px; color:var(--text-muted); text-decoration:none}
+  .meta .edit{margin-left:auto; color:var(--green-fg); text-decoration:none; border:1px solid var(--border);
+              border-radius:99px; padding:4px 12px}
+  .meta .edit:hover{border-color:var(--green-fg)}
+  .topics{display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 0}
+  .topics a{font-size:12px; color:var(--text-muted); text-decoration:none; background:var(--fill);
+            border:1px solid var(--border); border-radius:10px; padding:3px 8px}
+  .topics a:hover{color:var(--text)}
+  .topics a .n{opacity:.7}
+
+  details.qs{margin-top:12px; border:1px solid var(--border); border-radius:16px; padding:10px 14px}
+  details.qs summary{cursor:pointer; font-size:14px; color:var(--text-muted)}
+  .q{border-top:1px solid var(--border); padding:10px 0; font-size:14px; line-height:1.5}
+  .q:first-of-type{margin-top:10px}
+  .q-p{color:var(--text)} .q-a{color:var(--ok-fg)} .q-x{color:var(--text-muted); white-space:pre-line; margin-top:4px}
+  .q .lvl{font-size:11px; font-weight:600; color:#000; border-radius:99px; padding:1px 7px; margin-right:6px;
+          background:var(--level-color, var(--text-muted))}
+  mark{background:rgba(255,214,0,.25); color:inherit; border-radius:3px}
+  .empty{color:var(--text-muted); padding:30px 0; text-align:center}
+  @media (max-width:640px){ .bar{position:static} }
+</style>
+</head>
+<body>
+<div class="tv">
+  <h1>Теорія</h1>
+  <div class="sub">
+    Картки з <code>theory/</code> так, як їх побачить користувач. Під кожною — теми з банку й самі питання,
+    щоб звірити теорію з вправами. «Редагувати» відкриває файл картки на GitHub у гілці <code>work</code>;
+    після коміту <a href="https://nivo-work.pages.dev/theory.html">nivo-work.pages.dev</a> оновиться за хвилину.
+    Банк — у <a href="bank.html">bank.html</a>.
+  </div>
+  <div class="bar">
+    <input class="search" id="q" type="search" placeholder="Пошук у теорії: слово, правило, id" autocomplete="off">
+    <div class="filters">
+      <select id="f-cat"></select>
+      <select id="f-level"></select>
+      <label><input type="checkbox" id="o-ua" checked> Переклад</label>
+      <label><input type="checkbox" id="o-qs"> Розгорнути питання</label>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+  <div id="report"></div>
+  <nav class="toc" id="toc"></nav>
+  <div id="out">Завантаження…</div>
+</div>
+<script src="ui/theory-card.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LEVELS = ["A1","A2","B1","B2","C1","C2"];
+const EDIT = "https://github.com/Nose6557/NIVO/edit/work/theory/";
+const REQUIRED = ["id", "title", "category", "topics", "lead"];
+
+let CARDS = [], TOPICS = {}, QS = {}, CATS = {}, UNSCORED = new Set(), FILES = {};
+
+async function getJSON(url) {
+  const r = await fetch(url + "?t=" + Date.now());
+  if (!r.ok) throw new Error(url + ": " + r.status);
+  return r.json();
+}
+
+async function load() {
+  const index = await getJSON("banks/index.json");
+  CATS = index.categories || {};
+  for (const meta of index.packs || []) {
+    const pack = await getJSON("banks/" + meta.file);
+    for (const [k, v] of Object.entries(pack.topics || {})) {
+      TOPICS[k] = v;
+      if (pack.scored === false) UNSCORED.add(k);
+    }
+    for (const q of pack.questions || []) {
+      let lvl = q.level || pack.level || meta.level;
+      if (lvl === "B1-B2") lvl = "B1";
+      (QS[q.topic] = QS[q.topic] || []).push({ ...q, _level: lvl });
+    }
+  }
+  const tIndex = await getJSON("theory/index.json");
+  const loaded = await Promise.all(tIndex.cards.map(f =>
+    getJSON("theory/" + f).then(c => ({ c, f })).catch(e => ({ err: e.message, f }))));
+  for (const x of loaded) {
+    if (x.err) { CARDS.push({ _broken: x.err, _file: x.f, id: x.f, title: x.f, topics: [] }); continue; }
+    x.c._file = x.f;
+    CARDS.push(x.c);
+  }
+}
+
+/* ---------- перевірка ---------- */
+function validate() {
+  const errs = [], owner = {};
+  for (const c of CARDS) {
+    if (c._broken) { errs.push(`<code>${esc(c._file)}</code>: не читається як JSON (${esc(c._broken)})`); continue; }
+    for (const k of REQUIRED) if (!c[k] || (Array.isArray(c[k]) && !c[k].length)) errs.push(`<code>${esc(c._file)}</code>: немає поля <code>${k}</code>`);
+    if (c._file !== c.id + ".json") errs.push(`<code>${esc(c._file)}</code>: id «${esc(c.id)}» не збігається з назвою файлу`);
+    for (const t of c.topics || []) {
+      if (!TOPICS[t]) errs.push(`<code>${esc(c.id)}</code>: теми <code>${esc(t)}</code> немає в банку`);
+      if (owner[t]) errs.push(`Тема <code>${esc(t)}</code> є і в <code>${esc(owner[t])}</code>, і в <code>${esc(c.id)}</code>`);
+      owner[t] = c.id;
+    }
+    const strings = JSON.stringify(c).match(/"(?:[^"\\]|\\.)*"/g) || [];
+    for (const s of strings) if ((s.split("`").length - 1) % 2 || (s.split("**").length - 1) % 2)
+      errs.push(`<code>${esc(c.id)}</code>: незакрита розмітка \` або ** у «${esc(s.slice(1, 60))}…»`);
+  }
+  const missing = Object.keys(TOPICS).filter(t => !owner[t] && !UNSCORED.has(t));
+  const covered = Object.keys(owner).length;
+  let html = `<b>${CARDS.length}</b> карток · покрито <b>${covered}</b> тем з <b>${covered + missing.length}</b>` +
+             ` (словникові слова зі <code>scored: false</code> не рахуються)`;
+  if (missing.length) html += `<br>Тем без картки: ${missing.length}<ul>${missing.map(t =>
+      `<li><a href="bank.html?topic=${encodeURIComponent(t)}">${esc(TOPICS[t].label)}</a> · <code>${esc(t)}</code></li>`).join("")}</ul>`;
+  if (errs.length) html += `<br>Помилок: ${errs.length}<ul>${errs.map(e => `<li>${e}</li>`).join("")}</ul>`;
+  else if (!missing.length) html += `<br>Помилок немає.`;
+  const r = $("report");
+  r.className = "report " + (errs.length || missing.length ? "bad" : "ok");
+  r.innerHTML = html;
+}
+
+/* ---------- допоміжне ---------- */
+const levelsOf = c => {
+  const set = new Set();
+  (c.topics || []).forEach(t => (QS[t] || []).forEach(q => set.add(q._level)));
+  return LEVELS.filter(l => set.has(l));
+};
+const catLabel = k => (CATS[k] && CATS[k].label) || k;
+const hay = c => (c._hay = c._hay || (JSON.stringify(c) + " " + (c.topics || []).map(t => TOPICS[t] ? TOPICS[t].label : "").join(" ")).toLowerCase());
+
+function fillSelects() {
+  const cats = [...new Set(CARDS.map(c => c.category).filter(Boolean))].sort((a, b) => catLabel(a).localeCompare(catLabel(b), "uk"));
+  const cur = $("f-cat").dataset.value || "";
+  $("f-cat").innerHTML = `<option value="">Усі категорії</option>` +
+    cats.map(k => `<option value="${esc(k)}"${k === cur ? " selected" : ""}>${esc(catLabel(k))} (${CARDS.filter(c => c.category === k).length})</option>`).join("");
+  $("f-cat").classList.toggle("on", !!cur);
+  const lc = $("f-level").dataset.value || "";
+  $("f-level").innerHTML = `<option value="">Усі рівні</option>` +
+    LEVELS.map(l => `<option value="${l}"${l === lc ? " selected" : ""}>${l}</option>`).join("");
+  $("f-level").classList.toggle("on", !!lc);
+}
+
+function questionsHTML(c, open) {
+  const qs = (c.topics || []).flatMap(t => QS[t] || []);
+  if (!qs.length) return "";
+  return `<details class="qs"${open ? " open" : ""}><summary>Питання з банку: ${qs.length}</summary>` +
+    qs.map(q => `<div class="q"><span class="lvl" data-level="${esc(q._level)}">${esc(q._level)}</span>` +
+      `<span class="q-p">${esc(q.prompt)}</span> → <span class="q-a">${esc(q.answer)}</span>` +
+      (q.explain ? `<div class="q-x">${esc(q.explain)}</div>` : "") + `</div>`).join("") + `</details>`;
+}
+
+function render() {
+  const st = { cat: $("f-cat").dataset.value || "", level: $("f-level").dataset.value || "", q: $("q").value.trim().toLowerCase() };
+  const u = new URLSearchParams();
+  if (st.cat) u.set("cat", st.cat);
+  if (st.level) u.set("level", st.level);
+  if ($("q").value.trim()) u.set("q", $("q").value.trim());
+  if (!$("o-ua").checked) u.set("ua", "0");
+  history.replaceState(null, "", (u.toString() ? "?" + u : location.pathname) + location.hash);
+  fillSelects();
+
+  const list = CARDS.filter(c => !c._broken &&
+    (!st.cat || c.category === st.cat) &&
+    (!st.level || levelsOf(c).includes(st.level)) &&
+    (!st.q || hay(c).includes(st.q)));
+  $("count").textContent = `${list.length} з ${CARDS.length}`;
+  $("toc").innerHTML = list.map(c => `<a href="#${esc(c.id)}">${esc(c.title)}</a>`).join("");
+  const out = $("out");
+  out.innerHTML = "";
+  if (!list.length) { out.innerHTML = `<div class="empty">Нічого не знайдено.</div>`; return; }
+  for (const c of list) {
+    const wrap = document.createElement("div");
+    wrap.className = "entry";
+    wrap.id = c.id;
+    wrap.innerHTML = `<div class="meta"><a class="id" href="#${esc(c.id)}">${esc(c._file)}</a>` +
+      `<a class="edit" href="${EDIT}${encodeURIComponent(c._file)}" target="_blank" rel="noopener">Редагувати</a></div>`;
+    wrap.appendChild(NivoUI.createTheoryCard({ card: c, levels: levelsOf(c), eyebrow: "Теорія · " + catLabel(c.category), ua: $("o-ua").checked }));
+    const tp = document.createElement("div");
+    tp.className = "topics";
+    tp.innerHTML = (c.topics || []).map(t => `<a href="bank.html?topic=${encodeURIComponent(t)}" title="${esc(t)}">` +
+      `${esc(TOPICS[t] ? TOPICS[t].label : t)} <span class="n">· ${(QS[t] || []).length}</span></a>`).join("");
+    wrap.appendChild(tp);
+    wrap.insertAdjacentHTML("beforeend", questionsHTML(c, $("o-qs").checked));
+    if (st.q) {
+      const walker = document.createTreeWalker(wrap.querySelector(".theory"), NodeFilter.SHOW_TEXT);
+      const hits = [];
+      while (walker.nextNode()) if (walker.currentNode.nodeValue.toLowerCase().includes(st.q)) hits.push(walker.currentNode);
+      hits.forEach(n => {
+        const i = n.nodeValue.toLowerCase().indexOf(st.q);
+        const m = document.createElement("mark");
+        const mid = n.splitText(i);
+        mid.splitText(st.q.length);
+        m.textContent = mid.nodeValue;
+        mid.replaceWith(m);
+      });
+    }
+    out.appendChild(wrap);
+  }
+  if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
+}
+
+function bind() {
+  const u = new URLSearchParams(location.search);
+  $("f-cat").dataset.value = u.get("cat") || "";
+  $("f-level").dataset.value = u.get("level") || "";
+  $("q").value = u.get("q") || "";
+  if (u.get("ua") === "0") $("o-ua").checked = false;
+  for (const id of ["f-cat", "f-level"]) $(id).addEventListener("change", e => { e.target.dataset.value = e.target.value; render(); });
+  let t;
+  $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(render, 200); });
+  $("o-ua").addEventListener("change", render);
+  $("o-qs").addEventListener("change", render);
+}
+
+load().then(() => { bind(); validate(); render(); })
+      .catch(e => { $("out").textContent = "Не вдалося завантажити: " + e.message; });
+</script>
+</body>
+</html>

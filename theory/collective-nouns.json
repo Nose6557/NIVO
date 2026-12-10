@@ -1,0 +1,36 @@
+{
+  "id": "collective-nouns",
+  "title": "Збірні іменники: team, family, staff",
+  "category": "agreement",
+  "topics": [
+    "agr-collective-nouns"
+  ],
+  "lead": "**team, family, staff, government** можуть брати однину або множину — залежно від того, що маєш на увазі.",
+  "cases": [
+    {
+      "title": "Група як одне ціле — однина",
+      "examples": [
+        [
+          "The team has a new manager.",
+          "У команди новий менеджер."
+        ]
+      ]
+    },
+    {
+      "title": "Окремі люди з різними думками — множина (частіше в британській)",
+      "examples": [
+        [
+          "The team are divided — half want to ship now.",
+          "Команда розділилась: половина хоче випускати зараз."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "The police is coming.",
+      "right": "The police are coming.",
+      "why": "police завжди в множині."
+    }
+  ]
+}

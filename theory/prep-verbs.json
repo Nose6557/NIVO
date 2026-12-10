@@ -1,0 +1,55 @@
+{
+  "id": "prep-verbs",
+  "title": "Дієслово + прийменник",
+  "category": "prepositions",
+  "topics": [
+    "prep-consist-of",
+    "prep-access-to",
+    "prep-depend-on",
+    "prep-agree",
+    "prep-blame-accuse",
+    "prep-set-to"
+  ],
+  "lead": "Прийменник після дієслова часто не збігається з українським. Запам'ятовуй пару повністю.",
+  "formula": [
+    "consist **of** · depend **on** · have access **to**",
+    "agree **with** людиною · agree **to** пропозицію · agree **on** рішення",
+    "accuse someone **of** · blame someone **for**",
+    "set something **to** значення"
+  ],
+  "examples": [
+    [
+      "Breakfast consists of eggs, bread and tea.",
+      "Сніданок складається з яєць, хліба й чаю."
+    ],
+    [
+      "The launch date depends on the review.",
+      "Дата запуску залежить від рев'ю."
+    ],
+    [
+      "They accused him of cutting corners and blamed him for the delay.",
+      "Його звинуватили в халтурі й у затримці."
+    ],
+    [
+      "Set the language to English.",
+      "Встанови англійську мову."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "depends from",
+      "right": "depends on",
+      "why": "Українське «залежить від» — on."
+    },
+    {
+      "wrong": "consists from",
+      "right": "consists of",
+      "why": "«Складається з» — of."
+    },
+    {
+      "wrong": "access for these files",
+      "right": "access to these files",
+      "why": "access — завжди to."
+    }
+  ]
+}

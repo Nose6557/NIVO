@@ -1,0 +1,68 @@
+{
+  "id": "future",
+  "title": "Майбутнє: will, going to, Present Continuous",
+  "category": "tenses",
+  "topics": [
+    "a2-ten-going-to",
+    "a2-ten-will-decision",
+    "ten-future-arrangements",
+    "ten-will-base",
+    "ten-future-will-be"
+  ],
+  "lead": "В англійській кілька способів говорити про майбутнє. Вибір залежить від того, **коли ти вирішив** і чи вже є домовленість.",
+  "formula": [
+    "**will** + базова форма — рішення зараз, прогноз, обіцянка",
+    "**am / is / are going to** + базова форма — план, намір",
+    "**am / is / are** + -ing — домовленість, усе вже організовано"
+  ],
+  "cases": [
+    {
+      "title": "will: вирішив просто зараз",
+      "examples": [
+        [
+          "The phone is ringing. I'll answer it.",
+          "Телефон дзвонить. Я відповім."
+        ],
+        [
+          "Tomorrow it will be sunny.",
+          "Завтра буде сонячно."
+        ]
+      ]
+    },
+    {
+      "title": "going to: план, вирішено заздалегідь",
+      "examples": [
+        [
+          "We're going to move office next month.",
+          "Наступного місяця ми переїжджаємо в інший офіс."
+        ]
+      ]
+    },
+    {
+      "title": "Present Continuous: є квитки, зустріч у календарі",
+      "examples": [
+        [
+          "We're flying to Kraków on Friday.",
+          "У п'ятницю ми летимо до Кракова."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "I will to call you.",
+      "right": "I will call you.",
+      "why": "Після will — базова форма без to."
+    },
+    {
+      "wrong": "Tomorrow will be sunny and warm.",
+      "right": "Tomorrow it will be sunny and warm.",
+      "why": "Про погоду підмет it обов'язковий, як і в теперішньому: it is sunny."
+    },
+    {
+      "wrong": "I will call you when I will land.",
+      "right": "I will call you when I land.",
+      "why": "Після when, if, before, after майбутнє передається Present Simple."
+    }
+  ]
+}

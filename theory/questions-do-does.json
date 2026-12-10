@@ -1,0 +1,42 @@
+{
+  "id": "questions-do-does",
+  "title": "Питання з do / does",
+  "category": "syntax",
+  "topics": [
+    "a1-question-do",
+    "a2-syn-question-do",
+    "a2-syn-question-does"
+  ],
+  "lead": "У Present Simple питання будується через допоміжне **do / does** на початку. Українською досить змінити інтонацію, англійською — ні.",
+  "formula": [
+    "? **Do** + I / you / we / they + дієслово?",
+    "? **Does** + he / she / it + дієслово (без -s)?",
+    "? Where / What … + **do / does** + підмет + дієслово?"
+  ],
+  "examples": [
+    [
+      "Do you speak English?",
+      "Ти говориш англійською?"
+    ],
+    [
+      "Does your sister drive?",
+      "Твоя сестра водить машину?"
+    ],
+    [
+      "Where does your brother work?",
+      "Де працює твій брат?"
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "You like coffee?",
+      "right": "Do you like coffee?",
+      "why": "Без do це не питання, а здивоване ствердження."
+    },
+    {
+      "wrong": "Where does he works?",
+      "right": "Where does he work?",
+      "why": "Does уже показує третю особу — дієслово базове."
+    }
+  ]
+}

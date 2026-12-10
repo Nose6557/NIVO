@@ -1,0 +1,45 @@
+{
+  "id": "conditional-without-if",
+  "title": "Умова без if: Had we known, Should you, But for",
+  "category": "conditionals",
+  "topics": [
+    "cond-inversion",
+    "c1-syn-inversion-conditional",
+    "c2-syn-were-it-not-for",
+    "c1-con-but-for",
+    "c2-reg-formal-inversion"
+  ],
+  "lead": "У формальному стилі **if** прибирають, а допоміжне дієслово ставлять перед підметом.",
+  "formula": [
+    "If we had known → **Had we known**, …",
+    "If I were in charge → **Were I** in charge, …",
+    "If you require help → **Should you** require help, …",
+    "If it hadn't been for X → **Had it not been for** X / **But for** X"
+  ],
+  "examples": [
+    [
+      "Had we known about the risk, we would have acted.",
+      "Якби ми знали про ризик, ми б діяли."
+    ],
+    [
+      "Should you need additional access, contact IT.",
+      "Якщо вам знадобиться додатковий доступ, зверніться до IT."
+    ],
+    [
+      "But for your review, we'd have shipped the bug.",
+      "Якби не твоє рев'ю, ми б випустили баг."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "If had we known, …",
+      "right": "Had we known, …",
+      "why": "if і інверсія разом не вживаються."
+    },
+    {
+      "wrong": "Hadn't we known, …",
+      "right": "Had we not known, …",
+      "why": "В інверсії not не скорочується й стоїть після підмета."
+    }
+  ]
+}

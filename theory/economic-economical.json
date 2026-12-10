@@ -1,0 +1,20 @@
+{
+  "id": "economic-economical",
+  "title": "economic чи economical",
+  "category": "vocabulary",
+  "topics": [
+    "voc-economic-economical"
+  ],
+  "lead": "**economic** — пов'язаний з економікою. **economical** — ощадливий, економний.",
+  "note": "Так само: `historic` (історичний, видатний) / `historical` (що стосується історії), `classic` / `classical`.",
+  "examples": [
+    [
+      "The report analyses the economic impact.",
+      "Звіт аналізує економічний вплив."
+    ],
+    [
+      "This car is very economical.",
+      "Ця машина дуже економна."
+    ]
+  ]
+}

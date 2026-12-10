@@ -1,0 +1,60 @@
+{
+  "id": "subject-required",
+  "title": "Підмет обов'язковий",
+  "category": "syntax",
+  "topics": [
+    "syn-missing-subject",
+    "syn-subject-required",
+    "a1-it-for-things"
+  ],
+  "lead": "Українською можна сказати «Видалив колонку» або «Холодно». Англійською підмет є **завжди**, навіть у чаті.",
+  "cases": [
+    {
+      "title": "Хто діє — I, we, she…",
+      "examples": [
+        [
+          "Sorry, I was chatting with a colleague.",
+          "Вибач, переписувався з колегою."
+        ],
+        [
+          "I've removed that empty column.",
+          "Видалив ту порожню колонку."
+        ]
+      ]
+    },
+    {
+      "title": "Предмет — завжди it",
+      "examples": [
+        [
+          "Where is the table? It's in the kitchen.",
+          "Де стіл? Він на кухні."
+        ]
+      ]
+    },
+    {
+      "title": "Погода, час, відстань — it",
+      "examples": [
+        [
+          "It's cold today.",
+          "Сьогодні холодно."
+        ],
+        [
+          "It's ten kilometres to the station.",
+          "До вокзалу десять кілометрів."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Was chatting with a colleague.",
+      "right": "I was chatting with a colleague.",
+      "why": "Без I речення неповне."
+    },
+    {
+      "wrong": "Where is the table? He is in the kitchen.",
+      "right": "It is in the kitchen.",
+      "why": "Українські предмети мають рід, англійські — ні: стіл, лампа, вікно — це it."
+    }
+  ]
+}

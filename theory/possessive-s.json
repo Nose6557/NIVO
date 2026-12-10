@@ -1,0 +1,43 @@
+{
+  "id": "possessive-s",
+  "title": "Присвійний 's: Anna's bag",
+  "category": "vocabulary",
+  "topics": [
+    "a1-poss-s",
+    "a2-voc-possessive-s",
+    "art-no-det-stack"
+  ],
+  "lead": "Щоб сказати «чиє», до імені чи іменника-людини додаємо **'s**.",
+  "formula": [
+    "одна особа: my brother**'s** car",
+    "множина на -s: my parents**'** house",
+    "неправильна множина: the children**'s** room"
+  ],
+  "examples": [
+    [
+      "This is Max's bike.",
+      "Це велосипед Макса."
+    ],
+    [
+      "The error came from Bill's email, not from mine.",
+      "Помилка прийшла з листа Білла, а не з мого."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "the car of my brother",
+      "right": "my brother's car",
+      "why": "Про людей природніше 's."
+    },
+    {
+      "wrong": "the Bill's email",
+      "right": "Bill's email",
+      "why": "'s уже робить іменник визначеним — the зайве."
+    },
+    {
+      "wrong": "the my phone",
+      "right": "my phone",
+      "why": "Артикль і присвійний займенник разом не вживаються."
+    }
+  ]
+}

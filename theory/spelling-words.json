@@ -1,0 +1,71 @@
+{
+  "id": "spelling-words",
+  "title": "Правопис: queue, until, cancelled",
+  "category": "spelling",
+  "topics": [
+    "sp-queue",
+    "sp-updated-typo",
+    "sp-double-letters",
+    "sp-cyrillic-latin"
+  ],
+  "lead": "Кілька слів і правил, у яких найчастіше помиляються.",
+  "cases": [
+    {
+      "title": "Подвоєння приголосної",
+      "markers": [
+        "until — одне l",
+        "till — два l"
+      ],
+      "examples": [
+        [
+          "cancelled · travelled · partially",
+          "британський правопис подвоює l"
+        ]
+      ]
+    },
+    {
+      "title": "-y → -ied",
+      "examples": [
+        [
+          "copy → copied · try → tried",
+          "після приголосного y змінюється на i"
+        ]
+      ]
+    },
+    {
+      "title": "Слова, які просто треба знати",
+      "examples": [
+        [
+          "queue · lose (втрачати) / loose (вільний) · updated",
+          "черга · втрачати / вільний · оновлено"
+        ]
+      ]
+    },
+    {
+      "title": "Не змішувати кирилицю й латиницю",
+      "examples": [
+        [
+          "Created, не Сreated",
+          "українська «С» виглядає так само, але пошук і перевірка її не знайдуть"
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "untill",
+      "right": "until",
+      "why": "Одне l."
+    },
+    {
+      "wrong": "loosing quality",
+      "right": "losing quality",
+      "why": "lose → losing, одне o."
+    },
+    {
+      "wrong": "copyed",
+      "right": "copied",
+      "why": "y → i перед -ed."
+    }
+  ]
+}

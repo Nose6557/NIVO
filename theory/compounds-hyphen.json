@@ -1,0 +1,42 @@
+{
+  "id": "compounds-hyphen",
+  "title": "Складені слова й дефіс",
+  "category": "spelling",
+  "topics": [
+    "sp-product-compound",
+    "sp-hyphenation"
+  ],
+  "lead": "Складене означення **перед** іменником пишемо через дефіс, а **після** дієслова — окремо.",
+  "note": "Назви брендів пишемо одним словом, як у самого бренду: `YouTube`, `PayPal`, `GitHub`.",
+  "examples": [
+    [
+      "a well-known issue",
+      "відома проблема"
+    ],
+    [
+      "The issue is well known.",
+      "Проблема добре відома."
+    ],
+    [
+      "a two-hour meeting",
+      "двогодинна зустріч"
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "a well known issue",
+      "right": "a well-known issue",
+      "why": "Перед іменником — дефіс."
+    },
+    {
+      "wrong": "a two-hours meeting",
+      "right": "a two-hour meeting",
+      "why": "У складеному означенні — однина."
+    },
+    {
+      "wrong": "You Tube",
+      "right": "YouTube",
+      "why": "Бренд — одним словом."
+    }
+  ]
+}

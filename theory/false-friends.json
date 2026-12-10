@@ -1,0 +1,36 @@
+{
+  "id": "false-friends",
+  "title": "Хибні друзі: actual, current",
+  "category": "vocabulary",
+  "topics": [
+    "voc-current-vs-actual"
+  ],
+  "lead": "Слова, схожі на українські, але з іншим значенням.",
+  "formula": [
+    "**actual** — справжній, фактичний (не «актуальний»)",
+    "**current** — поточний, нинішній",
+    "**relevant** — актуальний, доречний"
+  ],
+  "examples": [
+    [
+      "What is your current salary?",
+      "Яка в тебе зараз зарплата?"
+    ],
+    [
+      "The actual cost was twice as high.",
+      "Фактична вартість виявилась удвічі більшою."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "actual version",
+      "right": "current version",
+      "why": "Поточна версія — current."
+    },
+    {
+      "wrong": "This topic is very actual.",
+      "right": "This topic is very relevant.",
+      "why": "«Актуальна тема» — relevant."
+    }
+  ]
+}

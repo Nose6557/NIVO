@@ -80,6 +80,9 @@ stale-while-revalidate. Після першого завантаження пр�
 | `package.json`, `package-lock.json` | залежності Storybook; сам застосунок збірки не має |
 | `banks/index.json` | маніфест банку: список паків, категорії, рівні, домени |
 | `banks/*.json` | паки питань |
+| `theory/index.json` | список карток теорії в порядку показу |
+| `theory/*.json` | картки теорії: одна картка на кілька пов'язаних тем банку |
+| `theory.html` | перегляд і перевірка теорії: картки як у застосунку, покриття тем, помилки формату, питання теми під карткою, кнопка «Редагувати» на GitHub |
 
 Порядок підключення скриптів фіксований: `version.js` → `config.js` → `store.js` →
 `level.js` → `ui/*.js` → `onboard.js` → `app.js`. `version.js` має бути першим (з нього
@@ -164,6 +167,47 @@ stale-while-revalidate. Після першого завантаження пр�
 
 Тема — це конкретне правило. Саме за `topic` рахується статистика слабких місць,
 тому однакове правило в різних питаннях має мати однаковий ключ.
+
+---
+
+## Теорія
+
+Картки теорії лежать у `theory/<id>.json`, список — у `theory/index.json`. Картка
+покриває кілька пов'язаних тем банку через поле `topics`: так A2 і B1 бачать ту саму
+теорію. Кожна тема — щонайбільше в одній картці. Словникові слова (`scored: false`)
+теорії не мають.
+
+```json
+{
+  "id": "present-perfect",
+  "title": "Present Perfect",
+  "category": "tenses",
+  "topics": ["a2-ten-present-perfect-ever", "ten-present-perfect"],
+  "lead": "Дія вже сталася, але важлива **зараз**…",
+  "formula": ["+ I / you **have** + V3", "− **haven't** + V3", "? **Have** you …?"],
+  "note": "V3 — третя форма: `worked`, `seen`.",
+  "cases": [{ "title": "Досвід", "markers": ["ever", "never"],
+              "examples": [["I've been to Kraków twice.", "Я двічі був у Кракові."]] }],
+  "examples": [["They haven't replied yet.", "Вони ще не відповіли."]],
+  "mistakes": [{ "wrong": "I live here for five years.", "right": "I've lived here for five years.",
+                 "why": "Період, що триває досі, — Present Perfect." }],
+  "compare": { "title": "Сусідня тема: Past Simple",
+               "items": [{ "name": "Present Perfect", "when": "…", "markers": ["ever"], "example": "…" },
+                         { "name": "Past Simple", "when": "…", "example": "…" }],
+               "note": "…" }
+}
+```
+
+Обов'язкові поля — `id` (збігається з назвою файлу), `title`, `category`, `topics`, `lead`;
+решта — за потреби. Рядок формули, що починається з `+ `, `− ` або `? `, отримує кольоровий знак.
+Розмітка в текстах: `` `англійський фрагмент` `` і `**жирний**`.
+
+**Як правити.** Відкрити `theory.html` (локально або на nivo-work.pages.dev), знайти картку,
+натиснути «Редагувати» — GitHub відкриє файл у гілці `work`. Після коміту Cloudflare перезбирає
+прев'ю, і `theory.html` вгорі покаже, чи все гаразд: покриття тем, невідомі теми, тему у двох
+картках, незакриту розмітку, зламаний JSON. Нова картка — новий файл плюс рядок у `theory/index.json`.
+
+Малює картку компонент `ui/theory-card.js` — той самий піде в режим теми в застосунку.
 
 ---
 

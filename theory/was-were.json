@@ -1,0 +1,42 @@
+{
+  "id": "was-were",
+  "title": "Минулий час be: was / were",
+  "category": "tenses",
+  "topics": [
+    "a1-past-be",
+    "a2-ten-was-were"
+  ],
+  "lead": "Минулий час від to be має дві форми. Вибір залежить лише від підмета.",
+  "formula": [
+    "+ I / he / she / it **was**",
+    "+ we / you / they **were**",
+    "− wasn't / weren't",
+    "? **Was** he …? · **Were** they …?"
+  ],
+  "examples": [
+    [
+      "I was tired yesterday.",
+      "Учора я був утомлений."
+    ],
+    [
+      "They were at the meeting.",
+      "Вони були на зустрічі."
+    ],
+    [
+      "Where were you last night?",
+      "Де ти був учора ввечері?"
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "They was late.",
+      "right": "They were late.",
+      "why": "Множина — were."
+    },
+    {
+      "wrong": "I were at home.",
+      "right": "I was at home.",
+      "why": "З I — was (were з I лише в умовних: If I were you…)."
+    }
+  ]
+}

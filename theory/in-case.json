@@ -1,0 +1,26 @@
+{
+  "id": "in-case",
+  "title": "in case чи in case of",
+  "category": "syntax",
+  "topics": [
+    "syn-in-case"
+  ],
+  "lead": "**in case of** + іменник — «у разі». **in case** + речення — «про всяк випадок, якщо».",
+  "examples": [
+    [
+      "In case of any problems, just ping me.",
+      "У разі проблем просто напиши мені."
+    ],
+    [
+      "Take an umbrella in case it rains.",
+      "Візьми парасольку, раптом буде дощ."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "In case any problems, ping me.",
+      "right": "In case of any problems, ping me.",
+      "why": "Перед іменником потрібне of."
+    }
+  ]
+}

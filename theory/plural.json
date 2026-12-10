@@ -1,0 +1,68 @@
+{
+  "id": "plural",
+  "title": "Множина іменників",
+  "category": "agreement",
+  "topics": [
+    "a1-plural-s",
+    "a2-agr-plural-irregular",
+    "agr-plural-roles",
+    "a1-adj-no-plural",
+    "a1-how-many"
+  ],
+  "lead": "Більшість іменників утворюють множину через **-s**. Кілька десятків — неправильні, їх треба знати. А прикметник англійською взагалі не змінюється.",
+  "formula": [
+    "book → books · bus → buses · city → cities",
+    "child → **children** · person → **people** · man → **men** · woman → **women**",
+    "foot → **feet** · tooth → **teeth** · mouse → **mice**"
+  ],
+  "cases": [
+    {
+      "title": "Після числа, all, many, how many — множина",
+      "examples": [
+        [
+          "All visitors must wear a badge.",
+          "Усі відвідувачі мають носити бейдж."
+        ],
+        [
+          "How many brothers do you have?",
+          "Скільки в тебе братів?"
+        ]
+      ]
+    },
+    {
+      "title": "Про категорію людей загалом — множина без артикля",
+      "examples": [
+        [
+          "Admins can see the full list.",
+          "Адміністратори бачать повний список."
+        ]
+      ]
+    },
+    {
+      "title": "Прикметник — без -s",
+      "examples": [
+        [
+          "They are good students.",
+          "Вони хороші студенти."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "three childs",
+      "right": "three children",
+      "why": "Неправильна множина."
+    },
+    {
+      "wrong": "goods students",
+      "right": "good students",
+      "why": "Прикметник не має множини."
+    },
+    {
+      "wrong": "How many brother…",
+      "right": "How many brothers…",
+      "why": "Після How many — множина."
+    }
+  ]
+}

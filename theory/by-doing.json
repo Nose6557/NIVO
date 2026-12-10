@@ -1,0 +1,31 @@
+{
+  "id": "by-doing",
+  "title": "by + -ing — яким способом",
+  "category": "prepositions",
+  "topics": [
+    "prep-by-doing"
+  ],
+  "lead": "Як ти чогось досяг. Українською — дієприслівник: «дивлячись», «читаючи».",
+  "examples": [
+    [
+      "I learned English by watching films.",
+      "Я вивчив англійську, дивлячись фільми."
+    ],
+    [
+      "You can save time by using shortcuts.",
+      "Можна зекономити час, користуючись гарячими клавішами."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "by watch films",
+      "right": "by watching films",
+      "why": "Після by — -ing."
+    },
+    {
+      "wrong": "with watching films",
+      "right": "by watching films",
+      "why": "Спосіб — by."
+    }
+  ]
+}

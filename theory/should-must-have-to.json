@@ -1,0 +1,52 @@
+{
+  "id": "should-must-have-to",
+  "title": "should, have to, mustn't",
+  "category": "tenses",
+  "topics": [
+    "a2-mod-should",
+    "a2-mod-have-to",
+    "a2-mod-mustnt"
+  ],
+  "lead": "Три різні відтінки: порада, необхідність і заборона.",
+  "cases": [
+    {
+      "title": "should — порада",
+      "examples": [
+        [
+          "You should see a doctor.",
+          "Тобі варто піти до лікаря."
+        ]
+      ]
+    },
+    {
+      "title": "have to — треба, так склалися обставини",
+      "examples": [
+        [
+          "She has to work on Saturday.",
+          "Їй доводиться працювати в суботу."
+        ]
+      ]
+    },
+    {
+      "title": "mustn't — не можна, заборона",
+      "examples": [
+        [
+          "You mustn't smoke here.",
+          "Тут не можна курити."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "You don't have to smoke here.",
+      "right": "You mustn't smoke here.",
+      "why": "`don't have to` — «не обов'язково», а не «не можна»."
+    },
+    {
+      "wrong": "She have to work.",
+      "right": "She has to work.",
+      "why": "have to змінюється як звичайне дієслово: he / she has to."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "the-more",
+  "title": "The more …, the more …",
+  "category": "syntax",
+  "topics": [
+    "c1-syn-the-more"
+  ],
+  "lead": "«Що більше …, то …». **The** стоїть в обох частинах, після нього — вищий ступінь.",
+  "examples": [
+    [
+      "The more data we collect, the more accurate our forecasts become.",
+      "Що більше даних ми збираємо, то точніші прогнози."
+    ],
+    [
+      "The sooner, the better.",
+      "Що швидше, то краще."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "More data we collect, more accurate…",
+      "right": "The more data we collect, the more accurate…",
+      "why": "the в обох частинах обов'язкове."
+    }
+  ]
+}

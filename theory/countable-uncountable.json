@@ -1,0 +1,54 @@
+{
+  "id": "countable-uncountable",
+  "title": "Злічувані й незлічувані: much, many, a lot of",
+  "category": "agreement",
+  "topics": [
+    "a2-agr-uncountable-verb",
+    "voc-advice-uncountable",
+    "a2-voc-much-many",
+    "a2-voc-a-lot-of",
+    "voc-fewer-less"
+  ],
+  "lead": "Незлічувані іменники (гроші, порада, новини, інформація) не мають множини, не вживаються з a/an і беруть дієслово **в однині**. Від цього залежить і вибір much / many, less / fewer.",
+  "formula": [
+    "злічувані: many, few / fewer, a / an, числа",
+    "незлічувані: much, little / less, some",
+    "обидва: a lot of, some, any, no"
+  ],
+  "note": "Типові незлічувані: `advice`, `information`, `news`, `money`, `traffic`, `furniture`, `luggage`, `equipment`, `feedback`.",
+  "examples": [
+    [
+      "The news is very good today.",
+      "Новини сьогодні дуже хороші."
+    ],
+    [
+      "How much money do you need?",
+      "Скільки грошей тобі потрібно?"
+    ],
+    [
+      "There is a lot of traffic today.",
+      "Сьогодні великий трафік."
+    ],
+    [
+      "Fewer people, less coffee.",
+      "Менше людей, менше кави."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "an advice / advices",
+      "right": "some advice / a piece of advice",
+      "why": "advice не рахується."
+    },
+    {
+      "wrong": "The news are good.",
+      "right": "The news is good.",
+      "why": "news — однина, попри -s."
+    },
+    {
+      "wrong": "less people",
+      "right": "fewer people",
+      "why": "Людей можна порахувати — fewer."
+    }
+  ]
+}

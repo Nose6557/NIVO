@@ -1,0 +1,26 @@
+{
+  "id": "lest",
+  "title": "lest — щоб не",
+  "category": "syntax",
+  "topics": [
+    "c2-syn-lest"
+  ],
+  "lead": "Книжний сполучник мети-застереження. Після нього — базова форма або should.",
+  "examples": [
+    [
+      "Document the edge cases now, lest you forget them.",
+      "Задокументуй крайні випадки зараз, щоб не забути."
+    ],
+    [
+      "He spoke quietly lest he should wake the baby.",
+      "Він говорив тихо, щоб не розбудити дитину."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "lest you don't forget",
+      "right": "lest you forget",
+      "why": "lest уже містить «не»."
+    }
+  ]
+}

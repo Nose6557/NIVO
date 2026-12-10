@@ -1,0 +1,30 @@
+{
+  "id": "this-that",
+  "title": "this / that / these / those",
+  "category": "vocabulary",
+  "topics": [
+    "a1-this-that"
+  ],
+  "lead": "Вибір залежить від двох речей: **близько чи далеко** і **однина чи множина**.",
+  "formula": [
+    "близько: **this** (однина) · **these** (множина)",
+    "далеко: **that** (однина) · **those** (множина)"
+  ],
+  "examples": [
+    [
+      "These books here are mine.",
+      "Ці книжки тут — мої."
+    ],
+    [
+      "Who is that man over there?",
+      "Хто той чоловік он там?"
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "This books",
+      "right": "These books",
+      "why": "Множина — these."
+    }
+  ]
+}

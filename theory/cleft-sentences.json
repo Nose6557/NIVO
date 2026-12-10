@@ -1,0 +1,53 @@
+{
+  "id": "cleft-sentences",
+  "title": "Розщеплені речення: What we need is…",
+  "category": "syntax",
+  "topics": [
+    "syn-cleft",
+    "c1-syn-cleft-what",
+    "c1-syn-cleft-itwas",
+    "c2-syn-cleft-all"
+  ],
+  "lead": "Щоб наголосити на одній частині, речення «розщеплюють» на дві. Українською схожу роль грає інтонація або «саме».",
+  "cases": [
+    {
+      "title": "What … is …",
+      "examples": [
+        [
+          "What we need is a clearer onboarding flow.",
+          "Що нам потрібно, то це зрозуміліший онбординг."
+        ]
+      ]
+    },
+    {
+      "title": "It was … that …",
+      "examples": [
+        [
+          "It was the supplier, not the courier, that caused the delay.",
+          "Затримку спричинив саме постачальник, а не кур'єр."
+        ]
+      ]
+    },
+    {
+      "title": "All … was + інфінітив без to — «лише»",
+      "examples": [
+        [
+          "All we did was rename the column.",
+          "Ми лише перейменували колонку."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "What the department needs most are clear priorities.",
+      "right": "What the department needs most is a clear set of priorities.",
+      "why": "Після What-частини присудок у однині."
+    },
+    {
+      "wrong": "All we did was to rename it.",
+      "right": "All we did was rename it.",
+      "why": "Після All … did was — інфінітив без to."
+    }
+  ]
+}

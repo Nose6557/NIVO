@@ -1,0 +1,35 @@
+{
+  "id": "no-not",
+  "title": "no чи not",
+  "category": "vocabulary",
+  "topics": [
+    "voc-no-vs-not"
+  ],
+  "lead": "**not** заперечує дієслово, прикметник чи прислівник. **no** = not any — стоїть перед іменником.",
+  "examples": [
+    [
+      "This feature is no longer relevant.",
+      "Ця функція більше не актуальна."
+    ],
+    [
+      "It's not ready.",
+      "Це не готово."
+    ],
+    [
+      "There are no tickets left.",
+      "Квитків не лишилося."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "It's no relevant.",
+      "right": "It's not relevant.",
+      "why": "Перед прикметником — not."
+    },
+    {
+      "wrong": "no anymore",
+      "right": "no longer / not … anymore",
+      "why": "Стала форма — no longer."
+    }
+  ]
+}

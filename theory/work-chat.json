@@ -1,0 +1,58 @@
+{
+  "id": "work-chat",
+  "title": "Робоче листування: без скорочень, коротко підтверджуй",
+  "category": "register",
+  "topics": [
+    "reg-abbreviations",
+    "reg-acknowledgement"
+  ],
+  "lead": "У робочих повідомленнях англійці коротко підтверджують отримане й уникають сленгових скорочень.",
+  "cases": [
+    {
+      "title": "Підтвердити",
+      "markers": [
+        "Sounds good",
+        "Will do",
+        "Got it",
+        "Noted"
+      ],
+      "examples": [
+        [
+          "— Could you review the spec by Friday? — Will do.",
+          "— Переглянеш специфікацію до п'ятниці? — Зроблю."
+        ],
+        [
+          "— The meeting is moved to 3 p.m. — Noted, thanks.",
+          "— Зустріч перенесли на 15:00. — Прийнято, дякую."
+        ]
+      ]
+    },
+    {
+      "title": "Повністю, а не скорочено",
+      "markers": [
+        "IDK → I'm not sure",
+        "thx → thanks",
+        "lmk → let me know",
+        "asap → as soon as possible"
+      ],
+      "examples": [
+        [
+          "Please let me know as soon as possible.",
+          "Дайте, будь ласка, знати якомога швидше."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Pls lmk asap.",
+      "right": "Please let me know as soon as possible.",
+      "why": "Клієнту — повними словами."
+    },
+    {
+      "wrong": "Ok.",
+      "right": "Got it, thanks. / Noted.",
+      "why": "Одне «Ok» звучить сухо — додай підтвердження."
+    }
+  ]
+}

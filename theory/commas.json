@@ -1,0 +1,82 @@
+{
+  "id": "commas",
+  "title": "Коми: що англійською інакше",
+  "category": "syntax",
+  "topics": [
+    "syn-comma-splice",
+    "syn-comma-splice2",
+    "syn-parenthetical",
+    "syn-intro-comma",
+    "syn-no-comma-thatclause"
+  ],
+  "lead": "Англійська пунктуація не копіює українську. Три правила закривають більшість помилок.",
+  "cases": [
+    {
+      "title": "Два повні речення не з'єднуються самою комою",
+      "markers": [
+        "кома + and / but / so",
+        "крапка",
+        "крапка з комою"
+      ],
+      "examples": [
+        [
+          "The logs were empty, so I checked the network.",
+          "Логи були порожні, тож я перевірив мережу."
+        ],
+        [
+          "The logs were empty. I checked the network.",
+          "Логи були порожні. Я перевірив мережу."
+        ]
+      ]
+    },
+    {
+      "title": "Кома після ввідного слова на початку",
+      "markers": [
+        "Initially,",
+        "Actually,",
+        "However,",
+        "So,"
+      ],
+      "examples": [
+        [
+          "Initially, we used a modal.",
+          "Спершу ми використовували модальне вікно."
+        ]
+      ]
+    },
+    {
+      "title": "Без коми перед that-підрядним",
+      "examples": [
+        [
+          "It seems this is not a bug.",
+          "Здається, це не баг."
+        ],
+        [
+          "I think we should wait.",
+          "Думаю, нам варто зачекати."
+        ]
+      ]
+    },
+    {
+      "title": "Вставні слова — з обох боків",
+      "examples": [
+        [
+          "Only admins (managers, to be precise) can edit this.",
+          "Редагувати можуть лише адміністратори (точніше, менеджери)."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "I checked the settings, I created a new user.",
+      "right": "I checked the settings and created a new user.",
+      "why": "Дві повні думки — сполучник або крапка."
+    },
+    {
+      "wrong": "I think, that we should wait.",
+      "right": "I think that we should wait.",
+      "why": "Перед that кома не ставиться."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "negative-prefixes",
+  "title": "Заперечні префікси: un-, in-, im-, dis-",
+  "category": "word formation",
+  "topics": [
+    "wf-negative-prefixes",
+    "c1-wf-negative-prefix"
+  ],
+  "lead": "Префікс перетворює слово на протилежне. Вибір залежить від походження й першої літери кореня.",
+  "formula": [
+    "**un-**: unhappy, unable, unclear (найчастіший)",
+    "**in-**: inaccurate, inconsistent, inefficient",
+    "**im-** перед p / m: impossible, immature",
+    "**il-** перед l: illegal · **ir-** перед r: irrelevant",
+    "**dis-**: disagree, dishonest"
+  ],
+  "examples": [
+    [
+      "The data turned out to be inaccurate.",
+      "Дані виявились неточними."
+    ],
+    [
+      "His account was inconsistent with the evidence.",
+      "Його версія суперечила доказам."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "unpossible",
+      "right": "impossible",
+      "why": "Перед p — im-."
+    },
+    {
+      "wrong": "unrelevant",
+      "right": "irrelevant",
+      "why": "Перед r — ir-."
+    }
+  ]
+}

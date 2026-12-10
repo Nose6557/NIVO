@@ -1,0 +1,38 @@
+{
+  "id": "superlatives",
+  "title": "Найвищий ступінь: the biggest",
+  "category": "vocabulary",
+  "topics": [
+    "a2-comp-superlative",
+    "a2-art-the-superlative",
+    "art-the-superlative"
+  ],
+  "lead": "Найкращий серед усіх. Короткі прикметники — **-est**, довгі — **most**. Артикль **the** обов'язковий.",
+  "formula": [
+    "the small**est** · the big**gest** · the eas**iest**",
+    "the **most** beautiful · the **most** interesting",
+    "the **best** · the **worst** · the **furthest**"
+  ],
+  "examples": [
+    [
+      "That was the best day of my life.",
+      "Це був найкращий день у моєму житті."
+    ],
+    [
+      "It was the most beautiful beach we had ever seen.",
+      "Це був найгарніший пляж, який ми бачили."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "It's best day.",
+      "right": "It's the best day.",
+      "why": "Без the — не можна."
+    },
+    {
+      "wrong": "the most big",
+      "right": "the biggest",
+      "why": "Короткий прикметник — з -est."
+    }
+  ]
+}

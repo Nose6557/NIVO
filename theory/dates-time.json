@@ -1,0 +1,63 @@
+{
+  "id": "dates-time",
+  "title": "Дати і час",
+  "category": "vocabulary",
+  "topics": [
+    "a1-ordinal-dates",
+    "a1-telling-time"
+  ],
+  "lead": "У датах — **порядкові** числівники. Годину називають відносно найближчої години: «після» чи «до».",
+  "cases": [
+    {
+      "title": "Дати",
+      "markers": [
+        "first",
+        "second",
+        "third",
+        "fourth",
+        "twenty-first"
+      ],
+      "examples": [
+        [
+          "My birthday is on the third of March.",
+          "Мій день народження третього березня."
+        ]
+      ]
+    },
+    {
+      "title": "Час",
+      "markers": [
+        "half past",
+        "quarter past",
+        "quarter to",
+        "o'clock"
+      ],
+      "examples": [
+        [
+          "7:30 — It's half past seven.",
+          "Пів на восьму."
+        ],
+        [
+          "7:15 — It's quarter past seven.",
+          "Чверть на восьму."
+        ],
+        [
+          "7:45 — It's quarter to eight.",
+          "За чверть восьма."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "on the three of March",
+      "right": "on the third of March",
+      "why": "У даті — порядковий числівник."
+    },
+    {
+      "wrong": "half to eight",
+      "right": "half past seven",
+      "why": "«Пів на восьму» англійською — «пів після сьомої»."
+    }
+  ]
+}

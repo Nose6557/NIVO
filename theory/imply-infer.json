@@ -1,0 +1,26 @@
+{
+  "id": "imply-infer",
+  "title": "imply чи infer",
+  "category": "vocabulary",
+  "topics": [
+    "c2-voc-imply-infer"
+  ],
+  "lead": "**imply** — натякати (робить джерело). **infer** — робити висновок (робить читач).",
+  "examples": [
+    [
+      "The logs imply a race condition.",
+      "Логи вказують на стан гонитви."
+    ],
+    [
+      "From the logs, we inferred a race condition.",
+      "З логів ми зробили висновок про стан гонитви."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "Are you inferring that I'm wrong?",
+      "right": "Are you implying that I'm wrong?",
+      "why": "Натякаєш ти — imply."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "auxiliaries",
+  "title": "Допоміжні дієслова: одного досить",
+  "category": "tenses",
+  "topics": [
+    "ten-aux-mixing"
+  ],
+  "lead": "Кожен час має своє допоміжне дієслово. Змішувати їх або додавати be «про всяк випадок» не можна.",
+  "formula": [
+    "Past Continuous: was / were + -ing",
+    "Пасив у минулому: was / were + V3",
+    "Звичайне дієслово в Present Simple — без am / is / are"
+  ],
+  "examples": [
+    [
+      "Sorry, I was chatting with a colleague.",
+      "Вибач, я переписувався з колегою."
+    ],
+    [
+      "These two pages already exist.",
+      "Ці дві сторінки вже існують."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "I was been chatting.",
+      "right": "I was chatting.",
+      "why": "Past Continuous — was + -ing, без been."
+    },
+    {
+      "wrong": "These pages are exist.",
+      "right": "These pages exist.",
+      "why": "exist — повноцінне дієслово, be тут зайве."
+    },
+    {
+      "wrong": "I am agree.",
+      "right": "I agree.",
+      "why": "agree — дієслово, не прикметник."
+    }
+  ]
+}

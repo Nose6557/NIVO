@@ -1,0 +1,36 @@
+{
+  "id": "used-to",
+  "title": "used to",
+  "category": "tenses",
+  "topics": [
+    "ten-used-to"
+  ],
+  "lead": "Звичка або стан у минулому, яких **тепер уже немає**. Українською — «раніше …».",
+  "formula": [
+    "+ **used to** + базова форма",
+    "− **didn't use to** + базова форма",
+    "? **Did** you **use to** …?"
+  ],
+  "examples": [
+    [
+      "I used to play football every weekend.",
+      "Раніше я щовихідних грав у футбол."
+    ],
+    [
+      "There used to be a cinema here.",
+      "Колись тут був кінотеатр."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "I use to play football as a kid.",
+      "right": "I used to play football as a kid.",
+      "why": "У стверджувальному реченні — used, з -d."
+    },
+    {
+      "wrong": "I'm used to get up early.",
+      "right": "I used to get up early.",
+      "why": "`be used to + -ing` — інше: «звик до чогось» (I'm used to getting up early)."
+    }
+  ]
+}

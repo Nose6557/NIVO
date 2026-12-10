@@ -1,0 +1,76 @@
+{
+  "id": "present-simple",
+  "title": "Present Simple",
+  "category": "tenses",
+  "topics": [
+    "a1-pres-simple-3rd",
+    "a1-pres-simple-neg",
+    "a2-ten-present-3rd",
+    "agr-third-person",
+    "agr-team-requests"
+  ],
+  "lead": "Те, що відбувається регулярно або є фактом: звички, розклад, постійні стани. Головна пастка — **-s** у третій особі однини.",
+  "formula": [
+    "+ I / you / we / they **work**",
+    "+ he / she / it **works**",
+    "− I **don't** work · she **doesn't** work",
+    "? **Do** you work? · **Does** she work?"
+  ],
+  "note": "Після `doesn't` і `does` дієслово вже без -s: `she doesn't work`, `does she work?`. Правопис: `go → goes`, `watch → watches`, `study → studies`, `have → has`.",
+  "cases": [
+    {
+      "title": "Звичка або повторювана дія",
+      "markers": [
+        "every day",
+        "usually",
+        "often",
+        "on Mondays"
+      ],
+      "examples": [
+        [
+          "I drink coffee every morning.",
+          "Я п'ю каву щоранку."
+        ]
+      ]
+    },
+    {
+      "title": "Факт, постійний стан",
+      "examples": [
+        [
+          "My brother lives in Kyiv.",
+          "Мій брат живе в Києві."
+        ]
+      ]
+    },
+    {
+      "title": "Підмет-«він»: людина, річ, компанія",
+      "examples": [
+        [
+          "The client needs a CSV export.",
+          "Клієнтові потрібен експорт у CSV."
+        ],
+        [
+          "Our family spends a lot of time outdoors.",
+          "Наша родина багато часу проводить надворі."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "He like coffee.",
+      "right": "He likes coffee.",
+      "why": "Третя особа однини — завжди -s."
+    },
+    {
+      "wrong": "She doesn't likes tea.",
+      "right": "She doesn't like tea.",
+      "why": "-s уже «сидить» у doesn't, дієслово — базове."
+    },
+    {
+      "wrong": "The user close the banner.",
+      "right": "The user closes the banner.",
+      "why": "«The user», «the team», «my mom» — це he / she / it, тож теж -s."
+    }
+  ]
+}

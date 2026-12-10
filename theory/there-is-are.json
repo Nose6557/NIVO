@@ -1,0 +1,37 @@
+{
+  "id": "there-is-are",
+  "title": "there is / there are",
+  "category": "syntax",
+  "topics": [
+    "a1-there-is-are",
+    "a2-agr-there-is-are"
+  ],
+  "lead": "Так кажуть, що щось **є, існує** десь. Українською — «На столі книжка», англійською — `There is a book on the table`.",
+  "formula": [
+    "**There is** + однина / незлічуване",
+    "**There are** + множина",
+    "? **Is there** …? · **Are there** …?"
+  ],
+  "examples": [
+    [
+      "There is a book on the table.",
+      "На столі лежить книжка."
+    ],
+    [
+      "There are two supermarkets near my house.",
+      "Біля мого дому два супермаркети."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "On the table is a book.",
+      "right": "There is a book on the table.",
+      "why": "Новий предмет вводимо через there is."
+    },
+    {
+      "wrong": "There is two shops.",
+      "right": "There are two shops.",
+      "why": "Дієслово узгоджується з тим, що йде після нього."
+    }
+  ]
+}

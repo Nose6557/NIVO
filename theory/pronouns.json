@@ -1,0 +1,44 @@
+{
+  "id": "pronouns",
+  "title": "Займенники: I — me — my",
+  "category": "vocabulary",
+  "topics": [
+    "a1-poss-adj",
+    "a1-object-pron",
+    "a2-voc-object-pronoun",
+    "voc-object-pronouns"
+  ],
+  "lead": "Займенник змінює форму залежно від ролі: хто діє, на кого спрямована дія, чиє це.",
+  "formula": [
+    "хто: I · you · he · she · it · we · they",
+    "кого / кому: me · you · him · her · it · us · them",
+    "чий: my · your · his · her · its · our · their"
+  ],
+  "note": "Українського «свій» немає: обираємо за власником — `her job`, `his car`, `their house`.",
+  "examples": [
+    [
+      "Where is Tom? I can't see him.",
+      "Де Том? Я його не бачу."
+    ],
+    [
+      "Can you give the keys to me?",
+      "Можеш дати мені ключі?"
+    ],
+    [
+      "Anna loves her job.",
+      "Анна любить свою роботу."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "between you and I",
+      "right": "between you and me",
+      "why": "Після прийменника — об'єктна форма."
+    },
+    {
+      "wrong": "Anna loves his job.",
+      "right": "Anna loves her job.",
+      "why": "Присвійний займенник — за власником (Anna → her)."
+    }
+  ]
+}

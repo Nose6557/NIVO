@@ -1,0 +1,31 @@
+{
+  "id": "ed-ing-adjectives",
+  "title": "-ed чи -ing: bored чи boring",
+  "category": "word formation",
+  "topics": [
+    "a2-wf-ed-ing",
+    "a2-wf-ed-person",
+    "wf-ed-vs-ing"
+  ],
+  "lead": "**-ing** — те, що **викликає** почуття. **-ed** — той, хто його **відчуває**.",
+  "formula": [
+    "boring / bored · interesting / interested · confusing / confused · tiring / tired"
+  ],
+  "examples": [
+    [
+      "The lesson was boring, so I was bored.",
+      "Урок був нудний, тож мені було нудно."
+    ],
+    [
+      "The new rules are confusing — the team is confused.",
+      "Нові правила заплутані, команда розгублена."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "I am boring.",
+      "right": "I am bored.",
+      "why": "«Мені нудно» — bored. I am boring = «я нудний»."
+    }
+  ]
+}

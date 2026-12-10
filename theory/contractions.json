@@ -1,0 +1,41 @@
+{
+  "id": "contractions",
+  "title": "Скорочення й апостроф",
+  "category": "spelling",
+  "topics": [
+    "a1-contractions",
+    "sp-apostrophe"
+  ],
+  "lead": "Апостроф стоїть **на місці пропущеної літери**.",
+  "formula": [
+    "it is → **it's** · I am → **I'm** · do not → **don't**",
+    "cannot → **can't** · will not → **won't** · they are → **they're**"
+  ],
+  "examples": [
+    [
+      "It's cold today.",
+      "Сьогодні холодно."
+    ],
+    [
+      "I can't open the file.",
+      "Я не можу відкрити файл."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "its cold",
+      "right": "it's cold",
+      "why": "it's = it is."
+    },
+    {
+      "wrong": "the app and it's settings",
+      "right": "the app and its settings",
+      "why": "its — «його», присвійний, без апострофа."
+    },
+    {
+      "wrong": "cant",
+      "right": "can't",
+      "why": "Без апострофа — помилка."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "make-do-take",
+  "title": "make, do, take",
+  "category": "vocabulary",
+  "topics": [
+    "a2-voc-make-do",
+    "voc-make-do",
+    "voc-take-screenshot"
+  ],
+  "lead": "Українське «робити» і «зробити фото» перекладаються різними дієсловами. Це сталі сполуки — їх запам'ятовують.",
+  "cases": [
+    {
+      "title": "do — робота, обов'язки, загальна діяльність",
+      "markers": [
+        "do homework",
+        "do the dishes",
+        "do a favour",
+        "do business",
+        "do your best"
+      ],
+      "examples": [
+        [
+          "I need to do my homework.",
+          "Мені треба зробити домашнє."
+        ]
+      ]
+    },
+    {
+      "title": "make — створити, виготовити, результат",
+      "markers": [
+        "make a decision",
+        "make a mistake",
+        "make money",
+        "make a call",
+        "make dinner"
+      ],
+      "examples": [
+        [
+          "Let's make a plan.",
+          "Давай складемо план."
+        ]
+      ]
+    },
+    {
+      "title": "take — фото, скриншот, час, рішення взяти",
+      "markers": [
+        "take a photo",
+        "take a screenshot",
+        "take a break",
+        "take time"
+      ],
+      "examples": [
+        [
+          "I'll take a screenshot of the error.",
+          "Я зроблю скриншот помилки."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "make homework",
+      "right": "do homework",
+      "why": "Обов'язок — do."
+    },
+    {
+      "wrong": "do a mistake",
+      "right": "make a mistake",
+      "why": "Помилку роблять через make."
+    },
+    {
+      "wrong": "make a photo",
+      "right": "take a photo",
+      "why": "Фото — take."
+    }
+  ]
+}

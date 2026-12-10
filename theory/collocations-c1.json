@@ -1,0 +1,44 @@
+{
+  "id": "collocations-c1",
+  "title": "Сталі сполуки C1: pose a threat, set a precedent",
+  "category": "vocabulary",
+  "topics": [
+    "c1-voc-coll-distinction",
+    "c1-voc-coll-threat",
+    "c1-voc-coll-brunt",
+    "c1-voc-coll-precedent"
+  ],
+  "lead": "В академічному й діловому стилі іменник «вимагає» конкретного дієслова. Українською часто кажемо «створити» чи «зробити» для всього.",
+  "formula": [
+    "**draw** a distinction (between)",
+    "**pose** a threat / a risk / a challenge",
+    "**bear** the brunt of",
+    "**set** a precedent"
+  ],
+  "examples": [
+    [
+      "Unregulated data collection may pose a threat to privacy.",
+      "Неконтрольований збір даних може загрожувати приватності."
+    ],
+    [
+      "Small retailers bore the brunt of the new tariffs.",
+      "Основний удар нових мит прийняли дрібні рітейлери."
+    ],
+    [
+      "This would set a dangerous precedent.",
+      "Це створило б небезпечний прецедент."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "create a threat",
+      "right": "pose a threat",
+      "why": "Стала сполука — pose."
+    },
+    {
+      "wrong": "make a distinction",
+      "right": "draw a distinction",
+      "why": "Книжний варіант — draw (make теж трапляється в розмовній мові)."
+    }
+  ]
+}

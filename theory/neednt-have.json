@@ -1,0 +1,31 @@
+{
+  "id": "neednt-have",
+  "title": "needn't have чи didn't need to",
+  "category": "tenses",
+  "topics": [
+    "c1-mod-needntvsdidnt"
+  ],
+  "lead": "Обидва означають «не було потреби», але по-різному кажуть, **чи дію виконали**.",
+  "mistakes": [
+    {
+      "wrong": "I needn't have to go.",
+      "right": "I needn't have gone.",
+      "why": "needn't have + третя форма, без to."
+    }
+  ],
+  "compare": {
+    "title": "Зробили чи ні",
+    "items": [
+      {
+        "name": "needn't have + V3",
+        "when": "Зробили, хоча не було потреби",
+        "example": "We needn't have booked the hall — only six people came."
+      },
+      {
+        "name": "didn't need to + дієслово",
+        "when": "Не було потреби, тож (зазвичай) і не робили",
+        "example": "We didn't need to book — the hall was free."
+      }
+    ]
+  }
+}

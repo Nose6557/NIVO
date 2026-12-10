@@ -1,0 +1,26 @@
+{
+  "id": "nominalisation",
+  "title": "Номіналізація: review замість to review",
+  "category": "register",
+  "topics": [
+    "c1-reg-nominalisation"
+  ],
+  "lead": "Діловий стиль любить **іменники** замість дієслів: так текст звучить формальніше й щільніше.",
+  "examples": [
+    [
+      "The report calls for a thorough review of procedures.",
+      "Звіт вимагає ретельного перегляду процедур."
+    ],
+    [
+      "We decided → We made a decision.",
+      "Ми вирішили → Ми ухвалили рішення."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "a thorough reviewing",
+      "right": "a thorough review",
+      "why": "Після a + прикметник — іменник."
+    }
+  ]
+}

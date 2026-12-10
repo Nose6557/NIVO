@@ -1,0 +1,57 @@
+{
+  "id": "can-could",
+  "title": "can / could",
+  "category": "tenses",
+  "topics": [
+    "a1-can-ability",
+    "a1-can-request",
+    "a2-mod-could-past",
+    "a2-syn-modal-bare"
+  ],
+  "lead": "**can** — уміння, можливість, прохання. **could** — уміння в минулому або ввічливіше прохання. Як і всі модальні дієслова, вони не змінюються й вимагають базової форми **без to**.",
+  "formula": [
+    "can / could / must / should / will + базова форма",
+    "− can't · couldn't",
+    "? Can I …? · Could you …?"
+  ],
+  "cases": [
+    {
+      "title": "Уміння",
+      "examples": [
+        [
+          "I can swim very well.",
+          "Я дуже добре плаваю."
+        ],
+        [
+          "When I was five, I could read.",
+          "У п'ять років я вже вмів читати."
+        ]
+      ]
+    },
+    {
+      "title": "Прохання й дозвіл",
+      "examples": [
+        [
+          "Can I pay by card?",
+          "Можна заплатити карткою?"
+        ],
+        [
+          "Could you help me, please?",
+          "Не могли б ви мені допомогти?"
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "I can to swim.",
+      "right": "I can swim.",
+      "why": "Після модальних to не ставиться."
+    },
+    {
+      "wrong": "She cans drive.",
+      "right": "She can drive.",
+      "why": "Модальні не мають -s у третій особі."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "question-words",
+  "title": "Питальні слова й порядок у питанні",
+  "category": "syntax",
+  "topics": [
+    "a1-question-word",
+    "a1-question-when-how",
+    "a2-syn-question-order"
+  ],
+  "lead": "Спеціальне питання: питальне слово → допоміжне дієслово → підмет → основне дієслово. Цей порядок не змінюється в жодному часі.",
+  "formula": [
+    "? Питальне слово + do / does / did + підмет + дієслово?",
+    "? Питальне слово + am / is / are / was + підмет …?"
+  ],
+  "cases": [
+    {
+      "title": "Яке слово обрати",
+      "markers": [
+        "what — що",
+        "where — де",
+        "when — коли",
+        "why — чому",
+        "how — як",
+        "who — хто"
+      ],
+      "examples": [
+        [
+          "Where do you live?",
+          "Де ти живеш?"
+        ],
+        [
+          "When is your birthday?",
+          "Коли твій день народження?"
+        ],
+        [
+          "Why are you late?",
+          "Чому ти запізнився?"
+        ],
+        [
+          "Who is that man?",
+          "Хто той чоловік?"
+        ]
+      ]
+    },
+    {
+      "title": "Питання в минулому",
+      "examples": [
+        [
+          "Where did you go last summer?",
+          "Куди ти їздив минулого літа?"
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Where you went?",
+      "right": "Where did you go?",
+      "why": "Потрібне did, а після нього — базова форма go."
+    },
+    {
+      "wrong": "What time it is?",
+      "right": "What time is it?",
+      "why": "У прямому питанні be стоїть перед підметом."
+    }
+  ]
+}

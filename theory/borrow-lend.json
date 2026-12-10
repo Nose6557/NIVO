@@ -1,0 +1,31 @@
+{
+  "id": "borrow-lend",
+  "title": "borrow чи lend",
+  "category": "vocabulary",
+  "topics": [
+    "voc-borrow-lend"
+  ],
+  "lead": "Українське «позичити» — це два різні англійські слова, залежно від напрямку.",
+  "mistakes": [
+    {
+      "wrong": "Can you borrow me 100 hryvnias?",
+      "right": "Can you lend me 100 hryvnias?",
+      "why": "Ти мені даєш — lend."
+    }
+  ],
+  "compare": {
+    "title": "Хто кому",
+    "items": [
+      {
+        "name": "borrow",
+        "when": "Беру в когось на час",
+        "example": "Can I borrow your umbrella?"
+      },
+      {
+        "name": "lend",
+        "when": "Даю комусь на час",
+        "example": "Can you lend me your umbrella?"
+      }
+    ]
+  }
+}

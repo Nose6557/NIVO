@@ -28,6 +28,7 @@ const SHELL = [
   "ui/level-badge.js",
   "ui/category-bar.js",
   "ui/result-row.js",
+  "ui/theory-card.js",
   "store.js",
   "config.js",
   "favicon/icon.svg",
@@ -65,8 +66,8 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // Питання → network-first, фолбек на кеш (працює офлайн після першого завантаження).
-  if (url.pathname.includes("/banks/")) {
+  // Питання й теорія → network-first, фолбек на кеш (працює офлайн після першого завантаження).
+  if (url.pathname.includes("/banks/") || url.pathname.includes("/theory/")) {
     e.respondWith(
       fetch(req)
         .then((res) => { caches.open(CACHE).then((c) => c.put(req, res.clone())); return res; })

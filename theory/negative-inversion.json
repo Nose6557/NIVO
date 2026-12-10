@@ -1,0 +1,67 @@
+{
+  "id": "negative-inversion",
+  "title": "Інверсія після Never, Not only, Only after",
+  "category": "syntax",
+  "topics": [
+    "ord-inversion-negative",
+    "c1-syn-inversion-notonly",
+    "c1-syn-inversion-never",
+    "c1-syn-inversion-only",
+    "c1-syn-inversion-littledid",
+    "c1-syn-inversion-nosooner",
+    "c2-syn-inversion-so-adj",
+    "c1-syn-such-was"
+  ],
+  "lead": "Якщо речення починається із заперечного чи обмежувального слова, далі йде **питальний порядок**: допоміжне дієслово перед підметом. Це книжний, підсилювальний стиль.",
+  "formula": [
+    "Never / Rarely / Seldom + have / do / did + підмет + …",
+    "Not only + did he …, but he also …",
+    "Only after / Only when + …, + did we …",
+    "No sooner had … **than** … · Hardly had … **when** …"
+  ],
+  "cases": [
+    {
+      "title": "So / Such + be + підмет",
+      "examples": [
+        [
+          "So severe was the storm that the airport closed.",
+          "Шторм був такий сильний, що аеропорт закрили."
+        ],
+        [
+          "Such was the demand that the servers crashed.",
+          "Попит був такий, що сервери впали."
+        ]
+      ]
+    }
+  ],
+  "examples": [
+    [
+      "Never have I seen such a badly written spec.",
+      "Ніколи я не бачив такої погано написаної специфікації."
+    ],
+    [
+      "Not only did he miss the deadline, but he also lost the client.",
+      "Він не лише зірвав дедлайн, а й втратив клієнта."
+    ],
+    [
+      "Only after the audit did we realise the problem.",
+      "Лише після аудиту ми усвідомили проблему."
+    ],
+    [
+      "Little did she know that the contract was signed.",
+      "Вона й гадки не мала, що контракт уже підписали."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "Never I have seen…",
+      "right": "Never have I seen…",
+      "why": "Допоміжне — перед підметом."
+    },
+    {
+      "wrong": "No sooner had it started when…",
+      "right": "No sooner had it started than…",
+      "why": "No sooner — тільки з than."
+    }
+  ]
+}
