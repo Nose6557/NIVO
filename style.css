@@ -745,10 +745,15 @@ body:has(#avatar-dropdown:not([hidden])) #screen-home::after{
 .th-chip.weak{border-color:var(--orange)}
 
 .th-lib h1{font-size:28px; margin-bottom:8px}
-.th-lib .seg-row{display:flex; gap:8px; margin:12px 0 20px}
-.th-lib .seg-row button{font:inherit; font-size:14px; color:var(--text-muted); border:1px solid var(--border);
-  border-radius:99px; padding:8px 16px; min-height:40px; cursor:pointer}
+.th-lib .seg-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(40px,1fr)); gap:6px; margin:12px 0 20px}
+.th-lib .seg-row button{font:inherit; font-size:14px; font-weight:600; color:var(--text-muted); border:1px solid var(--border);
+  border-radius:99px; padding:8px 0; min-height:44px; cursor:pointer; position:relative}
+.th-lib .seg-row button[data-level]{color:var(--level-color)}
+.th-lib .seg-row button:hover{border-color:var(--text-muted)}
 .th-lib .seg-row button[aria-pressed="true"]{color:var(--gray-900); background:var(--text); border-color:var(--text)}
+.th-lib .seg-row button[data-level][aria-pressed="true"]{background:var(--level-color); border-color:var(--level-color)}
+.th-lib .seg-row button.mine::after{content:""; position:absolute; top:4px; right:6px; width:6px; height:6px;
+  border-radius:50%; background:currentColor}
 .th-group{margin-bottom:24px}
 .th-group h2{font-family:'IBM Plex Sans',sans-serif; font-size:12px; letter-spacing:.06em; text-transform:uppercase;
   color:var(--text-muted); font-weight:500; margin-bottom:8px}

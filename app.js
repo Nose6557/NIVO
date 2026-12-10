@@ -256,9 +256,12 @@ async function closeTheory() {
   show("home");
 }
 
-let theoryFilterMine = true;
+/* Фільтр списку теорії: null — усі рівні, інакше рівень. undefined — ще не обирали:
+   тоді відкриваємо на рівні користувача. */
+let theoryFilter;
 
 async function openTheoryList() {
+  theoryFilter = undefined;   // з головної список щоразу відкривається на твоєму рівні
   const stats = await Store.getStats();
   renderTheoryList(stats.weak);
   show("theory-list");
@@ -266,10 +269,24 @@ async function openTheoryList() {
 
 function renderTheoryList(weak) {
   const lv = window.Level ? Level.current().level : null;
-  const mine = theoryFilterMine && lv;
-  $("th-f-mine").setAttribute("aria-pressed", String(!!mine));
-  $("th-f-all").setAttribute("aria-pressed", String(!mine));
-  $("th-f-mine").hidden = !lv;
+  if (theoryFilter === undefined) theoryFilter = lv || null;
+  const mine = theoryFilter;
+
+  // Кнопки рівнів: «Усі» і лише ті рівні, для яких є хоч одна картка.
+  const seg = $("th-levels");
+  seg.innerHTML = "";
+  const withCards = new Set(THEORY.flatMap(cardLevels));
+  [null, ...Level.ORDER.filter(l => withCards.has(l))].forEach(l => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = l === null ? "Усі" : l;
+    if (l) b.dataset.level = l;
+    if (l && l === lv) b.classList.add("mine");
+    b.title = l === lv ? "Твій рівень" : "";
+    b.setAttribute("aria-pressed", String(l === mine));
+    b.onclick = () => { theoryFilter = l; renderTheoryList(weak); track("theory-filter", { level: l || "all" }); };
+    seg.appendChild(b);
+  });
 
   const box = $("th-list");
   box.innerHTML = "";
@@ -278,7 +295,7 @@ function renderTheoryList(weak) {
     const cards = THEORY
       .filter(c => c.category === cat)
       .map(c => ({ c, levels: cardLevels(c), weak: cardIsWeak(c, weak) }))
-      .filter(x => x.levels.length && (!mine || x.levels.includes(lv)))
+      .filter(x => x.levels.length && (!mine || x.levels.includes(mine)))
       .sort((a, b) => (b.weak - a.weak) ||
         (Level.ORDER.indexOf(a.levels[0]) - Level.ORDER.indexOf(b.levels[0])));
     if (!cards.length) return;
@@ -316,6 +333,7 @@ function renderTheoryList(weak) {
     box.appendChild(g);
   });
   if (!box.children.length) box.innerHTML = '<p class="note dim">Для цього рівня теорії поки немає.</p>';
+
 }
 
 /* Блок на головній: картки слабких тем, а якщо їх немає — кілька тем свого рівня. */
@@ -1202,8 +1220,7 @@ $("btn-theory").onclick = openTheoryList;
 $("btn-theory-list-back").onclick = async () => { await renderHome(); show("home"); };
 $("btn-theory-back").onclick = closeTheory;
 $("btn-theory-practice").onclick = () => theoryCard && startTopicSession(theoryCard);
-$("th-f-mine").onclick = async () => { theoryFilterMine = true; renderTheoryList((await Store.getStats()).weak); };
-$("th-f-all").onclick = async () => { theoryFilterMine = false; renderTheoryList((await Store.getStats()).weak); };
+
 $("btn-home").onclick = async () => { await renderHome(); show("home"); };
 
 function closeExportModal() {
