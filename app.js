@@ -886,6 +886,163 @@ async function finish() {
   show("result");
 }
 
+/* ---------- встановлення PWA ----------
+   Пропонуємо не з першого візиту: картка на головній з'являється після першої
+   звичайної сесії, «Не зараз» ховає її на 7 днів. У меню аватара пункт
+   «Встановити застосунок» доступний завжди, поки встановлення можливе.
+   Chromium (Android, десктоп) дає beforeinstallprompt: ховаємо системну плашку
+   й показуємо свій запит за кнопкою. На iPhone/iPad такої події немає —
+   кнопка відкриває шторку з трьома кроками через «Поділитися». */
+const INSTALL_SNOOZE_KEY = "nivo.installSnooze";
+const INSTALL_SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
+let installPrompt = null;      // відкладена подія beforeinstallprompt; prompt() працює лише раз
+let installDone = false;       // appinstalled у цій вкладці: вона сама лишається в браузері
+let installSessions = 0;       // звичайних сесій завершено (оновлює renderHome)
+let installCardTracked = false;
+let installSheetOpen = false;
+let installReturnFocus = null;
+
+function isStandalone() {
+  try {
+    if (window.matchMedia && matchMedia("(display-mode: standalone)").matches) return true;
+  } catch (e) { /* старі браузери без matchMedia */ }
+  return navigator.standalone === true;
+}
+
+// iPadOS у режимі «як на комп'ютері» називає себе Mac, але має сенсорний екран
+function isIOS() {
+  const ua = navigator.userAgent || "";
+  return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+}
+
+function canInstall() {
+  if (installDone || isStandalone()) return false;
+  return !!installPrompt || isIOS();
+}
+
+const installPlatform = () => installPrompt ? "prompt" : "ios";
+
+function installSnoozed() {
+  try { return Number(localStorage.getItem(INSTALL_SNOOZE_KEY) || 0) > Date.now(); }
+  catch (e) { return false; }
+}
+
+function snoozeInstall() {
+  try { localStorage.setItem(INSTALL_SNOOZE_KEY, String(Date.now() + INSTALL_SNOOZE_MS)); } catch (e) {}
+}
+
+// Викликається з renderHome (з кількістю сесій) і на події встановлення (без аргументу)
+function renderInstall(sessions) {
+  if (typeof sessions === "number") installSessions = sessions;
+  const can = canInstall();
+  $("btn-install-menu").hidden = !can;
+  const show = can && installSessions > 0 && !installSnoozed();
+  $("install-card").hidden = !show;
+  if (show && !installCardTracked) {
+    installCardTracked = true;
+    track("install-card", { platform: installPlatform() });
+  }
+}
+
+async function startInstall(from) {
+  track("install-click", { from, platform: installPlatform() });
+  if (installPrompt) {
+    const ev = installPrompt;
+    installPrompt = null;
+    try {
+      ev.prompt();
+      const choice = await ev.userChoice;
+      const outcome = choice && choice.outcome;
+      track("install-outcome", { outcome: outcome || "unknown" });
+      // Відмовились у системному вікні — картка не нагадує ще 7 днів, як після «Не зараз»
+      if (outcome === "dismissed") snoozeInstall();
+    } catch (e) { /* запит уже використано або браузер його скасував */ }
+    renderInstall();
+    return;
+  }
+  if (isIOS()) openInstallSheet();
+}
+
+function openInstallSheet() {
+  if (installSheetOpen) return;
+  const active = document.activeElement;
+  // З меню аватара фокус повертаємо на аватар: сам пункт ховається разом із меню
+  installReturnFocus = active && active.closest && active.closest(".avatar-menu") ? $("avatar-btn") : active;
+  closeAvatarMenu();
+  $("install-sheet-panel").style.transform = "";
+  $("install-sheet").hidden = false;
+  document.body.classList.add("sheet-open");
+  installSheetOpen = true;
+  track("install-ios-sheet");
+  $("install-sheet-close").focus({ preventScroll: true });
+}
+
+function closeInstallSheet() {
+  if (!installSheetOpen) return;
+  installSheetOpen = false;
+  $("install-sheet").hidden = true;
+  if (!sheetOpen) document.body.classList.remove("sheet-open");
+  const f = installReturnFocus;
+  installReturnFocus = null;
+  if (f && f.focus && document.contains(f)) f.focus({ preventScroll: true });
+}
+
+// Свайп униз за «ручку» — як у шторки теорії, але без запису в історію
+(function installSheetDrag() {
+  const head = $("install-sheet-head"), panel = $("install-sheet-panel");
+  let y0 = null, t0 = 0, dy = 0;
+  head.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    y0 = e.clientY; t0 = performance.now(); dy = 0;
+    panel.classList.add("dragging");
+    head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener("pointermove", e => {
+    if (y0 === null) return;
+    dy = Math.max(0, e.clientY - y0);
+    panel.style.transform = `translateY(${dy}px)`;
+  });
+  const end = () => {
+    if (y0 === null) return;
+    const fast = dy / Math.max(1, performance.now() - t0) > 0.6;
+    panel.classList.remove("dragging");
+    y0 = null;
+    if (dy > 120 || (fast && dy > 30)) {
+      panel.style.transform = "translateY(100%)";
+      setTimeout(closeInstallSheet, 180);
+    } else {
+      panel.style.transform = "";
+    }
+  };
+  head.addEventListener("pointerup", end);
+  head.addEventListener("pointercancel", end);
+})();
+
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  installPrompt = e;
+  renderInstall();
+});
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  installDone = true;
+  closeInstallSheet();
+  renderInstall();
+});
+
+$("btn-install").onclick = () => startInstall("card");
+$("btn-install-menu").onclick = () => startInstall("menu");
+$("btn-install-later").onclick = () => {
+  snoozeInstall();
+  track("install-later");
+  $("install-card").hidden = true;
+  $("btn-start").focus({ preventScroll: true });
+};
+$("install-sheet-close").onclick = closeInstallSheet;
+$("install-sheet-ok").onclick = closeInstallSheet;
+$("install-sheet-backdrop").onclick = closeInstallSheet;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && installSheetOpen) closeInstallSheet(); });
+
 /* ---------- головний екран ---------- */
 // найдовший ланцюг is_correct поспіль у хронологічному масиві відповідей
 function longestCorrectRun(answers) {
@@ -941,6 +1098,7 @@ async function renderHome() {
   renderHomeTheory(LAST_WEAK);
   renderLevelBadge(LAST_ANSWERS);
   renderLevelMenu();
+  renderInstall(stats.sessions.length);
 }
 
 /* ---------- бейдж рівня ---------- */
