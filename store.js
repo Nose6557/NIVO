@@ -63,6 +63,44 @@
     } catch { return []; }
   }
 
+  /* ---------- графік повернень тем: 1 / 3 / 7 / 21 день ----------
+     Тема з «Вправ з теми» повертається у звичайні сесії: крок 0 — через день.
+     Правильна відповідь на тему, чий строк настав, переводить на наступний крок
+     (+3, +7, +21 день); після кроку +21 графік знімається. Помилка в звичайній
+     сесії скидає графік на крок 0. Поля в рядку теми: review_step (0…3 або null),
+     next_review (ISO-дата або null). */
+  const REVIEW_DAYS = [1, 3, 7, 21];
+  const DAY_MS = 864e5;
+  const inDays = (now, d) => new Date(now + d * DAY_MS).toISOString();
+
+  function reviewAfter(prev, answers, practice, now = Date.now()) {
+    let step = prev && prev.review_step != null ? prev.review_step : null;
+    let next = prev && prev.next_review ? prev.next_review : null;
+    if (practice) return { review_step: 0, next_review: inDays(now, REVIEW_DAYS[0]) };
+    for (const a of answers) {
+      if (step === null) continue;               // тема без графіка — нічого не рахуємо
+      if (!a.is_correct) { step = 0; next = inDays(now, REVIEW_DAYS[0]); continue; }
+      if (!next || Date.parse(next) > now) continue;   // строк ще не настав
+      step++;
+      if (step >= REVIEW_DAYS.length) { step = null; next = null; }
+      else next = inDays(now, REVIEW_DAYS[step]);
+    }
+    return { review_step: step, next_review: next };
+  }
+
+  /* Поки міграцію з README не виконано, графік акаунта живе на пристрої:
+     окрема мапа в localStorage для кожного користувача. */
+  const LS_REVIEW = "nivo_review_v1:";
+  function readReviewMap(uid) {
+    try { return JSON.parse(localStorage.getItem(LS_REVIEW + uid) || "{}") || {}; } catch { return {}; }
+  }
+  function writeReviewMap(uid, m) {
+    try {
+      if (Object.keys(m).length) localStorage.setItem(LS_REVIEW + uid, JSON.stringify(m));
+      else localStorage.removeItem(LS_REVIEW + uid);
+    } catch {}
+  }
+
   /* ---------- авторизація ---------- */
   const Store = {
     get mode() { return mode; },
@@ -181,6 +219,7 @@
           if (!a.is_correct) d.weak[k].errors++;
           // правильні поспіль у темі: дві — і тема більше не слабка
           d.weak[k].ok_streak = a.is_correct ? (d.weak[k].ok_streak || 0) + 1 : 0;
+          Object.assign(d.weak[k], reviewAfter(d.weak[k], [a], false));
           d.weak[k].last_seen = new Date().toISOString();
         });
         writeLocal(d);
@@ -191,7 +230,8 @@
        рахується з таблиці answers, а відповідь одразу після прочитаного правила
        його б завищувала. Оновлюємо лише слабкі місця: помилка робить тему слабкою,
        а правильна відповідь тут тему не закриває — закривають її дві правильні
-       поспіль у звичайних сесіях, коли правило вже не перед очима. */
+       поспіль у звичайних сесіях, коли правило вже не перед очима. Кожна тема
+       вправ отримує графік повернень (крок 0 — через день). */
     async savePractice(answers) {
       if (!answers.length) return;
       bumpPracticeDay(answers.length);   // для денної цілі: у answers вправи не потрапляють
@@ -205,6 +245,7 @@
         if (!d.weak[k]) d.weak[k] = { item_key: k, category: a.category, attempts: 0, errors: 0 };
         d.weak[k].attempts++;
         if (!a.is_correct) { d.weak[k].errors++; d.weak[k].ok_streak = 0; }
+        Object.assign(d.weak[k], reviewAfter(d.weak[k], [a], true));
         d.weak[k].last_seen = new Date().toISOString();
       });
       writeLocal(d);
@@ -214,13 +255,37 @@
     // рядки без неї — решта лічильників не має від цього страждати.
     _okStreakCol: true,
 
+    // Колонки графіка повернень (review_step, next_review) — ще пізніші. Без них
+    // графік тримаємо в localStorage для цього користувача (див. readReviewMap).
+    _reviewCols: true,
+
+    // select("*") повертає лише наявні колонки: немає ключа — немає колонки.
+    _detectReviewCols(rows) {
+      if (this._reviewCols && rows && rows.length && !("review_step" in rows[0])) {
+        this._reviewCols = false;
+        console.warn("weak_items: колонок review_step / next_review ще немає — графік повернень тримаємо на пристрої, потрібна міграція з README");
+      }
+    },
+
+    // Рядки weak_items із графіком: з колонок, а без них — з мапи на пристрої.
+    _withReviews(rows) {
+      this._detectReviewCols(rows);
+      const m = readReviewMap(user.id);
+      if (this._reviewCols && !Object.keys(m).length) return rows;
+      return rows.map(r => {
+        const loc = m[r.item_key];
+        if (!loc || (this._reviewCols && r.next_review != null)) return r;
+        return { ...r, review_step: loc.review_step, next_review: loc.next_review };
+      });
+    },
+
     async _bumpWeak(answers, practice = false) {
       // читаємо наявні записи, оновлюємо лічильники, пишемо назад
       const keys = [...new Set(answers.map(a => a.item_key))];
       const { data: existing } = await sb.from("weak_items")
         .select("*").eq("user_id", user.id).in("item_key", keys);
       const map = {};
-      (existing || []).forEach(r => { map[r.item_key] = r; });
+      this._withReviews(existing || []).forEach(r => { map[r.item_key] = r; });
 
       const rows = keys.map(k => {
         const mine = answers.filter(a => a.item_key === k);
@@ -235,20 +300,41 @@
           attempts: prev.attempts + mine.length,
           errors: prev.errors + mine.filter(a => !a.is_correct).length,
           ok_streak: okStreak,
+          ...reviewAfter(prev, mine, practice),
           last_seen: new Date().toISOString()
         };
       });
-      const put = withStreak => sb.from("weak_items").upsert(
-        withStreak ? rows : rows.map(({ ok_streak, ...r }) => r),
-        { onConflict: "user_id,item_key" }
-      );
-      let { error } = await put(this._okStreakCol);
-      if (error && this._okStreakCol && this._missingCol(error)) {
-        this._okStreakCol = false;
-        console.warn("weak_items: колонки ok_streak ще немає — пишемо без неї, потрібна міграція з README");
-        ({ error } = await put(false));
+      const strip = r => {
+        const o = { ...r };
+        if (!this._okStreakCol) delete o.ok_streak;
+        if (!this._reviewCols) { delete o.review_step; delete o.next_review; }
+        return o;
+      };
+      const put = () => sb.from("weak_items").upsert(rows.map(strip), { onConflict: "user_id,item_key" });
+      let { error } = await put();
+      // Невідома колонка: спершу вимикаємо ту, яку назвав сервер; якщо не назвав —
+      // найновіші (графік), потім ok_streak. Кожну — один раз.
+      for (let i = 0; i < 2 && error && this._missingCol(error); i++) {
+        const msg = ((error.message || "") + " " + (error.details || "")).toLowerCase();
+        if (this._reviewCols && (msg.includes("review") || !msg.includes("ok_streak"))) {
+          this._reviewCols = false;
+          console.warn("weak_items: колонок review_step / next_review ще немає — графік повернень тримаємо на пристрої, потрібна міграція з README");
+        } else if (this._okStreakCol) {
+          this._okStreakCol = false;
+          console.warn("weak_items: колонки ok_streak ще немає — пишемо без неї, потрібна міграція з README");
+        } else break;
+        ({ error } = await put());
       }
       if (error) console.warn("weak upsert", error);
+
+      // Графік на пристрої: без колонок — основне сховище; з колонками — прибираємо
+      // те, що вже лежить на сервері.
+      const m = readReviewMap(user.id);
+      rows.forEach(r => {
+        if (!this._reviewCols && r.next_review) m[r.item_key] = { review_step: r.review_step, next_review: r.next_review };
+        else if (!this._reviewCols || !error) delete m[r.item_key];
+      });
+      writeReviewMap(user.id, m);
     },
 
     /* ---------- профіль і рівень ---------- */
@@ -332,7 +418,7 @@
         return {
           sessions: s.data || [],
           answers: a.data || [],
-          weak: w.data || []
+          weak: this._withReviews(w.data || [])
         };
       }
       const d = readLocal();

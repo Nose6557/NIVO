@@ -84,7 +84,7 @@ function mapAuthError(err) {
 /* ---------- навігація між екранами ---------- */
 /* Спільна шапка видна на розділах (головна, список теорії). Деталі (картка) мають
    власну компактну панель, гра й онбординг — без шапки. */
-const TOPBAR_SCREENS = new Set(["home", "theory-list"]);
+const TOPBAR_SCREENS = new Set(["home", "theory-list", "tense-map"]);
 
 function show(name, { scroll = 0 } = {}) {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
@@ -92,6 +92,7 @@ function show(name, { scroll = 0 } = {}) {
   currentScreen = name;
   $("app-topbar").hidden = !TOPBAR_SCREENS.has(name);
   $("btn-topbar-back").hidden = name === "home";
+  $("btn-topbar-back").setAttribute("aria-label", name === "tense-map" ? "До списку тем" : "На головну");
   window.scrollTo(0, scroll);
 }
 let currentScreen = "auth";
@@ -269,8 +270,9 @@ window.addEventListener("popstate", e => {
   const st = e.state && e.state.nivo;
   if (sheetOpen) { closeSheet({ fromHistory: true }); return; }
   // Поза теорією системне «назад» нічого не робить: так випадково не загубиш сесію.
-  if (currentScreen !== "theory" && currentScreen !== "theory-list") return;
+  if (currentScreen !== "theory" && currentScreen !== "theory-list" && currentScreen !== "tense-map") return;
   if (st && st.screen === "theory-list") { show("theory-list", { scroll: listScroll }); return; }
+  if (st && st.screen === "tense-map") { show("tense-map", { scroll: mapScroll }); return; }
   if (st && st.screen === "theory") { renderTheoryScreen(st.id, st.from); return; }
   if (navBase === "result") show("result");
   else renderHome().then(() => show("home"));
@@ -281,6 +283,7 @@ function openTheory(id, from) {
   // Із питання — шторка поверх гри, а не окрема сторінка
   if (from === "play") { openSheet(id); return; }
   if (from === "list") listScroll = window.scrollY;
+  else if (from === "tenses") mapScroll = window.scrollY;
   else navBase = from;
   navPush({ screen: "theory", id, from });
   renderTheoryScreen(id, from);
@@ -298,7 +301,7 @@ function renderTheoryScreen(id, from) {
     eyebrow: "Теорія · " + (CAT_UA[card.category] || card.category)
   }));
   $("th-bar-title").textContent = card.title;
-  const label = { list: "До списку тем", result: "До підсумку", home: "На головну" };
+  const label = { list: "До списку тем", tenses: "До мапи часів", result: "До підсумку", home: "На головну" };
   $("btn-theory-back").setAttribute("aria-label", label[from] || "Назад");
   const n = Math.min(PRACTICE_LEN, cardQuestions(card).length);
   $("th-cta").hidden = !n;
@@ -407,6 +410,7 @@ async function openTheoryList() {
 }
 
 function renderTheoryList(weak) {
+  $("btn-tense-map").hidden = !THEORY.some(c => c.category === "tenses");
   const lv = window.Level ? Level.current().level : null;
   if (theoryFilter === undefined) theoryFilter = lv || null;
   const weakCount = THEORY.filter(c => cardIsWeak(c, weak)).length;
@@ -484,6 +488,102 @@ function renderTheoryList(weak) {
   if (!box.children.length) box.innerHTML = '<p class="note dim">Для цього рівня теорії поки немає.</p>';
 
 }
+
+/* ---------- мапа часів ----------
+   Усі картки категорії tenses за рівнями: картка стоїть під найнижчим рівнем своїх
+   питань. Точність — лише зі звичайних сесій (answers; вправи з теми туди не пишуться),
+   відповідь прив'язується до теми через id питання. «повторити» — тема слабка
+   або настав строк повернення. Рядок відкриває картку, «назад» вертає сюди. */
+let mapScroll = 0;
+let TOPIC_BY_QID = null;   // id питання -> тема, будується ліниво з BANK
+
+async function openTenseMap() {
+  listScroll = window.scrollY;
+  const stats = await Store.getStats();
+  renderTenseMap(stats);
+  navPush({ screen: "tense-map" });
+  show("tense-map");
+  track("tense-map");
+}
+
+function renderTenseMap(stats) {
+  if (!TOPIC_BY_QID) {
+    TOPIC_BY_QID = {};
+    BANK.forEach(q => { TOPIC_BY_QID[q.id] = q.topic; });
+  }
+  const byTopic = {};
+  (stats.answers || []).forEach(a => {
+    const t = TOPIC_BY_QID[a.question_id];
+    if (!t) return;
+    const d = byTopic[t] || (byTopic[t] = { n: 0, ok: 0 });
+    d.n++;
+    if (a.is_correct) d.ok++;
+  });
+  const weak = stats.weak || [];
+  const repeat = c => cardIsWeak(c, weak) || weak.some(w => isDue(w) && c.topics.includes(w.item_key));
+
+  const box = $("tmap-list");
+  box.innerHTML = "";
+  const cards = THEORY.filter(c => c.category === "tenses")
+    .map(c => ({ c, lvl: cardLevels(c)[0] }))
+    .filter(x => x.lvl);
+  Level.ORDER.forEach(lvl => {
+    const mine = cards.filter(x => x.lvl === lvl);
+    if (!mine.length) return;
+    const g = document.createElement("section");
+    g.className = "tmap-group";
+    g.dataset.level = lvl;
+    const h = document.createElement("h2");
+    h.textContent = lvl;
+    g.appendChild(h);
+    mine.forEach(({ c }) => {
+      const d = c.topics.reduce((s, t) => {
+        const x = byTopic[t];
+        if (x) { s.n += x.n; s.ok += x.ok; }
+        return s;
+      }, { n: 0, ok: 0 });
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "tmap-row";
+      const t = document.createElement("span");
+      t.className = "t";
+      t.textContent = c.title;
+      row.appendChild(t);
+      if (repeat(c)) {
+        const w = document.createElement("span");
+        w.className = "wk";
+        w.textContent = "повторити";
+        row.appendChild(w);
+      }
+      const acc = document.createElement("span");
+      acc.className = "tmap-acc";
+      if (d.n) {
+        const pct = Math.round(d.ok / d.n * 100);
+        const rail = document.createElement("span");
+        rail.className = "tmap-rail";
+        const fill = document.createElement("span");
+        fill.className = "tmap-fill" + (pct >= 80 ? " ok" : pct >= 50 ? " mid" : " low");
+        fill.style.width = pct + "%";
+        rail.appendChild(fill);
+        const v = document.createElement("span");
+        v.className = "tmap-pct";
+        v.textContent = pct + "%";
+        acc.append(rail, v);
+        row.title = `${d.ok} з ${d.n} правильно`;
+      } else {
+        acc.classList.add("none");
+        acc.textContent = "ще не було";
+      }
+      row.appendChild(acc);
+      row.onclick = () => openTheory(c.id, "tenses");
+      g.appendChild(row);
+    });
+    box.appendChild(g);
+  });
+  if (!box.children.length) box.innerHTML = '<p class="note dim">Карток про часи поки немає.</p>';
+}
+
+$("btn-tense-map").onclick = openTenseMap;
 
 /* Блок на головній: картки слабких тем, а якщо їх немає — кілька тем свого рівня. */
 function renderHomeTheory(weak) {
@@ -580,14 +680,32 @@ function isWeak(w) {
   return w.attempts >= 2 && w.errors / w.attempts > 0.3 && (w.ok_streak ?? 0) < 2;
 }
 
-/* Гарантовані повторення: до WEAK_SLOTS слабких тем з будь-якого рівня,
-   по одному питанню з кожної. Беремо теми з найвищою часткою помилок
-   (рівні — випадково), а питання — не з двох останніх сесій, якщо тема
-   має інші. taken — id, уже зайняті пробами. */
+/* ---------- інтервальні повернення тем (1 / 3 / 7 / 21 день) ----------
+   Графік ставить Store.savePractice після «Вправ з теми» і рухає Store.saveSession
+   (див. reviewAfter у store.js). Тут — лише вибір: тема, чий строк настав, займає
+   слот «Повторення» раніше за слабкі теми, а самі слоти спільні (WEAK_SLOTS). */
+function isDue(w, now = Date.now()) {
+  return !!w.next_review && Date.parse(w.next_review) <= now;
+}
+
+// Черга тем на повторення: спершу ті, чий строк настав (давніші першими),
+// потім слабкі — з найвищою часткою помилок (рівні — випадково).
+function reviewTopics(weak) {
+  const due = (weak || []).filter(w => isDue(w))
+    .sort((a, b) => Date.parse(a.next_review) - Date.parse(b.next_review));
+  const dueKeys = new Set(due.map(w => w.item_key));
+  const weakOnes = shuffle((weak || []).filter(w => isWeak(w) && !dueKeys.has(w.item_key)))
+    .sort((a, b) => b.errors / b.attempts - a.errors / a.attempts);
+  return [...due, ...weakOnes];
+}
+
+/* Гарантовані повторення: до WEAK_SLOTS тем з будь-якого рівня — спершу теми,
+   чий строк повернення настав, потім слабкі (див. reviewTopics), по одному
+   питанню з кожної. Питання — не з двох останніх сесій, якщо тема має інші.
+   taken — id, уже зайняті пробами. */
 function pickWeak(weak, taken) {
   const recent = Store.getRecentQids();
-  const topics = shuffle((weak || []).filter(isWeak))
-    .sort((a, b) => b.errors / b.attempts - a.errors / a.attempts);
+  const topics = reviewTopics(weak);
   const picked = [];
   for (const w of topics) {
     if (picked.length >= WEAK_SLOTS) break;
@@ -598,8 +716,8 @@ function pickWeak(weak, taken) {
     picked.push({ w, q: from[Math.floor(Math.random() * from.length)] });
   }
   if (topics.length) {
-    console.info(`повторення: ${picked.length} із ${topics.length} слабких тем — ` +
-      picked.map(p => `${p.w.item_key} (${p.w.errors}/${p.w.attempts}) → ${p.q.id}`).join(", "));
+    console.info(`повторення: ${picked.length} із ${topics.length} тем — ` +
+      picked.map(p => `${p.w.item_key} (${isDue(p.w) ? "строк " + p.w.review_step : p.w.errors + "/" + p.w.attempts}) → ${p.q.id}`).join(", "));
   }
   return picked.map(p => p.q);
 }
@@ -1799,6 +1917,7 @@ $("btn-again").onclick = () => PRACTICE ? startTopicSession(PRACTICE) : startSes
 $("btn-theory").onclick = openTheoryList;
 $("btn-topbar-back").onclick = () => navBack(goHomeFromTheory);
 $("btn-theory-back").onclick = () => navBack(() => theoryFrom === "list" ? show("theory-list", { scroll: listScroll })
+  : theoryFrom === "tenses" ? show("tense-map", { scroll: mapScroll })
   : theoryFrom === "result" ? show("result") : goHomeFromTheory());
 $("th-sheet-close").onclick = () => closeSheet();
 $("th-sheet-back").onclick = () => closeSheet();

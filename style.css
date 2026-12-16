@@ -893,3 +893,31 @@ body.sheet-open{overflow:hidden}
 .install-num{display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; width:28px; height:28px;
   border-radius:50%; background:var(--green); color:var(--gray-900); font-weight:700; font-size:14px}
 .install-ico{display:inline-block; width:22px; height:22px; vertical-align:-5px; margin:0 2px; color:var(--blue)}
+
+/* ——— мапа часів: вхід у списку теорії й окремий екран ——— */
+.tmap-entry{display:flex; flex-direction:column; align-items:flex-start; gap:2px; width:100%; margin-top:16px;
+  text-align:left; font:inherit; color:var(--text); background:var(--surface); border:1px solid var(--border);
+  border-left:4px solid var(--cyan); border-radius:16px; padding:12px 16px; min-height:56px; cursor:pointer}
+.tmap-entry[hidden]{display:none}
+.tmap-entry:hover{border-color:var(--text-muted); border-left-color:var(--cyan)}
+.tmap-entry:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
+.tmap-entry-t{font-size:16px; font-weight:600; color:#fff}
+.tmap-entry-t::after{content:" →"; color:var(--text-muted)}
+.tmap-entry-s{font-size:13px; color:var(--text-muted)}
+.tmap #tmap-list{margin-top:20px}
+.tmap-group{margin-bottom:24px}
+.tmap-group h2{display:inline-block; font-size:12px; font-weight:700; color:var(--gray-900);
+  background:var(--level-color, var(--text-muted)); border-radius:99px; padding:2px 10px; margin-bottom:8px}
+.tmap-row{display:flex; align-items:center; gap:10px; width:100%; text-align:left; font:inherit; color:var(--text);
+  background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:12px 14px; margin-bottom:8px;
+  min-height:52px; cursor:pointer}
+.tmap-row:hover{border-color:var(--text-muted)}
+.tmap-row .t{flex:1; min-width:0; font-size:15px; line-height:1.35}
+.tmap-row .wk{font-size:11px; color:var(--orange); border:1px solid var(--orange); border-radius:99px; padding:2px 7px; flex-shrink:0}
+.tmap-acc{display:flex; align-items:center; gap:8px; flex-shrink:0; width:96px}
+.tmap-acc.none{justify-content:flex-end; font-size:12px; color:var(--text-muted)}
+.tmap-rail{flex:1; height:6px; background:var(--border); border-radius:99px; overflow:hidden}
+.tmap-fill{display:block; height:100%; border-radius:99px}
+.tmap-fill.ok{background:var(--ok)} .tmap-fill.mid{background:var(--cyan)} .tmap-fill.low{background:var(--yellow)}
+.tmap-pct{font-family:'IBM Plex Sans',sans-serif; font-size:12px; color:var(--text-muted); width:34px; text-align:right;
+  font-variant-numeric:tabular-nums}

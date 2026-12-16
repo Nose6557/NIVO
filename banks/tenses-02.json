@@ -1,0 +1,2299 @@
+{
+  "schema": 2,
+  "pack": "tenses-02",
+  "title": "Часи — партія 2",
+  "topics": {},
+  "questions": [
+    {
+      "id": "a1-pres-simple-3rd-04",
+      "topic": "a1-pres-simple-3rd",
+      "level": "A1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "Anna ___ English very well.",
+      "options": [
+        "speaks",
+        "speak",
+        "speaking",
+        "is speak"
+      ],
+      "answer": "speaks",
+      "explain": "Anna = she, тому в Present Simple дієслово з -s: speaks.\n✗ speak — форма для I / you / we / they.\n✗ speaking — без is присудка немає.\n✗ is speak — be з базовою формою час не утворює.",
+      "ua": "Анна дуже добре розмовляє англійською."
+    },
+    {
+      "id": "a1-pres-simple-3rd-05",
+      "topic": "a1-pres-simple-3rd",
+      "level": "A1",
+      "type": "fill",
+      "domain": "general",
+      "prompt": "My cat ___ (sleep) on the sofa every day.",
+      "answer": "sleeps",
+      "accept": [
+        "sleeps"
+      ],
+      "explain": "My cat = it, а every day — звичка, тому Present Simple з -s: sleeps.\nДля I / you / we / they було б sleep.",
+      "ua": "Мій кіт щодня спить на дивані."
+    },
+    {
+      "id": "a1-pres-simple-3rd-06",
+      "topic": "a1-pres-simple-3rd",
+      "level": "A1",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "He",
+        "plays",
+        "tennis",
+        "on",
+        "Saturdays"
+      ],
+      "answer": "He plays tennis on Saturdays",
+      "explain": "He — 3-тя особа однини, тому plays з -s.\nOn Saturdays — регулярна дія, Present Simple.",
+      "ua": "Він грає в теніс по суботах."
+    },
+    {
+      "id": "a1-pres-simple-neg-04",
+      "topic": "a1-pres-simple-neg",
+      "level": "A1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "My parents ___ live in the city.",
+      "options": [
+        "don't",
+        "doesn't",
+        "aren't",
+        "not"
+      ],
+      "answer": "don't",
+      "explain": "My parents = they, тому заперечення — don't + базова форма: don't live.\n✗ doesn't — тільки для he / she / it.\n✗ aren't — be не заперечує звичайне дієслово live.\n✗ not — без допоміжного do заперечення не утворюється.",
+      "ua": "Мої батьки не живуть у місті."
+    },
+    {
+      "id": "a1-pres-simple-neg-05",
+      "topic": "a1-pres-simple-neg",
+      "level": "A1",
+      "type": "mcq",
+      "domain": "travel",
+      "prompt": "It ___ rain much here in summer.",
+      "options": [
+        "doesn't",
+        "don't",
+        "isn't",
+        "not"
+      ],
+      "answer": "doesn't",
+      "explain": "It — 3-тя особа однини: doesn't + базова форма, rain без -s.\n✗ don't — для I / you / we / they, а тут it.\n✗ isn't — is не поєднується з базовою формою rain.\n✗ not — потрібне допоміжне дієслово does.",
+      "ua": "Улітку тут нечасто йде дощ."
+    },
+    {
+      "id": "a1-pres-simple-neg-06",
+      "topic": "a1-pres-simple-neg",
+      "level": "A1",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "I",
+        "don't",
+        "drink",
+        "tea",
+        "in",
+        "the",
+        "evening"
+      ],
+      "answer": "I don't drink tea in the evening",
+      "explain": "З I заперечення — don't + базова форма: don't drink.\nDon't стоїть перед дієсловом.",
+      "ua": "Я не п'ю чай увечері."
+    },
+    {
+      "id": "a1-can-ability-04",
+      "topic": "a1-can-ability",
+      "level": "A1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "My grandmother ___ use a smartphone.",
+      "options": [
+        "can",
+        "cans",
+        "can to",
+        "is can"
+      ],
+      "answer": "can",
+      "explain": "Can однакове для всіх осіб, після нього — базова форма без to: can use.\n✗ cans — модальні дієслова не отримують -s.\n✗ can to — to після can не ставиться.\n✗ is can — can не поєднується з be.",
+      "ua": "Моя бабуся вміє користуватися смартфоном."
+    },
+    {
+      "id": "a1-can-ability-05",
+      "topic": "a1-can-ability",
+      "level": "A1",
+      "type": "mcq",
+      "domain": "travel",
+      "prompt": "___ you speak Polish?",
+      "options": [
+        "Can",
+        "Do can",
+        "Are can",
+        "Cans"
+      ],
+      "answer": "Can",
+      "explain": "У питанні can стає перед підметом: Can you speak…?\n✗ Do can — can не потребує do в питанні.\n✗ Are can — can не поєднується з be.\n✗ Cans — модальні дієслова не мають -s.",
+      "ua": "Ти вмієш розмовляти польською?"
+    },
+    {
+      "id": "a1-can-ability-06",
+      "topic": "a1-can-ability",
+      "level": "A1",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "She",
+        "can",
+        "cook",
+        "very",
+        "well"
+      ],
+      "answer": "She can cook very well",
+      "explain": "Після can — базова форма без to: can cook.\nCan не змінюється за особами: she can, а не she cans.",
+      "ua": "Вона дуже добре готує."
+    },
+    {
+      "id": "a1-pres-cont-now-04",
+      "topic": "a1-pres-cont-now",
+      "level": "A1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "Mum ___ a cake right now.",
+      "options": [
+        "is making",
+        "makes",
+        "making",
+        "are making"
+      ],
+      "answer": "is making",
+      "explain": "Right now — дія відбувається просто зараз: is + -ing. Mum = she, тому is.\n✗ makes — так говорять про звичку, а не про цю мить.\n✗ making — без is речення неповне.\n✗ are making — are — для we / you / they, а тут одна людина.",
+      "ua": "Мама просто зараз пече торт."
+    },
+    {
+      "id": "a1-pres-cont-now-05",
+      "topic": "a1-pres-cont-now",
+      "level": "A1",
+      "type": "fill",
+      "domain": "general",
+      "prompt": "I ___ (read) a book now.",
+      "answer": "am reading",
+      "accept": [
+        "am reading",
+        "'m reading",
+        "’m reading"
+      ],
+      "explain": "Now — дія відбувається зараз: am / is / are + -ing.\nЗ I — am: am reading.",
+      "ua": "Я зараз читаю книжку."
+    },
+    {
+      "id": "a1-pres-cont-now-06",
+      "topic": "a1-pres-cont-now",
+      "level": "A1",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "We",
+        "are",
+        "watching",
+        "a",
+        "film"
+      ],
+      "answer": "We are watching a film",
+      "explain": "Зараз — am / is / are + -ing. З we — are: are watching.",
+      "ua": "Ми дивимося фільм."
+    },
+    {
+      "id": "a1-past-be-04",
+      "topic": "a1-past-be",
+      "level": "A1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "She ___ at school yesterday.",
+      "options": [
+        "was",
+        "were",
+        "is",
+        "did"
+      ],
+      "answer": "was",
+      "explain": "Yesterday — минуле. Для I / he / she / it минулий час be — was.\n✗ were — для you / we / they.\n✗ is — теперішній час, а yesterday — минуле.\n✗ did — did не замінює be.",
+      "ua": "Учора вона була в школі."
+    },
+    {
+      "id": "a1-past-be-05",
+      "topic": "a1-past-be",
+      "level": "A1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "The children ___ very happy at the party yesterday.",
+      "options": [
+        "were",
+        "was",
+        "are",
+        "been"
+      ],
+      "answer": "were",
+      "explain": "The children = they, а yesterday — минуле, тому were.\n✗ was — для однини: I, he, she, it.\n✗ are — теперішній час.\n✗ been — третя форма, без have не вживається.",
+      "ua": "Учора на святі діти були дуже щасливі."
+    },
+    {
+      "id": "a1-past-be-06",
+      "topic": "a1-past-be",
+      "level": "A1",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "It",
+        "was",
+        "cold",
+        "last",
+        "night"
+      ],
+      "answer": "It was cold last night",
+      "explain": "It — однина, last night — минуле, тому was.\nWas / were — минулий час від be.",
+      "ua": "Минулої ночі було холодно."
+    },
+    {
+      "id": "a1-past-regular-04",
+      "topic": "a1-past-regular",
+      "level": "A1",
+      "type": "fill",
+      "domain": "general",
+      "prompt": "Last night we ___ (play) cards.",
+      "answer": "played",
+      "accept": [
+        "played"
+      ],
+      "explain": "Last night — минуле. Play — правильне дієслово: + -ed, played.\nФорма однакова для всіх осіб.",
+      "ua": "Учора ввечері ми грали в карти."
+    },
+    {
+      "id": "a1-past-regular-05",
+      "topic": "a1-past-regular",
+      "level": "A1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "He ___ his room yesterday.",
+      "options": [
+        "cleaned",
+        "clean",
+        "cleans",
+        "cleanned"
+      ],
+      "answer": "cleaned",
+      "explain": "Yesterday — Past Simple. Clean — правильне дієслово: cleaned.\n✗ clean — теперішній час.\n✗ cleans — теперішній час, 3-тя особа.\n✗ cleanned — n не подвоюється: перед ним дві голосні.",
+      "ua": "Учора він прибрав свою кімнату."
+    },
+    {
+      "id": "a1-past-regular-06",
+      "topic": "a1-past-regular",
+      "level": "A1",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "They",
+        "stayed",
+        "at",
+        "home",
+        "last",
+        "Sunday"
+      ],
+      "answer": "They stayed at home last Sunday",
+      "explain": "Stay → stayed: правильне дієслово + -ed.\nLast Sunday — маркер минулого.",
+      "ua": "Минулої неділі вони залишалися вдома."
+    },
+    {
+      "id": "a1-past-irregular-04",
+      "topic": "a1-past-irregular",
+      "level": "A1",
+      "type": "mcq",
+      "domain": "travel",
+      "prompt": "Yesterday we ___ a lot of animals at the zoo.",
+      "options": [
+        "saw",
+        "seed",
+        "see",
+        "seen"
+      ],
+      "answer": "saw",
+      "explain": "See — неправильне дієслово: see → saw → seen. Yesterday — Past Simple: saw.\n✗ seed — такої форми минулого немає.\n✗ see — теперішній час.\n✗ seen — третя форма, без have не вживається.",
+      "ua": "Учора ми бачили багато тварин у зоопарку."
+    },
+    {
+      "id": "a1-past-irregular-05",
+      "topic": "a1-past-irregular",
+      "level": "A1",
+      "type": "fill",
+      "domain": "general",
+      "prompt": "She ___ (go) to bed late last night.",
+      "answer": "went",
+      "accept": [
+        "went"
+      ],
+      "explain": "Last night — Past Simple. Go — неправильне дієслово: go → went → gone.",
+      "ua": "Учора вона пізно лягла спати."
+    },
+    {
+      "id": "a1-past-irregular-06",
+      "topic": "a1-past-irregular",
+      "level": "A1",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "I",
+        "had",
+        "a",
+        "big",
+        "breakfast",
+        "this",
+        "morning"
+      ],
+      "answer": "I had a big breakfast this morning",
+      "explain": "Have → had у минулому.\nThis morning уже минув — Past Simple.",
+      "ua": "Сьогодні вранці я щільно поснідав."
+    },
+    {
+      "id": "a2-ten-present-3rd-04",
+      "topic": "a2-ten-present-3rd",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "My sister ___ TV in the evening.",
+      "options": [
+        "watches",
+        "watch",
+        "watchs",
+        "is watch"
+      ],
+      "answer": "watches",
+      "explain": "My sister = she, Present Simple — з -s. Після -ch додаємо -es: watches.\n✗ watch — без закінчення — лише для I / you / we / they.\n✗ watchs — після -ch потрібне -es.\n✗ is watch — be з базовою формою час не утворює.",
+      "ua": "Моя сестра ввечері дивиться телевізор."
+    },
+    {
+      "id": "a2-ten-present-3rd-05",
+      "topic": "a2-ten-present-3rd",
+      "level": "A2",
+      "type": "fill",
+      "domain": "general",
+      "prompt": "The shop ___ (open) at nine every day.",
+      "answer": "opens",
+      "accept": [
+        "opens"
+      ],
+      "explain": "Every day — регулярна дія, Present Simple. The shop = it, тому opens.",
+      "ua": "Магазин щодня відчиняється о дев'ятій."
+    },
+    {
+      "id": "a2-ten-present-3rd-06",
+      "topic": "a2-ten-present-3rd",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "business",
+      "prompt": "He ___ to work by bus.",
+      "options": [
+        "goes",
+        "go",
+        "gos",
+        "is go"
+      ],
+      "answer": "goes",
+      "explain": "He у Present Simple — з -s. Після -o додаємо -es: goes.\n✗ go — форма для I / you / we / they.\n✗ gos — після -o потрібне -es.\n✗ is go — be з базовою формою час не утворює.",
+      "ua": "Він їздить на роботу автобусом."
+    },
+    {
+      "id": "a2-ten-present-cont-04",
+      "topic": "a2-ten-present-cont",
+      "level": "A2",
+      "type": "fill",
+      "domain": "general",
+      "prompt": "Listen! Somebody ___ (sing) in the garden.",
+      "answer": "is singing",
+      "accept": [
+        "is singing",
+        "'s singing",
+        "’s singing"
+      ],
+      "explain": "Listen! — дія відбувається просто зараз: Present Continuous.\nSomebody — однина, тому is singing.",
+      "ua": "Слухай! Хтось співає в саду."
+    },
+    {
+      "id": "a2-ten-present-cont-05",
+      "topic": "a2-ten-present-cont",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "— Where's Dad? — He ___ the car.",
+      "options": [
+        "is washing",
+        "washes",
+        "wash",
+        "washing"
+      ],
+      "answer": "is washing",
+      "explain": "Питають, де тато зараз, — відповідь про дію в цю мить: is washing.\n✗ washes — звичка, а не те, що відбувається зараз.\n✗ wash — не узгоджується з he.\n✗ washing — без is присудка немає.",
+      "ua": "— Де тато? — Він миє машину."
+    },
+    {
+      "id": "a2-ten-present-cont-06",
+      "topic": "a2-ten-present-cont",
+      "level": "A2",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "My",
+        "friends",
+        "are",
+        "waiting",
+        "for",
+        "me",
+        "outside"
+      ],
+      "answer": "My friends are waiting for me outside",
+      "explain": "Дія відбувається зараз — Present Continuous: are waiting.\nMy friends = they, тому are.",
+      "ua": "Друзі чекають на мене надворі."
+    },
+    {
+      "id": "a2-ten-past-irregular-04",
+      "topic": "a2-ten-past-irregular",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "I ___ a wallet in the street yesterday.",
+      "options": [
+        "found",
+        "finded",
+        "find",
+        "founded"
+      ],
+      "answer": "found",
+      "explain": "Find — неправильне дієслово: find → found → found. Yesterday — Past Simple.\n✗ finded — такої форми немає, find не додає -ed.\n✗ find — теперішній час.\n✗ founded — це минулий час від іншого дієслова, found — «заснувати».",
+      "ua": "Учора я знайшов на вулиці гаманець."
+    },
+    {
+      "id": "a2-ten-past-irregular-05",
+      "topic": "a2-ten-past-irregular",
+      "level": "A2",
+      "type": "fill",
+      "domain": "travel",
+      "prompt": "Last night we ___ (eat) at a Georgian restaurant.",
+      "answer": "ate",
+      "accept": [
+        "ate"
+      ],
+      "explain": "Last night — Past Simple. Eat — неправильне дієслово: eat → ate → eaten.",
+      "ua": "Учора ввечері ми вечеряли в грузинському ресторані."
+    },
+    {
+      "id": "a2-ten-past-irregular-06",
+      "topic": "a2-ten-past-irregular",
+      "level": "A2",
+      "type": "order",
+      "domain": "travel",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "She",
+        "took",
+        "a",
+        "lot",
+        "of",
+        "photos",
+        "in",
+        "Rome"
+      ],
+      "answer": "She took a lot of photos in Rome",
+      "explain": "Take — неправильне дієслово: take → took → taken.\nPast Simple однаковий для всіх осіб.",
+      "ua": "Вона зробила багато фото в Римі."
+    },
+    {
+      "id": "a2-ten-past-negative-04",
+      "topic": "a2-ten-past-negative",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "business",
+      "prompt": "She ___ come to work yesterday because she was ill.",
+      "options": [
+        "didn't",
+        "doesn't",
+        "wasn't",
+        "hasn't"
+      ],
+      "answer": "didn't",
+      "explain": "Заперечення в Past Simple: didn't + базова форма, didn't come.\n✗ doesn't — теперішній час, суперечить yesterday.\n✗ wasn't — was не поєднується з базовою формою come.\n✗ hasn't — потребує третьої форми і не вживається з yesterday.",
+      "ua": "Учора вона не прийшла на роботу, бо захворіла."
+    },
+    {
+      "id": "a2-ten-past-negative-05",
+      "topic": "a2-ten-past-negative",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "I ___ my homework last night.",
+      "options": [
+        "didn't do",
+        "didn't did",
+        "not did",
+        "don't do"
+      ],
+      "answer": "didn't do",
+      "explain": "Заперечення в Past Simple: didn't + базова форма. Минуле вже показує did.\n✗ didn't did — після didn't — базова форма, did удруге зайве.\n✗ not did — без допоміжного did заперечення не утворюється.\n✗ don't do — теперішній час, а last night — минуле.",
+      "ua": "Учора ввечері я не зробив домашнє завдання."
+    },
+    {
+      "id": "a2-ten-past-negative-06",
+      "topic": "a2-ten-past-negative",
+      "level": "A2",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "We",
+        "didn't",
+        "have",
+        "time",
+        "for",
+        "breakfast"
+      ],
+      "answer": "We didn't have time for breakfast",
+      "explain": "Заперечення в Past Simple: didn't + базова форма.\nПісля didn't — have, а не had.",
+      "ua": "У нас не було часу на сніданок."
+    },
+    {
+      "id": "a2-ten-past-cont-while-04",
+      "topic": "a2-ten-past-cont-while",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "While she ___ to work, she met an old friend.",
+      "options": [
+        "was walking",
+        "walked",
+        "walks",
+        "has walked"
+      ],
+      "answer": "was walking",
+      "explain": "While вводить довшу дію-фон, яку перервала коротка (met). Фон — Past Continuous.\n✗ walked — Past Simple робить обидві дії однаково короткими, зв'язок «поки» губиться.\n✗ walks — теперішній час у розповіді про минуле.\n✗ has walked — Present Perfect не вживається з конкретним минулим епізодом.",
+      "ua": "Коли вона йшла на роботу, то зустріла давню подругу."
+    },
+    {
+      "id": "a2-ten-past-cont-while-05",
+      "topic": "a2-ten-past-cont-while",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "We were having lunch when the lights ___ out.",
+      "options": [
+        "went",
+        "were going",
+        "go",
+        "goed"
+      ],
+      "answer": "went",
+      "explain": "Were having — тривалий фон, а коротка дія, що його перервала, — Past Simple: went.\n✗ were going — тоді і світло було б фоном, а воно згасло миттю.\n✗ go — теперішній час у розповіді про минуле.\n✗ goed — go неправильне: go → went.",
+      "ua": "Ми обідали, коли зникло світло."
+    },
+    {
+      "id": "a2-ten-past-cont-while-06",
+      "topic": "a2-ten-past-cont-while",
+      "level": "A2",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "I",
+        "was",
+        "reading",
+        "a",
+        "book",
+        "when",
+        "you",
+        "called"
+      ],
+      "answer": "I was reading a book when you called",
+      "explain": "Тривала дія — Past Continuous: was reading.\nКоротка дія, що її перервала, — Past Simple: called.",
+      "ua": "Я читав книжку, коли ти зателефонував."
+    },
+    {
+      "id": "a2-ten-present-perfect-ever-04",
+      "topic": "a2-ten-present-perfect-ever",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "travel",
+      "prompt": "I have ___ seen snow in my life.",
+      "options": [
+        "never",
+        "ever",
+        "yet",
+        "ago"
+      ],
+      "answer": "never",
+      "explain": "Досвід «ніколи в житті» — have never + третя форма.\n✗ ever — у стверджувальному реченні без заперечення не вживається: I have ever seen неправильно.\n✗ yet — стоїть у кінці речення й вживається в запереченнях і питаннях.\n✗ ago — тільки з Past Simple і після проміжку часу: two years ago.",
+      "ua": "Я ніколи в житті не бачив снігу."
+    },
+    {
+      "id": "a2-ten-present-perfect-ever-05",
+      "topic": "a2-ten-present-perfect-ever",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "Has your brother ever ___ a horse?",
+      "options": [
+        "ridden",
+        "rode",
+        "ride",
+        "riding"
+      ],
+      "answer": "ridden",
+      "explain": "Present Perfect: have / has + третя форма. Ride → rode → ridden.\n✗ rode — друга форма, для Past Simple.\n✗ ride — базова форма після has у цьому часі неможлива.\n✗ riding — -ing тут не утворює Present Perfect.",
+      "ua": "Твій брат коли-небудь їздив верхи?"
+    },
+    {
+      "id": "a2-ten-present-perfect-ever-06",
+      "topic": "a2-ten-present-perfect-ever",
+      "level": "A2",
+      "type": "order",
+      "domain": "travel",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "Have",
+        "you",
+        "ever",
+        "been",
+        "to",
+        "London"
+      ],
+      "answer": "Have you ever been to London",
+      "explain": "Питання про досвід — Have you ever + третя форма.\nBeen to — «бувати десь».",
+      "ua": "Ти коли-небудь був у Лондоні?"
+    },
+    {
+      "id": "a2-ten-present-perfect-yet-04",
+      "topic": "a2-ten-present-perfect-yet",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "travel",
+      "prompt": "— Are you ready? — No, I haven't packed my bag ___.",
+      "options": [
+        "yet",
+        "already",
+        "ago",
+        "ever"
+      ],
+      "answer": "yet",
+      "explain": "У запереченні Present Perfect «ще не» — yet у кінці речення.\n✗ already — для стверджень: I have already packed.\n✗ ago — тільки з Past Simple.\n✗ ever — для питань про досвід, не для «ще не».",
+      "ua": "— Ти готовий? — Ні, я ще не спакував сумку."
+    },
+    {
+      "id": "a2-ten-present-perfect-yet-05",
+      "topic": "a2-ten-present-perfect-yet",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "Have you read his message ___?",
+      "options": [
+        "yet",
+        "ago",
+        "ever",
+        "still"
+      ],
+      "answer": "yet",
+      "explain": "У питанні Present Perfect «уже?» — yet у кінці речення.\n✗ ago — тільки з Past Simple і з проміжком часу.\n✗ ever — у кінці речення не стоїть, його місце перед дієсловом.\n✗ still — у кінці такого питання не вживається.",
+      "ua": "Ти вже прочитав його повідомлення?"
+    },
+    {
+      "id": "a2-ten-present-perfect-yet-06",
+      "topic": "a2-ten-present-perfect-yet",
+      "level": "A2",
+      "type": "order",
+      "domain": "business",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "They",
+        "haven't",
+        "answered",
+        "my",
+        "email",
+        "yet"
+      ],
+      "answer": "They haven't answered my email yet",
+      "explain": "Заперечення Present Perfect — haven't + третя форма.\nYet стоїть у кінці.",
+      "ua": "Вони ще не відповіли на мій лист."
+    },
+    {
+      "id": "a2-ten-present-perfect-howlong-04",
+      "topic": "a2-ten-present-perfect-howlong",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "How long ___ she had this car?",
+      "options": [
+        "has",
+        "have",
+        "does",
+        "is"
+      ],
+      "answer": "has",
+      "explain": "How long про період, що триває досі, — Present Perfect. She — has: has she had.\n✗ have — для I / you / we / they, а тут she.\n✗ does — після does — базова форма have, а не had.\n✗ is — be не утворює Present Perfect.",
+      "ua": "Скільки вже в неї ця машина?"
+    },
+    {
+      "id": "a2-ten-present-perfect-howlong-05",
+      "topic": "a2-ten-present-perfect-howlong",
+      "level": "A2",
+      "type": "fill",
+      "domain": "general",
+      "prompt": "We have lived in this flat ___ March.",
+      "answer": "since",
+      "accept": [
+        "since"
+      ],
+      "explain": "Since — від моменту в минулому: since March.\nFor — тривалість: for two months.",
+      "ua": "Ми живемо в цій квартирі з березня."
+    },
+    {
+      "id": "a2-ten-present-perfect-howlong-06",
+      "topic": "a2-ten-present-perfect-howlong",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "They have been friends ___ a long time.",
+      "options": [
+        "for",
+        "since",
+        "ago",
+        "during"
+      ],
+      "answer": "for",
+      "explain": "Тривалість — for: for a long time.\n✗ since — ставиться перед моментом початку: since 2010.\n✗ ago — тільки з Past Simple: a long time ago.\n✗ during — означає «протягом події», а не «скільки вже триває».",
+      "ua": "Вони дружать уже давно."
+    },
+    {
+      "id": "a2-ten-going-to-04",
+      "topic": "a2-ten-going-to",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "Look at those black clouds! It ___ rain.",
+      "options": [
+        "is going to",
+        "will going to",
+        "is going",
+        "goes to"
+      ],
+      "answer": "is going to",
+      "explain": "Прогноз за ознаками, які видно зараз (black clouds), — be going to + базова форма.\n✗ will going to — will і going to не поєднуються.\n✗ is going — без to після going дієслово не приєднується.\n✗ goes to — Present Simple не передає наміру чи прогнозу.",
+      "ua": "Глянь на ці чорні хмари! Зараз піде дощ."
+    },
+    {
+      "id": "a2-ten-going-to-05",
+      "topic": "a2-ten-going-to",
+      "level": "A2",
+      "type": "fill",
+      "domain": "business",
+      "prompt": "She is going ___ start a new job next week.",
+      "answer": "to",
+      "accept": [
+        "to"
+      ],
+      "explain": "План, про який уже вирішено, — be going to + базова форма.\nTo не випадає: is going to start.",
+      "ua": "Наступного тижня вона збирається почати нову роботу."
+    },
+    {
+      "id": "a2-ten-going-to-06",
+      "topic": "a2-ten-going-to",
+      "level": "A2",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "They",
+        "are",
+        "going",
+        "to",
+        "paint",
+        "the",
+        "kitchen"
+      ],
+      "answer": "They are going to paint the kitchen",
+      "explain": "Намір, про який уже вирішили, — be going to + базова форма.\nThey — are going to.",
+      "ua": "Вони збираються пофарбувати кухню."
+    },
+    {
+      "id": "a2-ten-will-decision-04",
+      "topic": "a2-ten-will-decision",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "— It's cold in here. — I ___ close the window.",
+      "options": [
+        "will",
+        "am going to",
+        "close",
+        "going to"
+      ],
+      "answer": "will",
+      "explain": "Рішення, ухвалене просто зараз у відповідь на репліку, — will.\n✗ am going to — для плану, обміркованого заздалегідь.\n✗ close — вийде два дієслова поспіль: I close close.\n✗ going to — без am конструкція неповна, і це був би план, а не миттєве рішення.",
+      "ua": "— Тут холодно. — Я зачиню вікно."
+    },
+    {
+      "id": "a2-ten-will-decision-05",
+      "topic": "a2-ten-will-decision",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "— I've forgotten my wallet. — Don't worry, I ___ pay for you.",
+      "options": [
+        "will",
+        "am going to",
+        "pay",
+        "am"
+      ],
+      "answer": "will",
+      "explain": "Пропозиція, що спала на думку просто зараз, — will.\n✗ am going to — означав би, що план був і раніше.\n✗ pay — вийде два дієслова поспіль: I pay pay.\n✗ am — be з базовою формою не утворює часу.",
+      "ua": "— Я забув гаманець. — Не хвилюйся, я заплачу за тебе."
+    },
+    {
+      "id": "a2-ten-will-decision-06",
+      "topic": "a2-ten-will-decision",
+      "level": "A2",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "I",
+        "will",
+        "help",
+        "you",
+        "with",
+        "the",
+        "dishes"
+      ],
+      "answer": "I will help you with the dishes",
+      "explain": "Спонтанне рішення чи пропозиція — will + базова форма.\nHelp somebody with something — допомогти з чимось.",
+      "ua": "Я допоможу тобі з посудом."
+    },
+    {
+      "id": "a2-ten-was-were-04",
+      "topic": "a2-ten-was-were",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "travel",
+      "prompt": "The weather ___ terrible last weekend.",
+      "options": [
+        "was",
+        "were",
+        "is",
+        "did"
+      ],
+      "answer": "was",
+      "explain": "The weather — однина, last weekend — минуле, тому was.\n✗ were — для множини і you.\n✗ is — теперішній час.\n✗ did — did не замінює be перед прикметником.",
+      "ua": "Минулих вихідних погода була жахлива."
+    },
+    {
+      "id": "a2-ten-was-were-05",
+      "topic": "a2-ten-was-were",
+      "level": "A2",
+      "type": "fill",
+      "domain": "general",
+      "prompt": "My parents ___ at home when I called.",
+      "answer": "were",
+      "accept": [
+        "were"
+      ],
+      "explain": "My parents — множина, дія в минулому (called), тому were.\nWas — лише для однини.",
+      "ua": "Мої батьки були вдома, коли я зателефонував."
+    },
+    {
+      "id": "a2-ten-was-were-06",
+      "topic": "a2-ten-was-were",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "___ the film good last night?",
+      "options": [
+        "Was",
+        "Were",
+        "Did",
+        "Is"
+      ],
+      "answer": "Was",
+      "explain": "Питання з be в минулому: Was + підмет в однині. The film — однина.\n✗ Were — для множини і you.\n✗ Did — be не утворює питання з did.\n✗ Is — теперішній час, а last night — минуле.",
+      "ua": "Фільм учора ввечері був хороший?"
+    },
+    {
+      "id": "a2-mod-should-04",
+      "topic": "a2-mod-should",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "You ___ eat so many sweets.",
+      "options": [
+        "shouldn't",
+        "don't should",
+        "shouldn't to",
+        "not should"
+      ],
+      "answer": "shouldn't",
+      "explain": "Порада «не варто» — shouldn't + базова форма.\n✗ don't should — модальні не заперечуються через do.\n✗ shouldn't to — to після should не ставиться.\n✗ not should — not стоїть після модального: should not.",
+      "ua": "Тобі не варто їсти стільки солодкого."
+    },
+    {
+      "id": "a2-mod-should-05",
+      "topic": "a2-mod-should",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "business",
+      "prompt": "What ___ I wear to the interview?",
+      "options": [
+        "should",
+        "should to",
+        "do should",
+        "shoulds"
+      ],
+      "answer": "should",
+      "explain": "Питання-порада: питальне слово + should + підмет + базова форма.\n✗ should to — to після should не ставиться.\n✗ do should — модальні не утворюють питання через do.\n✗ shoulds — модальні не мають -s.",
+      "ua": "Що мені вдягти на співбесіду?"
+    },
+    {
+      "id": "a2-mod-should-06",
+      "topic": "a2-mod-should",
+      "level": "A2",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "You",
+        "should",
+        "go",
+        "to",
+        "bed",
+        "earlier"
+      ],
+      "answer": "You should go to bed earlier",
+      "explain": "Порада — should + базова форма: should go.\nShould однакове для всіх осіб.",
+      "ua": "Тобі варто лягати спати раніше."
+    },
+    {
+      "id": "a2-mod-have-to-04",
+      "topic": "a2-mod-have-to",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "business",
+      "prompt": "My dad ___ get up at five for work.",
+      "options": [
+        "has to",
+        "have to",
+        "must to",
+        "haves to"
+      ],
+      "answer": "has to",
+      "explain": "Необхідність через обставини — have to. My dad = he, тому has to.\n✗ have to — для I / you / we / they.\n✗ must to — після must to не ставиться.\n✗ haves to — такої форми немає.",
+      "ua": "Мій тато мусить уставати о п'ятій на роботу."
+    },
+    {
+      "id": "a2-mod-have-to-05",
+      "topic": "a2-mod-have-to",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "You don't ___ come if you're busy.",
+      "options": [
+        "have to",
+        "has to",
+        "must",
+        "having to"
+      ],
+      "answer": "have to",
+      "explain": "Don't have to — «не обов'язково». Після don't — базова форма: have to.\n✗ has to — після don't дієслово без -s.\n✗ must — після don't must не вживається.\n✗ having to — після don't потрібна базова форма, а не -ing.",
+      "ua": "Можеш не приходити, якщо ти зайнятий."
+    },
+    {
+      "id": "a2-mod-have-to-06",
+      "topic": "a2-mod-have-to",
+      "level": "A2",
+      "type": "order",
+      "domain": "business",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "We",
+        "have",
+        "to",
+        "finish",
+        "this",
+        "report",
+        "today"
+      ],
+      "answer": "We have to finish this report today",
+      "explain": "Необхідність — have to + базова форма.\nWe — have to, не has to.",
+      "ua": "Ми мусимо закінчити цей звіт сьогодні."
+    },
+    {
+      "id": "a2-mod-mustnt-04",
+      "topic": "a2-mod-mustnt",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "You ___ be late for the exam — they won't let you in.",
+      "options": [
+        "mustn't",
+        "don't have to",
+        "needn't",
+        "don't must"
+      ],
+      "answer": "mustn't",
+      "explain": "Заборона, «не можна» — mustn't + базова форма.\n✗ don't have to — «не обов'язково» — зміст протилежний.\n✗ needn't — теж «не обов'язково», а не заборона.\n✗ don't must — must не заперечується через do.",
+      "ua": "Не можна запізнюватися на іспит — тебе не пустять."
+    },
+    {
+      "id": "a2-mod-mustnt-05",
+      "topic": "a2-mod-mustnt",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "Children ___ play near the road.",
+      "options": [
+        "mustn't",
+        "don't have to",
+        "mustn't to",
+        "aren't must"
+      ],
+      "answer": "mustn't",
+      "explain": "Заборона — mustn't + базова форма без to.\n✗ don't have to — «не обов'язково», а тут небезпека — отже заборона.\n✗ mustn't to — to після must не ставиться.\n✗ aren't must — must не поєднується з be.",
+      "ua": "Дітям не можна гратися біля дороги."
+    },
+    {
+      "id": "a2-mod-mustnt-06",
+      "topic": "a2-mod-mustnt",
+      "level": "A2",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "You",
+        "mustn't",
+        "park",
+        "in",
+        "front",
+        "of",
+        "the",
+        "gate"
+      ],
+      "answer": "You mustn't park in front of the gate",
+      "explain": "Заборона — mustn't + базова форма.\nНе плутати з don't have to — «не обов'язково».",
+      "ua": "Не можна паркуватися перед воротами."
+    },
+    {
+      "id": "a2-mod-could-past-04",
+      "topic": "a2-mod-could-past",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "I ___ find my keys yesterday morning.",
+      "options": [
+        "couldn't",
+        "can't",
+        "mustn't",
+        "wasn't can"
+      ],
+      "answer": "couldn't",
+      "explain": "Неможливість у минулому (yesterday morning) — couldn't + базова форма.\n✗ can't — про теперішнє.\n✗ mustn't — заборона, а не неможливість.\n✗ wasn't can — can не поєднується з be.",
+      "ua": "Учора вранці я не міг знайти ключі."
+    },
+    {
+      "id": "a2-mod-could-past-05",
+      "topic": "a2-mod-could-past",
+      "level": "A2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "She ___ swim when she was three.",
+      "options": [
+        "could",
+        "can",
+        "could to",
+        "cans"
+      ],
+      "answer": "could",
+      "explain": "Уміння в минулому (when she was three) — could + базова форма.\n✗ can — теперішній час.\n✗ could to — to після could не ставиться.\n✗ cans — модальні не мають -s.",
+      "ua": "Вона вміла плавати, коли їй було три."
+    },
+    {
+      "id": "a2-mod-could-past-06",
+      "topic": "a2-mod-could-past",
+      "level": "A2",
+      "type": "order",
+      "domain": "travel",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "We",
+        "couldn't",
+        "see",
+        "the",
+        "stage",
+        "from",
+        "our",
+        "seats"
+      ],
+      "answer": "We couldn't see the stage from our seats",
+      "explain": "Неможливість у минулому — couldn't + базова форма: couldn't see.",
+      "ua": "З наших місць нам не було видно сцени."
+    },
+    {
+      "id": "ten-for-since-04",
+      "topic": "ten-for-since",
+      "level": "B1",
+      "type": "fill",
+      "domain": "general",
+      "prompt": "They have been married ___ 2015.",
+      "answer": "since",
+      "accept": [
+        "since"
+      ],
+      "explain": "Since + точка відліку: since 2015.\nFor — тривалість: for ten years.",
+      "ua": "Вони одружені з 2015 року."
+    },
+    {
+      "id": "ten-for-since-05",
+      "topic": "ten-for-since",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "I've known Oleh ___ we were at school together.",
+      "options": [
+        "since",
+        "for",
+        "from",
+        "during"
+      ],
+      "answer": "since",
+      "explain": "Since вводить момент початку, після нього може стояти ціле речення: since we were at school.\n✗ for — для тривалості: for ten years.\n✗ from — з Present Perfect для точки відліку не вживається.\n✗ during — означає «протягом», а не «відтоді, як».",
+      "ua": "Я знаю Олега ще зі шкільних часів."
+    },
+    {
+      "id": "ten-for-since-06",
+      "topic": "ten-for-since",
+      "level": "B1",
+      "type": "order",
+      "domain": "travel",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "He",
+        "has",
+        "lived",
+        "in",
+        "Lviv",
+        "since",
+        "last",
+        "spring"
+      ],
+      "answer": "He has lived in Lviv since last spring",
+      "explain": "Since — від моменту в минулому: since last spring.\nPresent Perfect, бо він живе там досі.",
+      "ua": "Він живе у Львові з минулої весни."
+    },
+    {
+      "id": "ten-future-arrangements-04",
+      "topic": "ten-future-arrangements",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "— What ___ this weekend? — We're visiting my parents.",
+      "options": [
+        "are you doing",
+        "do you do",
+        "did you do",
+        "have you done"
+      ],
+      "answer": "are you doing",
+      "explain": "Питання про домовлені плани — Present Continuous, як і відповідь: We're visiting.\n✗ do you do — питання про звичку, а не про ці вихідні.\n✗ did you do — минулий час.\n✗ have you done — Present Perfect про результат, а не про план.",
+      "ua": "— Що ти робиш на вихідних? — Ми їдемо до моїх батьків."
+    },
+    {
+      "id": "ten-future-arrangements-05",
+      "topic": "ten-future-arrangements",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "My sister ___ married in June — the invitations are already printed.",
+      "options": [
+        "is getting",
+        "gets",
+        "will getting",
+        "got"
+      ],
+      "answer": "is getting",
+      "explain": "Подію вже організовано (запрошення надруковано) — Present Continuous.\n✗ gets — Present Simple про майбутнє — для розкладів, а не особистих планів.\n✗ will getting — після will — лише базова форма.\n✗ got — минулий час, а весілля в червні попереду.",
+      "ua": "Моя сестра виходить заміж у червні — запрошення вже надруковані."
+    },
+    {
+      "id": "ten-future-arrangements-06",
+      "topic": "ten-future-arrangements",
+      "level": "B1",
+      "type": "order",
+      "domain": "business",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "We",
+        "are",
+        "meeting",
+        "the",
+        "new",
+        "manager",
+        "on",
+        "Monday"
+      ],
+      "answer": "We are meeting the new manager on Monday",
+      "explain": "Домовленість на конкретний день — Present Continuous: are meeting.\nOn Monday — коли саме.",
+      "ua": "У понеділок ми зустрічаємося з новим менеджером."
+    },
+    {
+      "id": "ten-past-perfect-04",
+      "topic": "ten-past-perfect",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "travel",
+      "prompt": "When I got to the station, the last bus ___ .",
+      "options": [
+        "had already gone",
+        "has already gone",
+        "already goes",
+        "is already going"
+      ],
+      "answer": "had already gone",
+      "explain": "Автобус поїхав раніше, ніж я прийшов, — Past Perfect: had already gone.\n✗ has already gone — Present Perfect не поєднується з розповіддю в минулому.\n✗ already goes — теперішній час.\n✗ is already going — процес зараз, а не дія до іншої минулої.",
+      "ua": "Коли я дістався до вокзалу, останній автобус уже поїхав."
+    },
+    {
+      "id": "ten-past-perfect-05",
+      "topic": "ten-past-perfect",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "travel",
+      "prompt": "She was nervous because she ___ on a plane before.",
+      "options": [
+        "hadn't flown",
+        "hasn't flown",
+        "didn't fly",
+        "wasn't flying"
+      ],
+      "answer": "hadn't flown",
+      "explain": "Досвід до моменту в минулому (was nervous) — Past Perfect: hadn't flown before.\n✗ hasn't flown — Present Perfect прив'язаний до теперішнього, а тут розповідь у минулому.\n✗ didn't fly — з before у такому значенні не вживається, губиться «до того моменту».\n✗ wasn't flying — процес у конкретний момент, а не досвід.",
+      "ua": "Вона нервувала, бо ніколи раніше не літала літаком."
+    },
+    {
+      "id": "ten-past-perfect-06",
+      "topic": "ten-past-perfect",
+      "level": "B1",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "They",
+        "had",
+        "finished",
+        "dinner",
+        "before",
+        "we",
+        "arrived"
+      ],
+      "answer": "They had finished dinner before we arrived",
+      "explain": "Вечеря закінчилася раніше, ніж ми прийшли, — Past Perfect: had finished.\nПізніша дія — Past Simple: arrived.",
+      "ua": "Вони повечеряли ще до нашого приходу."
+    },
+    {
+      "id": "ten-past-simple-04",
+      "topic": "ten-past-simple",
+      "level": "B1",
+      "type": "fill",
+      "domain": "general",
+      "prompt": "Two days ago she ___ (lose) her keys.",
+      "answer": "lost",
+      "accept": [
+        "lost"
+      ],
+      "explain": "Ago — завершений момент у минулому, Past Simple.\nLose — неправильне дієслово: lose → lost → lost.",
+      "ua": "Два дні тому вона загубила ключі."
+    },
+    {
+      "id": "ten-past-simple-05",
+      "topic": "ten-past-simple",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "business",
+      "prompt": "I ___ him at a conference in 2019.",
+      "options": [
+        "met",
+        "have met",
+        "meet",
+        "had met"
+      ],
+      "answer": "met",
+      "explain": "In 2019 — конкретний завершений момент, тому Past Simple: met.\n✗ have met — Present Perfect не вживається з указаним роком.\n✗ meet — теперішній час.\n✗ had met — Past Perfect потрібен лише тоді, коли є пізніша минула дія.",
+      "ua": "Я познайомився з ним на конференції у 2019 році."
+    },
+    {
+      "id": "ten-past-simple-06",
+      "topic": "ten-past-simple",
+      "level": "B1",
+      "type": "fill",
+      "domain": "general",
+      "prompt": "We ___ (not / go) out last night because of the rain.",
+      "answer": "didn't go",
+      "accept": [
+        "didn't go",
+        "did not go",
+        "didn’t go"
+      ],
+      "explain": "Last night — Past Simple. Заперечення: didn't + базова форма.\nDidn't went — помилка: минуле вже показує did.",
+      "ua": "Учора ввечері ми нікуди не ходили через дощ."
+    },
+    {
+      "id": "ten-present-perfect-04",
+      "topic": "ten-present-perfect",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "business",
+      "prompt": "We ___ three new clients so far.",
+      "options": [
+        "have signed",
+        "signed",
+        "sign",
+        "had signed"
+      ],
+      "answer": "have signed",
+      "explain": "So far — «досі, на цей момент»: результат рахуємо зараз, тому Present Perfect.\n✗ signed — Past Simple не поєднується з so far.\n✗ sign — теперішній час, регулярна дія.\n✗ had signed — Past Perfect потребує іншого моменту в минулому.",
+      "ua": "Наразі ми підписали трьох нових клієнтів."
+    },
+    {
+      "id": "ten-present-perfect-05",
+      "topic": "ten-present-perfect",
+      "level": "B1",
+      "type": "fill",
+      "domain": "general",
+      "prompt": "She has ___ (lose) her phone again.",
+      "answer": "lost",
+      "accept": [
+        "lost"
+      ],
+      "explain": "Has + третя форма — Present Perfect: результат зараз (телефону немає).\nLose → lost → lost.",
+      "ua": "Вона знову загубила телефон."
+    },
+    {
+      "id": "ten-present-perfect-06",
+      "topic": "ten-present-perfect",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "travel",
+      "prompt": "This is the longest queue I ___ ever ___.",
+      "options": [
+        "have / seen",
+        "did / see",
+        "had / seen",
+        "am / seeing"
+      ],
+      "answer": "have / seen",
+      "explain": "Найвищий ступінь + ever про досвід до цього моменту — Present Perfect: I have ever seen.\n✗ did / see — Past Simple не передає «за все життя досі».\n✗ had / seen — Past Perfect не поєднується з This is у теперішньому.\n✗ am / seeing — see як сприйняття не вживається в -ing, і час не той.",
+      "ua": "Це найдовша черга, яку я будь-коли бачив."
+    },
+    {
+      "id": "ten-used-to-04",
+      "topic": "ten-used-to",
+      "level": "B1",
+      "type": "fill",
+      "domain": "travel",
+      "prompt": "Did you ___ to live in Kharkiv?",
+      "answer": "use",
+      "accept": [
+        "use"
+      ],
+      "explain": "У питанні з did — базова форма: Did you use to…?\nUsed з d — лише у стверджувальному реченні.",
+      "ua": "Ти раніше жив у Харкові?"
+    },
+    {
+      "id": "ten-used-to-05",
+      "topic": "ten-used-to",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "My grandmother ___ make bread every Sunday.",
+      "options": [
+        "used to",
+        "use to",
+        "was used to",
+        "is used to"
+      ],
+      "answer": "used to",
+      "explain": "Звичка в минулому, якої вже немає, — used to + базова форма.\n✗ use to — у стверджувальному реченні тільки used.\n✗ was used to — be used to — «звикнути до», і після нього -ing або іменник.\n✗ is used to — теж «звикла до», а не звичка в минулому.",
+      "ua": "Моя бабуся колись щонеділі пекла хліб."
+    },
+    {
+      "id": "ten-used-to-06",
+      "topic": "ten-used-to",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "I ___ like olives, but now I love them.",
+      "options": [
+        "didn't use to",
+        "didn't used to",
+        "wasn't used to",
+        "don't use to"
+      ],
+      "answer": "didn't use to",
+      "explain": "Заперечення used to: didn't use to + базова форма — після did без -d.\n✗ didn't used to — після didn't — базова форма use; форма з -d вважається помилкою.\n✗ wasn't used to — be used to — «не звик до», і після нього -ing.\n✗ don't use to — used to існує лише в минулому.",
+      "ua": "Раніше я не любив оливки, а тепер обожнюю."
+    },
+    {
+      "id": "ten-aux-mixing-04",
+      "topic": "ten-aux-mixing",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "business",
+      "prompt": "The report ___ sent yesterday.",
+      "options": [
+        "was",
+        "was been",
+        "is been",
+        "has be"
+      ],
+      "answer": "was",
+      "explain": "Пасив у минулому: was / were + V3. Одного допоміжного досить: was sent.\n✗ was been — подвоєння: was уже несе минуле, been зайве.\n✗ is been — is і been разом не утворюють жодного часу.\n✗ has be — після has потрібне been, і з yesterday Present Perfect не вживається.",
+      "ua": "Звіт надіслали вчора."
+    },
+    {
+      "id": "ten-aux-mixing-05",
+      "topic": "ten-aux-mixing",
+      "level": "B1",
+      "type": "fill",
+      "domain": "business",
+      "prompt": "Right now they ___ working from home.",
+      "answer": "are",
+      "accept": [
+        "are"
+      ],
+      "explain": "Present Continuous = am / is / are + -ing. They — are.\nRight now — дія відбувається зараз, been тут не потрібне.",
+      "ua": "Зараз вони працюють з дому."
+    },
+    {
+      "id": "ten-aux-mixing-06",
+      "topic": "ten-aux-mixing",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "She ___ like spicy food.",
+      "options": [
+        "doesn't",
+        "isn't",
+        "doesn't is",
+        "don't"
+      ],
+      "answer": "doesn't",
+      "explain": "Like — звичайне дієслово, заперечення через doesn't: doesn't like.\n✗ isn't — be не заперечує дієслово like: isn't like — змішування допоміжних.\n✗ doesn't is — два допоміжних поспіль.\n✗ don't — для I / you / we / they, а тут she.",
+      "ua": "Вона не любить гострої їжі."
+    },
+    {
+      "id": "ten-irregular-past-04",
+      "topic": "ten-irregular-past",
+      "level": "B1",
+      "type": "fill",
+      "domain": "general",
+      "prompt": "Last summer my parents ___ (build) a small house in the village.",
+      "answer": "built",
+      "accept": [
+        "built"
+      ],
+      "explain": "Build — неправильне дієслово: build → built → built.\nLast summer — Past Simple.",
+      "ua": "Минулого літа мої батьки збудували невеликий будинок у селі."
+    },
+    {
+      "id": "ten-irregular-past-05",
+      "topic": "ten-irregular-past",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "travel",
+      "prompt": "I ___ my phone on the train yesterday.",
+      "options": [
+        "left",
+        "leaved",
+        "lefted",
+        "have left"
+      ],
+      "answer": "left",
+      "explain": "Leave — неправильне дієслово: leave → left → left.\n✗ leaved — leave не додає -ed.\n✗ lefted — left уже минулий час, -ed зайве.\n✗ have left — Present Perfect не вживається з yesterday.",
+      "ua": "Учора я залишив телефон у потязі."
+    },
+    {
+      "id": "ten-irregular-past-06",
+      "topic": "ten-irregular-past",
+      "level": "B1",
+      "type": "fill",
+      "domain": "business",
+      "prompt": "Last week he ___ (bring) a cake to the office for his birthday.",
+      "answer": "brought",
+      "accept": [
+        "brought"
+      ],
+      "explain": "Bring — неправильне дієслово: bring → brought → brought.\nLast week — Past Simple.",
+      "ua": "Минулого тижня він приніс торт в офіс на свій день народження."
+    },
+    {
+      "id": "ten-will-base-04",
+      "topic": "ten-will-base",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "Don't worry, I'll ___ you with the boxes.",
+      "options": [
+        "help",
+        "helping",
+        "helped",
+        "to help"
+      ],
+      "answer": "help",
+      "explain": "Після will / 'll — базова форма без to: I'll help.\n✗ helping — -ing після will тут неможливе.\n✗ helped — минулий час після will не вживається.\n✗ to help — to після will не ставиться.",
+      "ua": "Не хвилюйся, я допоможу тобі з коробками."
+    },
+    {
+      "id": "ten-will-base-05",
+      "topic": "ten-will-base",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "business",
+      "prompt": "She will ___ back in an hour.",
+      "options": [
+        "be",
+        "is",
+        "being",
+        "been"
+      ],
+      "answer": "be",
+      "explain": "Після will — базова форма, і для be це саме be: will be.\n✗ is — особова форма після will неможлива.\n✗ being — -ing після will тут не вживається.\n✗ been — третя форма потребує have.",
+      "ua": "Вона повернеться за годину."
+    },
+    {
+      "id": "ten-will-base-06",
+      "topic": "ten-will-base",
+      "level": "B1",
+      "type": "order",
+      "domain": "business",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "They",
+        "will",
+        "send",
+        "the",
+        "documents",
+        "tomorrow"
+      ],
+      "answer": "They will send the documents tomorrow",
+      "explain": "Після will — базова форма без to: will send.\nTomorrow — майбутнє.",
+      "ua": "Вони надішлють документи завтра."
+    },
+    {
+      "id": "ten-future-will-be-04",
+      "topic": "ten-future-will-be",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "travel",
+      "prompt": "The shop ___ closed on Monday because of the holiday.",
+      "options": [
+        "will be",
+        "was",
+        "be",
+        "has been"
+      ],
+      "answer": "will be",
+      "explain": "Майбутній стан (наступний понеділок) — will be closed.\n✗ was — минулий час.\n✗ be — без will немає майбутнього, присудок неповний.\n✗ has been — Present Perfect не говорить про майбутній день.",
+      "ua": "У понеділок магазин буде зачинений через свято."
+    },
+    {
+      "id": "ten-future-will-be-05",
+      "topic": "ten-future-will-be",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "Don't call after ten — I ___ asleep.",
+      "options": [
+        "will be",
+        "am",
+        "was",
+        "be"
+      ],
+      "answer": "will be",
+      "explain": "Стан у майбутньому (після десятої) — will be asleep.\n✗ am — означало б, що я сплю зараз.\n✗ was — минулий час.\n✗ be — без will речення неповне.",
+      "ua": "Не телефонуй після десятої — я вже спатиму."
+    },
+    {
+      "id": "ten-future-will-be-06",
+      "topic": "ten-future-will-be",
+      "level": "B1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "Next year our daughter ___ six.",
+      "options": [
+        "will be",
+        "was",
+        "has been",
+        "be"
+      ],
+      "answer": "will be",
+      "explain": "Вік у майбутньому — will be: will be six.\n✗ was — минулий час, суперечить next year.\n✗ has been — Present Perfect не про майбутнє.\n✗ be — без will немає присудка.",
+      "ua": "Наступного року нашій доньці буде шість."
+    },
+    {
+      "id": "ten-future-perfect-04",
+      "topic": "ten-future-perfect",
+      "level": "B2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "By the end of this year, I ___ 20 books.",
+      "options": [
+        "will have read",
+        "have read",
+        "will be reading",
+        "read"
+      ],
+      "answer": "will have read",
+      "explain": "By + момент у майбутньому, і до нього дію буде вже завершено, — Future Perfect: will have + V3.\n✗ have read — Present Perfect рахує до теперішнього моменту, а не до кінця року.\n✗ will be reading — процес у момент, а не підсумок до нього.\n✗ read — просто теперішній або минулий час, без «до кінця року».",
+      "ua": "До кінця року я прочитаю двадцять книжок."
+    },
+    {
+      "id": "ten-future-perfect-05",
+      "topic": "ten-future-perfect",
+      "level": "B2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "By the time we get to the cinema, the film ___ .",
+      "options": [
+        "will have started",
+        "has started",
+        "starts",
+        "started"
+      ],
+      "answer": "will have started",
+      "explain": "By the time + майбутня подія: фільм почнеться ще ДО неї — Future Perfect.\n✗ has started — Present Perfect прив'язаний до зараз, а не до майбутнього моменту.\n✗ starts — Present Simple не показує, що дія завершиться раніше.\n✗ started — минулий час.",
+      "ua": "Поки ми доберемося до кінотеатру, фільм уже почнеться."
+    },
+    {
+      "id": "ten-future-perfect-06",
+      "topic": "ten-future-perfect",
+      "level": "B2",
+      "type": "order",
+      "domain": "business",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "By",
+        "Friday",
+        "I",
+        "will",
+        "have",
+        "answered",
+        "all",
+        "the",
+        "emails"
+      ],
+      "answer": "By Friday I will have answered all the emails",
+      "explain": "Future Perfect: will have + V3 — дію буде завершено до п'ятниці.\nBy Friday — точка в майбутньому.",
+      "ua": "До п'ятниці я відповім на всі листи."
+    },
+    {
+      "id": "ten-present-perfect-cont-04",
+      "topic": "ten-present-perfect-cont",
+      "level": "B2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "It ___ since morning, and the streets are flooded.",
+      "options": [
+        "has been raining",
+        "rains",
+        "is raining",
+        "rained"
+      ],
+      "answer": "has been raining",
+      "explain": "Дія почалася вранці й триває досі, а наслідок видно (затоплені вулиці), — Present Perfect Continuous.\n✗ rains — регулярна дія взагалі.\n✗ is raining — зі since потрібен перфект, Present Continuous не тягнеться з минулого.\n✗ rained — Past Simple не поєднується зі since.",
+      "ua": "Дощ іде з самого ранку, і вулиці затопило."
+    },
+    {
+      "id": "ten-present-perfect-cont-05",
+      "topic": "ten-present-perfect-cont",
+      "level": "B2",
+      "type": "mcq",
+      "domain": "business",
+      "prompt": "How long ___ for this company?",
+      "options": [
+        "have you been working",
+        "are you working",
+        "do you work",
+        "did you work"
+      ],
+      "answer": "have you been working",
+      "explain": "How long про дію, що триває досі, — Present Perfect Continuous.\n✗ are you working — Present Continuous не відповідає на «скільки вже».\n✗ do you work — питає про звичку, а не про тривалість.\n✗ did you work — означало б, що роботу вже закінчено.",
+      "ua": "Скільки ти вже працюєш у цій компанії?"
+    },
+    {
+      "id": "ten-present-perfect-cont-06",
+      "topic": "ten-present-perfect-cont",
+      "level": "B2",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "She",
+        "has",
+        "been",
+        "learning",
+        "Spanish",
+        "for",
+        "two",
+        "years"
+      ],
+      "answer": "She has been learning Spanish for two years",
+      "explain": "Дія почалася два роки тому і триває досі — have / has been + -ing.\nFor two years — тривалість.",
+      "ua": "Вона вчить іспанську вже два роки."
+    },
+    {
+      "id": "ten-passive-perfect-04",
+      "topic": "ten-passive-perfect",
+      "level": "B2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "Your parcel ___ — you can pick it up at the post office.",
+      "options": [
+        "has been delivered",
+        "has delivered",
+        "delivered",
+        "was been delivered"
+      ],
+      "answer": "has been delivered",
+      "explain": "Посилку доставили, результат актуальний зараз, і вона не діє сама — Present Perfect Passive: has been + V3.\n✗ has delivered — активна форма: ніби посилка сама щось доставила.\n✗ delivered — без допоміжного присудка немає: «посилка доставила».\n✗ was been delivered — подвоєння допоміжних, такої форми немає.",
+      "ua": "Вашу посилку доставлено — можете забрати її на пошті."
+    },
+    {
+      "id": "ten-passive-perfect-05",
+      "topic": "ten-passive-perfect",
+      "level": "B2",
+      "type": "mcq",
+      "domain": "travel",
+      "prompt": "All the tickets ___ already ___.",
+      "options": [
+        "have / been sold",
+        "have / sold",
+        "has / been sold",
+        "were / been sold"
+      ],
+      "answer": "have / been sold",
+      "explain": "Квитки не продають себе самі — пасив; результат зараз — Present Perfect: have been sold.\n✗ have / sold — активна форма: квитки щось продали.\n✗ has / been sold — the tickets — множина, потрібне have.\n✗ were / been sold — were і been разом не утворюють часу.",
+      "ua": "Усі квитки вже продано."
+    },
+    {
+      "id": "ten-passive-perfect-06",
+      "topic": "ten-passive-perfect",
+      "level": "B2",
+      "type": "order",
+      "domain": "business",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "The",
+        "documents",
+        "have",
+        "been",
+        "signed",
+        "by",
+        "both",
+        "sides"
+      ],
+      "answer": "The documents have been signed by both sides",
+      "explain": "Present Perfect Passive: have been + V3.\nBy both sides — хто виконав дію.",
+      "ua": "Документи підписали обидві сторони."
+    },
+    {
+      "id": "ten-future-continuous-04",
+      "topic": "ten-future-continuous",
+      "level": "B2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "At 10 a.m. tomorrow I ___ an exam, so I can't answer the phone.",
+      "options": [
+        "will be taking",
+        "will take",
+        "take",
+        "will have taken"
+      ],
+      "answer": "will be taking",
+      "explain": "Дія триватиме в конкретний момент майбутнього (at 10 a.m. tomorrow) — Future Continuous: will be + -ing.\n✗ will take — просто факт у майбутньому, без процесу в той момент.\n✗ take — Present Simple про майбутнє — лише для розкладів.\n✗ will have taken — означало б, що іспит на десяту вже скінчиться.",
+      "ua": "Завтра о десятій я складатиму іспит, тож не зможу відповісти на дзвінок."
+    },
+    {
+      "id": "ten-future-continuous-05",
+      "topic": "ten-future-continuous",
+      "level": "B2",
+      "type": "mcq",
+      "domain": "travel",
+      "prompt": "This time next week we ___ across Norway.",
+      "options": [
+        "will be driving",
+        "will drive",
+        "drive",
+        "will have driven"
+      ],
+      "answer": "will be driving",
+      "explain": "This time next week — процес у конкретний момент майбутнього: will be driving.\n✗ will drive — проста дія, без значення «саме в той момент».\n✗ drive — теперішній час.\n✗ will have driven — завершеність до моменту, а не процес у ньому.",
+      "ua": "Наступного тижня в цей час ми їхатимемо через Норвегію."
+    },
+    {
+      "id": "ten-future-continuous-06",
+      "topic": "ten-future-continuous",
+      "level": "B2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "___ the car this evening? If not, can I borrow it?",
+      "options": [
+        "Will you be using",
+        "Do you use",
+        "Will you have used",
+        "Are you used"
+      ],
+      "answer": "Will you be using",
+      "explain": "Ввічливе питання про чужі плани — Future Continuous: Will you be using…?\n✗ Do you use — питає про звичку, а не про цей вечір.\n✗ Will you have used — питає, чи завершиш до якогось моменту.\n✗ Are you used — пасив або «звик», тут безглуздо.",
+      "ua": "Ти сьогодні ввечері користуватимешся машиною? Якщо ні, можна я її візьму?"
+    },
+    {
+      "id": "ten-past-perfect-cont-04",
+      "topic": "ten-past-perfect-cont",
+      "level": "B2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "He was out of breath because he ___ .",
+      "options": [
+        "had been running",
+        "has been running",
+        "was run",
+        "runs"
+      ],
+      "answer": "had been running",
+      "explain": "Тривала дія до моменту в минулому, наслідок якої видно тоді (задихався), — Past Perfect Continuous.\n✗ has been running — Present Perfect Continuous прив'язаний до теперішнього, а тут усе в минулому.\n✗ was run — пасив, безглуздий тут.\n✗ runs — теперішній час у розповіді про минуле.",
+      "ua": "Він задихався, бо бігав."
+    },
+    {
+      "id": "ten-past-perfect-cont-05",
+      "topic": "ten-past-perfect-cont",
+      "level": "B2",
+      "type": "mcq",
+      "domain": "travel",
+      "prompt": "We ___ for an hour when the waiter finally came.",
+      "options": [
+        "had been waiting",
+        "have been waiting",
+        "were waited",
+        "wait"
+      ],
+      "answer": "had been waiting",
+      "explain": "Тривалість (for an hour) до іншої минулої події (came) — Past Perfect Continuous.\n✗ have been waiting — тягне дію до теперішнього, а не до минулого моменту.\n✗ were waited — пасив: «нас чекали».\n✗ wait — теперішній час.",
+      "ua": "Ми чекали вже годину, коли нарешті підійшов офіціант."
+    },
+    {
+      "id": "ten-past-perfect-cont-06",
+      "topic": "ten-past-perfect-cont",
+      "level": "B2",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "They",
+        "had",
+        "been",
+        "arguing",
+        "for",
+        "days",
+        "before",
+        "they",
+        "finally",
+        "agreed"
+      ],
+      "answer": "They had been arguing for days before they finally agreed",
+      "explain": "Тривала дія до іншої минулої — had been + -ing.\nПізніша дія — Past Simple: agreed.",
+      "ua": "Вони сперечалися кілька днів, перш ніж нарешті домовилися."
+    },
+    {
+      "id": "c1-ten-would-rather-04",
+      "topic": "c1-ten-would-rather",
+      "level": "C1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "My mum would rather I ___ a job closer to home.",
+      "options": [
+        "found",
+        "find",
+        "will find",
+        "would find"
+      ],
+      "answer": "found",
+      "explain": "Would rather + інший підмет — минулий час із теперішнім чи майбутнім значенням: would rather I found.\n✗ find — теперішній час із іншим підметом у цій конструкції не вживається.\n✗ will find — майбутній час тут неможливий.\n✗ would find — подвоєння would.",
+      "ua": "Мама воліла б, щоб я знайшов роботу ближче до дому."
+    },
+    {
+      "id": "c1-ten-would-rather-05",
+      "topic": "c1-ten-would-rather",
+      "level": "C1",
+      "type": "mcq",
+      "domain": "business",
+      "prompt": "Would you rather we ___ the meeting until Monday?",
+      "options": [
+        "postponed",
+        "postpone",
+        "will postpone",
+        "are postponing"
+      ],
+      "answer": "postponed",
+      "explain": "Would rather + інший підмет (we) — минулий час: would you rather we postponed.\n✗ postpone — базова форма можлива лише зі спільним підметом.\n✗ will postpone — майбутній час у цій конструкції не вживається.\n✗ are postponing — теперішній час після would rather неможливий.",
+      "ua": "Може, тобі зручніше, щоб ми перенесли зустріч на понеділок?"
+    },
+    {
+      "id": "c1-ten-would-rather-06",
+      "topic": "c1-ten-would-rather",
+      "level": "C1",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "I'd",
+        "rather",
+        "you",
+        "didn't",
+        "smoke",
+        "in",
+        "the",
+        "car"
+      ],
+      "answer": "I'd rather you didn't smoke in the car",
+      "explain": "Would rather + інший підмет — минулий час: you didn't smoke.\nЗначення теперішнє: прохання зараз.",
+      "ua": "Я б волів, щоб ти не курив у машині."
+    },
+    {
+      "id": "c1-ten-high-time-04",
+      "topic": "c1-ten-high-time",
+      "level": "C1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "It's high time the government ___ something about housing prices.",
+      "options": [
+        "did",
+        "does",
+        "will do",
+        "has done"
+      ],
+      "answer": "did",
+      "explain": "Після It's high time — минулий час із теперішнім значенням: it's high time they did.\n✗ does — теперішній час у цій конструкції не вживається.\n✗ will do — майбутній час після high time неможливий.\n✗ has done — Present Perfect тут не вживається.",
+      "ua": "Урядові давно час щось зробити з цінами на житло."
+    },
+    {
+      "id": "c1-ten-high-time-05",
+      "topic": "c1-ten-high-time",
+      "level": "C1",
+      "type": "fill",
+      "domain": "general",
+      "prompt": "It's about time you ___ (get) a proper job.",
+      "answer": "got",
+      "accept": [
+        "got"
+      ],
+      "explain": "It's about time, як і It's high time, вимагає минулого часу: got.\nЗначення теперішнє, з відтінком докору.",
+      "ua": "Тобі давно пора знайти нормальну роботу."
+    },
+    {
+      "id": "c1-ten-high-time-06",
+      "topic": "c1-ten-high-time",
+      "level": "C1",
+      "type": "order",
+      "domain": "travel",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "It's",
+        "high",
+        "time",
+        "we",
+        "left",
+        "for",
+        "the",
+        "airport"
+      ],
+      "answer": "It's high time we left for the airport",
+      "explain": "Після It's high time — минулий час: we left.\nЙдеться про зараз: уже пора виходити.",
+      "ua": "Нам давно час їхати в аеропорт."
+    },
+    {
+      "id": "c1-mod-deduction-cant-04",
+      "topic": "c1-mod-deduction-cant",
+      "level": "C1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "You ___ seen Ivan at the café yesterday — he's been in Canada all month.",
+      "options": [
+        "can't have",
+        "mustn't have",
+        "shouldn't have",
+        "couldn't had"
+      ],
+      "answer": "can't have",
+      "explain": "Впевнений заперечний висновок про минуле — can't have + V3.\n✗ mustn't have — mustn't — заборона, а не висновок.\n✗ shouldn't have — докір за вчинок, а не судження про факт.\n✗ couldn't had — після модального — have, ніколи had.",
+      "ua": "Ти не міг бачити Івана вчора в кав'ярні — він увесь місяць у Канаді."
+    },
+    {
+      "id": "c1-mod-deduction-cant-05",
+      "topic": "c1-mod-deduction-cant",
+      "level": "C1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "The keys ___ fallen out of my bag — it was zipped the whole time.",
+      "options": [
+        "can't have",
+        "mustn't have",
+        "needn't have",
+        "wouldn't have"
+      ],
+      "answer": "can't have",
+      "explain": "Доказ (сумка весь час застебнута) виключає подію — can't have + V3.\n✗ mustn't have — mustn't означає заборону, не висновок.\n✗ needn't have — про зайву дію, а не про неможливість.\n✗ wouldn't have — гіпотеза, а не висновок із доказу.",
+      "ua": "Ключі не могли випасти із сумки — вона весь час була застебнута."
+    },
+    {
+      "id": "c1-mod-deduction-cant-06",
+      "topic": "c1-mod-deduction-cant",
+      "level": "C1",
+      "type": "order",
+      "domain": "business",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "She",
+        "can't",
+        "have",
+        "forgotten",
+        "about",
+        "the",
+        "meeting"
+      ],
+      "answer": "She can't have forgotten about the meeting",
+      "explain": "Впевнений заперечний висновок про минуле — can't have + V3: can't have forgotten.",
+      "ua": "Не могла вона забути про зустріч."
+    },
+    {
+      "id": "c1-mod-deduction-must-04",
+      "topic": "c1-mod-deduction-must",
+      "level": "C1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "The streets are wet — it ___ during the night.",
+      "options": [
+        "must have rained",
+        "must rain",
+        "can't have rained",
+        "must had rained"
+      ],
+      "answer": "must have rained",
+      "explain": "Впевнений висновок про завершену минулу дію за доказом (мокрі вулиці) — must have + V3.\n✗ must rain — теперішній час, це обов'язок, а не висновок.\n✗ can't have rained — протилежний висновок, суперечить мокрим вулицям.\n✗ must had rained — після модального — тільки have.",
+      "ua": "Вулиці мокрі — мабуть, уночі йшов дощ."
+    },
+    {
+      "id": "c1-mod-deduction-must-05",
+      "topic": "c1-mod-deduction-must",
+      "level": "C1",
+      "type": "mcq",
+      "domain": "travel",
+      "prompt": "You ___ been exhausted after such a long flight.",
+      "options": [
+        "must have",
+        "can't have",
+        "must",
+        "should have"
+      ],
+      "answer": "must have",
+      "explain": "Висновок про стан у минулому — must have been.\n✗ can't have — заперечний висновок суперечить «такому довгому перельоту».\n✗ must — без have висновок стосується теперішнього, а been без have неможливе.\n✗ should have — про очікування чи докір, а не про впевнений висновок.",
+      "ua": "Ти, мабуть, страшенно втомився після такого довгого перельоту."
+    },
+    {
+      "id": "c1-mod-deduction-must-06",
+      "topic": "c1-mod-deduction-must",
+      "level": "C1",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "He",
+        "must",
+        "have",
+        "left",
+        "his",
+        "phone",
+        "at",
+        "home"
+      ],
+      "answer": "He must have left his phone at home",
+      "explain": "Впевнений висновок про минуле — must have + V3: must have left.",
+      "ua": "Він, мабуть, залишив телефон удома."
+    },
+    {
+      "id": "c1-mod-needntvsdidnt-04",
+      "topic": "c1-mod-needntvsdidnt",
+      "level": "C1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "I ___ cooked so much — nobody was hungry.",
+      "options": [
+        "needn't have",
+        "didn't need to",
+        "mustn't have",
+        "hadn't needed"
+      ],
+      "answer": "needn't have",
+      "explain": "Дію виконали, але вона виявилася зайвою — needn't have + V3.\n✗ didn't need to — після нього потрібна базова форма cook, і зміст — дію не виконували.\n✗ mustn't have — заборона, а не зайва дія.\n✗ hadn't needed — без to і з cooked граматично неможливо.",
+      "ua": "Не треба було стільки готувати — ніхто не був голодний."
+    },
+    {
+      "id": "c1-mod-needntvsdidnt-05",
+      "topic": "c1-mod-needntvsdidnt",
+      "level": "C1",
+      "type": "mcq",
+      "domain": "travel",
+      "prompt": "It was a sunny day, so we ___ take umbrellas — we left them at home.",
+      "options": [
+        "didn't need to",
+        "needn't have",
+        "mustn't",
+        "hadn't to"
+      ],
+      "answer": "didn't need to",
+      "explain": "Потреби не було, і парасолі не брали — didn't need to + базова форма.\n✗ needn't have — означало б, що парасолі таки взяли даремно; до того ж після нього потрібна третя форма.\n✗ mustn't — заборона, а не відсутність потреби.\n✗ hadn't to — такої форми немає.",
+      "ua": "День був сонячний, тож парасолі нам були не потрібні — ми залишили їх удома."
+    },
+    {
+      "id": "c1-mod-needntvsdidnt-06",
+      "topic": "c1-mod-needntvsdidnt",
+      "level": "C1",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "You ___ bought me a present — but thank you, it's lovely!",
+      "options": [
+        "needn't have",
+        "didn't need to",
+        "mustn't have",
+        "hadn't need to"
+      ],
+      "answer": "needn't have",
+      "explain": "Подарунок уже купили, хоч і не було потреби — needn't have + V3.\n✗ didn't need to — після нього — базова форма buy, і зміст «не купував».\n✗ mustn't have — заборона, тут недоречна.\n✗ hadn't need to — граматично неможлива форма.",
+      "ua": "Не треба було купувати мені подарунок — але дякую, він чудовий!"
+    },
+    {
+      "id": "c2-mod-perfect-passive-04",
+      "topic": "c2-mod-perfect-passive",
+      "level": "C2",
+      "type": "mcq",
+      "domain": "it",
+      "prompt": "The error should ___ during testing, not by our customers.",
+      "options": [
+        "have been caught",
+        "have caught",
+        "be caught",
+        "had been caught"
+      ],
+      "answer": "have been caught",
+      "explain": "Докір про минуле + пасив (помилку виявляють): should have been caught.\n✗ have caught — активний стан: ніби помилка сама щось упіймала.\n✗ be caught — теперішній або майбутній пасив, без докору про минуле.\n✗ had been caught — після модального — have, не had.",
+      "ua": "Помилку мали виявити під час тестування, а не наші клієнти."
+    },
+    {
+      "id": "c2-mod-perfect-passive-05",
+      "topic": "c2-mod-perfect-passive",
+      "level": "C2",
+      "type": "mcq",
+      "domain": "business",
+      "prompt": "The letter can't ___ by the director — it's full of typos.",
+      "options": [
+        "have been written",
+        "have written",
+        "be written",
+        "been written"
+      ],
+      "answer": "have been written",
+      "explain": "Заперечний висновок про минуле в пасиві: can't have been + V3.\n✗ have written — актив: лист сам щось написав.\n✗ be written — теперішній пасив, а лист уже написано.\n✗ been written — після модального обов'язкове have.",
+      "ua": "Не міг цей лист написати директор — у ньому повно друкарських помилок."
+    },
+    {
+      "id": "c2-mod-perfect-passive-06",
+      "topic": "c2-mod-perfect-passive",
+      "level": "C2",
+      "type": "mcq",
+      "domain": "it",
+      "prompt": "These files might ___ by mistake during the update.",
+      "options": [
+        "have been deleted",
+        "have deleted",
+        "be deleted",
+        "had been deleted"
+      ],
+      "answer": "have been deleted",
+      "explain": "Припущення про минуле в пасиві: might have been + V3.\n✗ have deleted — актив: файли самі щось видалили.\n✗ be deleted — про майбутню можливість, а оновлення вже відбулося.\n✗ had been deleted — після might — have, не had.",
+      "ua": "Ці файли могли видалити помилково під час оновлення."
+    },
+    {
+      "id": "c2-mod-may-well-04",
+      "topic": "c2-mod-may-well",
+      "level": "C2",
+      "type": "mcq",
+      "domain": "business",
+      "prompt": "Nobody's using this room — we ___ as well have the meeting here.",
+      "options": [
+        "might",
+        "must",
+        "should",
+        "would"
+      ],
+      "answer": "might",
+      "explain": "Might as well — «можна й, однаково кращого варіанту немає».\n✗ must — must as well — такої сполуки немає.\n✗ should — should as well як усталений зворот не вживається.\n✗ would — would as well не передає «можна й так».",
+      "ua": "Цією кімнатою ніхто не користується — можна й провести зустріч тут."
+    },
+    {
+      "id": "c2-mod-may-well-05",
+      "topic": "c2-mod-may-well",
+      "level": "C2",
+      "type": "mcq",
+      "domain": "general",
+      "prompt": "Prices ___ well rise again next year.",
+      "options": [
+        "may",
+        "must",
+        "shall",
+        "should"
+      ],
+      "answer": "may",
+      "explain": "May well — «цілком імовірно, що».\n✗ must — must well — не вживається.\n✗ shall — shall well — не вживається.\n✗ should — should well — не усталений зворот і не передає ймовірності.",
+      "ua": "Наступного року ціни цілком можуть знову зрости."
+    },
+    {
+      "id": "c2-mod-may-well-06",
+      "topic": "c2-mod-may-well",
+      "level": "C2",
+      "type": "order",
+      "domain": "general",
+      "prompt": "Склади коректне речення:",
+      "tokens": [
+        "You",
+        "might",
+        "as",
+        "well",
+        "ask",
+        "him",
+        "directly"
+      ],
+      "answer": "You might as well ask him directly",
+      "explain": "Might as well + базова форма без to — «та можна й».\nAs well стоїть одразу після might.",
+      "ua": "Та можна й запитати його прямо."
+    }
+  ]
+}

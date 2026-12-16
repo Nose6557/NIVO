@@ -277,9 +277,22 @@
   <div class="shell narrow th-lib">
     <h1>Теорія</h1>
     <p class="note dim">Обери тему — прочитай коротке пояснення й одразу потренуйся.</p>
+    <button type="button" class="tmap-entry" id="btn-tense-map" hidden>
+      <span class="tmap-entry-t">Мапа часів</span>
+      <span class="tmap-entry-s">Усі часи за рівнями і твоя точність у кожному</span>
+    </button>
     <button type="button" class="th-weak-btn" id="th-weak" aria-pressed="false" hidden></button>
     <div class="seg-row" id="th-levels" role="group" aria-label="Рівень тем"></div>
     <div id="th-list"></div>
+  </div>
+</section>
+
+<!-- ЕКРАН: мапа часів — картки категорії «Часи» за рівнями з точністю -->
+<section id="screen-tense-map" class="screen">
+  <div class="shell narrow th-lib tmap">
+    <h1>Мапа часів</h1>
+    <p class="note dim">Точність — за відповідями у звичайних сесіях. Натисни на час, щоб відкрити правило.</p>
+    <div id="tmap-list"></div>
   </div>
 </section>
 
