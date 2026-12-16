@@ -1049,6 +1049,7 @@ function renderGoal(answers) {
     ? `Ціль на сьогодні виконано · ${st.today} / ${st.goal}`
     : `Сьогодні ${st.today} / ${st.goal}`;
   $("goal-days").textContent = "Днів поспіль: " + st.days;
+  pushSyncSummary(st);   // зведення для тексту пушів (етап 2), без пушів нічого не робить
 }
 
 // Рядок у підсумку. Після збереження відповідей, тож рахує й щойно зіграну сесію.
@@ -1062,6 +1063,7 @@ async function renderGoalResult() {
     : `Ціль на сьогодні: ${st.today} / ${st.goal} — ще ${st.goal - st.today} до цілі`;
   el.classList.toggle("met", st.met);
   el.hidden = false;
+  pushSyncSummary(st);
 }
 
 /* Шторки цілі й нагадувань. Історію браузера не чіпають (на відміну від шторки
@@ -1274,6 +1276,218 @@ $("btn-remind-ics").onclick = () => {
 function openReminders() { syncRemindForm(); openHabitSheet("remind-sheet"); }
 $("btn-goal-remind").onclick = openReminders;
 $("btn-remind-menu").onclick = openReminders;
+
+/* ---------- нагадування, етап 2: пуші ----------
+   Вмикається лише тоді, коли в config.js є VAPID_PUBLIC_KEY: без нього шторка
+   така сама, як на етапі 1. Пуш шле Edge Function send-reminders (README → «Пуші»)
+   за розкладом із push_subscriptions, тож це працює лише з акаунтом.
+   Дозвіл на сповіщення питаємо тільки на дотик до перемикача. На iPhone/iPad пуші
+   приходять лише встановленому застосунку — у Safari показуємо підказку
+   й ведемо в шторку встановлення.
+   Текст пуша функція складає зі зведення, яке тут синхронізується: дні поспіль,
+   де закінчується ланцюг і чи виконано ціль сьогодні (pushSyncSummary). */
+const PUSH_KEY = ((window.NIVO_CONFIG || {}).VAPID_PUBLIC_KEY || "").trim();
+let pushOn = false;        // підписка цього браузера є і належить цьому акаунту
+let pushBusy = false;
+let pushSchedTimer = null;
+
+const pushSupported = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const pushSched = () => ({ ...remindForm(), tz: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC" });
+
+// VAPID-ключ у base64url → байти для applicationServerKey
+function pushKeyBytes(b64) {
+  const s = (b64 + "=".repeat((4 - b64.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/");
+  const raw = atob(s);
+  return Uint8Array.from(raw, c => c.charCodeAt(0));
+}
+
+// Реєстрація SW: чекаємо не вічно — без неї підписатися неможливо
+async function pushRegistration() {
+  const reg = await navigator.serviceWorker.getRegistration();
+  if (reg) return reg;
+  return Promise.race([
+    navigator.serviceWorker.ready,
+    new Promise((_, rej) => setTimeout(() => rej(new Error("sw-timeout")), 10000))
+  ]);
+}
+
+async function pushCurrentSub() {
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    return reg ? await reg.pushManager.getSubscription() : null;
+  } catch (e) { return null; }
+}
+
+function pushSetSwitch(on) {
+  pushOn = on;
+  $("push-switch").setAttribute("aria-checked", String(on));
+}
+
+function pushNote(text, type = "") { setMsg($("push-note"), text, type); }
+
+// Стан блоку в шторці. Викликається при відкритті шторки й після дій
+async function pushRender() {
+  const box = $("push-box");
+  if (!PUSH_KEY || !Store._pushTable) { box.hidden = true; return; }
+  box.hidden = false;
+  $("remind-intro").textContent = "Обери дні й час — NIVO надішле сповіщення, або додай щотижневу подію в календар.";
+  const sw = $("push-switch"), inst = $("push-install");
+  inst.hidden = true;
+  sw.hidden = false;
+  sw.disabled = false;
+
+  if (Store.mode !== "supabase" || !Store.user) {
+    sw.hidden = true;
+    pushNote("Сповіщення від NIVO працюють з акаунтом. Без акаунта — додай подію в календар.");
+    return;
+  }
+  if (isIOS() && !isStandalone()) {
+    sw.hidden = true;
+    pushNote("На iPhone сповіщення працюють, коли NIVO встановлено на екран „Додому“");
+    inst.hidden = false;
+    return;
+  }
+  if (!pushSupported()) {
+    sw.hidden = true;
+    pushNote("Цей браузер не вміє показувати сповіщення — додай подію в календар.");
+    return;
+  }
+
+  // Швидко — з пристрою, потім звіряємо з браузером і сервером
+  pushSetSwitch(!!Store.getPushLocal());
+  if (Notification.permission === "denied") {
+    pushSetSwitch(false);
+    sw.disabled = true;
+    pushNote("Сповіщення заблоковано в налаштуваннях браузера. Дозволь їх для цього сайту — і ввімкни тут знову.", "error");
+    return;
+  }
+  const sub = await pushCurrentSub();
+  const row = sub && Notification.permission === "granted" ? await Store.getPushSubscription(sub.endpoint) : null;
+  if (!Store._pushTable) { box.hidden = true; return; }
+  pushSetSwitch(!!row);
+  if (row) Store.setPushLocal(sub.endpoint);
+  else if (Store.getPushLocal()) Store.setPushLocal(null);
+  pushNote(row ? "Увімкнено: " + remindSummary({ days: row.days || [], time: row.time_local }) + "." : "");
+}
+
+// Розклад з форми зберігаємо й локально — шторка відкриється з ним же
+function pushKeepSchedule(s) {
+  const prev = Store.getReminders();
+  Store.setReminders({ ...(prev || {}), days: s.days, time: s.time });
+}
+
+async function pushEnable() {
+  const s = pushSched();
+  if (!s.days.length) { pushNote("Обери хоча б один день.", "error"); return; }
+  // Дозвіл — лише тут, на дотик
+  let perm = Notification.permission;
+  if (perm !== "granted") perm = await Notification.requestPermission();
+  if (perm !== "granted") {
+    track("push-denied", { perm });
+    pushSetSwitch(false);
+    if (perm === "denied") {
+      $("push-switch").disabled = true;
+      pushNote("Сповіщення заблоковано. Дозволь їх для цього сайту в налаштуваннях браузера — і ввімкни тут знову.", "error");
+    } else pushNote("Без дозволу сповіщення не прийдуть. Спробуй ще раз, коли будеш готовий.");
+    return;
+  }
+  pushNote("Вмикаю…");
+  let sub;
+  try {
+    const reg = await pushRegistration();
+    const key = pushKeyBytes(PUSH_KEY);
+    sub = await reg.pushManager.getSubscription();
+    // Підписка з іншим VAPID-ключем (ключ змінили) — переплітаємо
+    if (sub && sub.options && sub.options.applicationServerKey) {
+      const old = new Uint8Array(sub.options.applicationServerKey);
+      if (old.length !== key.length || old.some((b, i) => b !== key[i])) { await sub.unsubscribe(); sub = null; }
+    }
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+  } catch (e) {
+    console.warn("push subscribe", e);
+    pushSetSwitch(false);
+    pushNote("Не вдалося підписатися на сповіщення в цьому браузері. Спробуй пізніше або додай подію в календар.", "error");
+    return;
+  }
+  const res = await Store.savePushSubscription(sub.toJSON(), s);
+  if (!res.ok) {
+    pushSetSwitch(false);
+    if (res.error === "unavailable") { $("push-box").hidden = true; return; }
+    pushNote("Не вдалося зберегти розклад. Перевір зв’язок і спробуй ще раз.", "error");
+    return;
+  }
+  pushKeepSchedule(s);
+  pushSetSwitch(true);
+  pushNote("Увімкнено: " + remindSummary(s) + ". Нагадаємо в цей час.", "success");
+  track("push-on", { days: s.days.length, time: s.time });
+  pushSyncSummary(goalState(LAST_ANSWERS));
+}
+
+async function pushDisable() {
+  const sub = await pushCurrentSub();
+  const endpoint = (sub && sub.endpoint) || (Store.getPushLocal() || {}).endpoint;
+  await Store.deletePushSubscription(endpoint);
+  try { if (sub) await sub.unsubscribe(); } catch (e) { /* браузер уже забув підписку */ }
+  pushSetSwitch(false);
+  pushNote("Сповіщення вимкнено.");
+  track("push-off");
+}
+
+$("push-switch").onclick = async () => {
+  if (pushBusy) return;
+  pushBusy = true;
+  $("push-switch").disabled = true;
+  try {
+    if (pushOn) await pushDisable();
+    else await pushEnable();
+  } finally {
+    pushBusy = false;
+    if (Notification.permission !== "denied") $("push-switch").disabled = false;
+  }
+};
+
+// Змінили дні чи час при увімкнених пушах — оновлюємо рядок (з паузою, щоб
+// не писати на кожен дотик)
+function pushScheduleChanged() {
+  if (!pushOn) return;
+  clearTimeout(pushSchedTimer);
+  pushSchedTimer = setTimeout(async () => {
+    const s = pushSched();
+    if (!s.days.length) return;   // «Обери хоча б один день» уже показано
+    const endpoint = (Store.getPushLocal() || {}).endpoint;
+    const ok = await Store.updatePushSchedule(endpoint, s);
+    if (ok) pushKeepSchedule(s);
+    pushNote(ok ? "Розклад сповіщень оновлено: " + remindSummary(s) + "."
+      : "Не вдалося оновити розклад сповіщень. Спробуй ще раз.", ok ? "success" : "error");
+  }, 600);
+}
+$("remind-days").addEventListener("click", e => { if (e.target.closest("[data-day]")) pushScheduleChanged(); });
+$("remind-time").addEventListener("change", pushScheduleChanged);
+
+$("push-install").onclick = () => { closeHabitSheet(); openInstallSheet(); };
+
+// Зведення цілі для тексту пуша; викликається з renderGoal / renderGoalResult
+function pushSyncSummary(st) {
+  if (!PUSH_KEY || !st) return;
+  const now = new Date();
+  const today = Store.localDay(now);
+  const yesterday = Store.localDay(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+  Store.syncPushSummary({
+    streak_days: st.days,
+    streak_through: st.days ? (st.met ? today : yesterday) : null,
+    goal_met_on: st.met ? today : null
+  });
+}
+
+function openRemindersPush() {
+  openReminders();
+  if (!PUSH_KEY) return;
+  // Розклад, збережений лише для пушів (без .ics), не підписуємо «додай у календар ще раз»
+  if (!(Store.getReminders() || {}).uid) setMsg($("remind-msg"), "");
+  pushRender();
+}
+$("btn-goal-remind").onclick = openRemindersPush;
+$("btn-remind-menu").onclick = openRemindersPush;
 
 /* ---------- встановлення PWA ----------
    Пропонуємо не з першого візиту: картка на головній з'являється після першої

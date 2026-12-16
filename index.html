@@ -369,7 +369,7 @@
     </div>
     <div class="sheet-body">
       <h2 class="habit-title" id="remind-sheet-title">Нагадування</h2>
-      <p class="note dim">Нагадування житиме у твоєму календарі як щотижнева подія. Сповіщення від самого NIVO з’являться згодом.</p>
+      <p class="note dim" id="remind-intro">Нагадування житиме у твоєму календарі як щотижнева подія. Сповіщення від самого NIVO з’являться згодом.</p>
       <p class="habit-label" id="remind-days-label">Дні</p>
       <div class="remind-days" id="remind-days" role="group" aria-labelledby="remind-days-label">
         <button type="button" data-day="MO" aria-pressed="false" aria-label="Понеділок">Пн</button>
@@ -385,6 +385,15 @@
         <input type="time" id="remind-time" value="19:00" step="300">
       </label>
       <p class="note" id="remind-msg" role="status" aria-live="polite"></p>
+      <!-- Пуші (етап 2): показуються, лише коли в config.js є VAPID_PUBLIC_KEY -->
+      <div class="push-box" id="push-box" hidden>
+        <div class="push-row">
+          <span class="push-label" id="push-label">Сповіщення від NIVO</span>
+          <button class="push-switch" type="button" id="push-switch" role="switch" aria-checked="false" aria-labelledby="push-label"><span aria-hidden="true"></span></button>
+        </div>
+        <p class="note dim" id="push-note" role="status" aria-live="polite"></p>
+        <button class="push-link" type="button" id="push-install" hidden>Як встановити</button>
+      </div>
     </div>
     <div class="sheet-foot">
       <button class="btn primary" type="button" id="btn-remind-ics">Додати в календар</button>

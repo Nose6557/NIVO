@@ -89,3 +89,38 @@ self.addEventListener("fetch", (e) => {
       .catch(() => caches.match(req))
   );
 });
+
+/* ---------- пуші-нагадування ----------
+   Payload від Edge Function send-reminders: { title, body, tag }. Порожній або
+   не-JSON пуш теж показуємо — інакше браузер покаже своє «сайт оновився у фоні».
+   tag збирає нагадування в одне: нове замінює старе, а не нашаровується.
+   Клік відкриває застосунок у межах scope цього SW (той самий сайт, з якого
+   підписались) або фокусує вже відкриту вкладку. */
+self.addEventListener("push", (e) => {
+  let data = {};
+  try { data = e.data ? e.data.json() : {}; } catch (err) { data = { body: e.data ? e.data.text() : "" }; }
+  const title = data.title || "NIVO";
+  e.waitUntil(self.registration.showNotification(title, {
+    body: data.body || "10 хвилин англійської — почнемо?",
+    icon: "favicon/icon-192.png",
+    badge: "favicon/favicon-32.png",
+    tag: data.tag || "nivo-reminder",
+    renotify: false,
+    lang: "uk",
+    data: { url: self.registration.scope }
+  }));
+});
+
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const scope = self.registration.scope;
+  let url = (e.notification.data && e.notification.data.url) || scope;
+  if (!String(url).startsWith(scope)) url = scope;   // лише свій сайт
+  e.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+      const open = list.find((c) => c.url.startsWith(scope));
+      if (open) return open.focus();
+      return self.clients.openWindow(url);
+    })
+  );
+});

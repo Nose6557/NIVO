@@ -921,3 +921,23 @@ body.sheet-open{overflow:hidden}
 .tmap-fill.ok{background:var(--ok)} .tmap-fill.mid{background:var(--cyan)} .tmap-fill.low{background:var(--yellow)}
 .tmap-pct{font-family:'IBM Plex Sans',sans-serif; font-size:12px; color:var(--text-muted); width:34px; text-align:right;
   font-variant-numeric:tabular-nums}
+
+/* ——— нагадування, етап 2: перемикач пушів у шторці нагадувань ——— */
+.push-box{margin:20px 0 4px; padding:14px 16px; background:var(--fill); border:1px solid var(--border); border-radius:16px}
+.push-box[hidden], .push-switch[hidden], .push-link[hidden]{display:none}
+.push-row{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.push-label{font-size:15px; font-weight:600; color:var(--text)}
+.push-switch{position:relative; flex-shrink:0; width:52px; height:32px; padding:0; border-radius:99px; cursor:pointer;
+  background:var(--border); border:1px solid var(--border); transition:background .15s, border-color .15s}
+.push-switch span{position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%;
+  background:var(--text); transition:transform .15s}
+.push-switch[aria-checked="true"]{background:var(--green); border-color:var(--green)}
+.push-switch[aria-checked="true"] span{transform:translateX(20px); background:var(--gray-900)}
+.push-switch:disabled{opacity:.45; cursor:default}
+.push-switch:focus-visible{outline:2px solid var(--text); outline-offset:2px}
+#push-note{margin-top:8px; line-height:1.45}
+#push-note:empty{display:none}
+.push-link{margin-top:6px; padding:8px 0; min-height:44px; background:none; border:0; font:inherit; font-size:14px;
+  color:var(--text); text-decoration:underline; cursor:pointer}
+.push-link:focus-visible{outline:2px solid var(--text); outline-offset:2px; border-radius:4px}
+@media (prefers-reduced-motion: reduce){.push-switch, .push-switch span{transition:none}}
