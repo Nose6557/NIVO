@@ -64,6 +64,7 @@
             <p class="note dim level-est" id="level-est"></p>
             <button class="btn ghost" id="btn-remind-menu" type="button">Нагадування</button>
             <div class="menu-foot">
+              <button class="btn ghost" id="btn-install-menu" type="button" hidden>Встановити застосунок</button>
               <button class="btn ghost" id="btn-retest">Пройти тест рівня</button>
               <button class="link-btn" id="btn-signout" type="button">Вийти</button>
             </div>
@@ -204,6 +205,25 @@
           <div class="stat"><span class="stat-num" id="s-streak">0</span><span class="stat-lab">найкраща серія</span></div>
         </div>
       </div>
+
+    <!-- Встановлення PWA: картка після першої сесії, показує app.js (розділ «встановлення PWA») -->
+    <div class="install-card" id="install-card" role="region" aria-labelledby="install-card-title" hidden>
+      <div class="install-head">
+        <svg class="mark-glyph" viewBox="0 0 512 512" aria-hidden="true">
+          <rect x="99" y="270" width="86" height="143" rx="18" fill="#ffcc00"/>
+          <rect x="213" y="200" width="86" height="213" rx="18" fill="#00c0e8"/>
+          <rect x="327" y="130" width="86" height="283" rx="18" fill="#6155f5"/>
+        </svg>
+        <div>
+          <h2 class="install-title" id="install-card-title">Встанови NIVO на телефон</h2>
+          <p class="note dim">Відкривається одним дотиком і працює без інтернету. А згодом — нагадування про заняття.</p>
+        </div>
+      </div>
+      <div class="install-actions">
+        <button class="btn primary" id="btn-install" type="button">Встановити</button>
+        <button class="link-btn" id="btn-install-later" type="button">Не зараз</button>
+      </div>
+    </div>
 
     <div class="th-home" id="th-home" hidden>
       <div class="temper-head">
@@ -355,6 +375,43 @@
     </div>
     <div class="sheet-foot">
       <button class="btn primary" type="button" id="btn-remind-ics">Додати в календар</button>
+    </div>
+  </div>
+</div>
+
+<!-- Шторка встановлення на iPhone/iPad: там немає системного запиту, лише «Поділитися» → «На екран „Додому“» -->
+<div class="sheet" id="install-sheet" hidden>
+  <div class="sheet-backdrop" id="install-sheet-backdrop"></div>
+  <div class="sheet-panel install-sheet-panel" id="install-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="install-sheet-title">
+    <div class="sheet-head" id="install-sheet-head">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <button class="icon-btn" id="install-sheet-close" type="button" aria-label="Закрити інструкцію">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <h2 class="install-sheet-title" id="install-sheet-title">Додай NIVO на екран «Додому»</h2>
+      <ol class="install-steps">
+        <li>
+          <span class="install-num" aria-hidden="true">1</span>
+          <span>Торкнись <b>«Поділитися»</b>
+            <svg class="install-ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 17.5 10H16"/></g></svg>
+            у панелі браузера</span>
+        </li>
+        <li>
+          <span class="install-num" aria-hidden="true">2</span>
+          <span>Обери <b>«На екран „Додому“»</b>
+            <svg class="install-ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></g></svg>
+            — якщо не видно, прокрути список донизу</span>
+        </li>
+        <li>
+          <span class="install-num" aria-hidden="true">3</span>
+          <span>Торкнись <b>«Додати»</b> угорі праворуч</span>
+        </li>
+      </ol>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary" id="install-sheet-ok" type="button">Зрозуміло</button>
     </div>
   </div>
 </div>
