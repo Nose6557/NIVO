@@ -409,16 +409,34 @@
     },
 
     /* ---------- читання статистики ---------- */
+    /* Усі відповіді сторінками по 1000: Supabase за замовчуванням віддає не більше
+       1000 рядків за запит, і тоді активний користувач бачив би лише найстаріші —
+       ламалися б «Сьогодні», «Днів поспіль», прогрес і сам рівень. */
+    async _allAnswers() {
+      const PAGE = 1000, out = [];
+      for (let from = 0; from < 200000; from += PAGE) {
+        const { data, error } = await sb.from("answers")
+          .select("question_id,category,is_correct,response_ms,answered_at")
+          .eq("user_id", user.id)
+          .order("answered_at", { ascending: true })
+          .range(from, from + PAGE - 1);
+        if (error) { console.warn("answers", error); break; }
+        out.push(...(data || []));
+        if (!data || data.length < PAGE) break;
+      }
+      return out;
+    },
+
     async getStats() {
       if (mode === "supabase" && sb && user) {
-        const [s, a, w] = await Promise.all([
+        const [s, answers, w] = await Promise.all([
           sb.from("sessions").select("*").eq("user_id", user.id),
-          sb.from("answers").select("question_id,category,is_correct,response_ms,answered_at").eq("user_id", user.id).order("answered_at", { ascending: true }),
+          this._allAnswers(),
           sb.from("weak_items").select("*").eq("user_id", user.id)
         ]);
         return {
           sessions: s.data || [],
-          answers: a.data || [],
+          answers,
           weak: this._withReviews(w.data || [])
         };
       }

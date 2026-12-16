@@ -970,3 +970,14 @@ body.sheet-open{overflow:hidden}
   color:var(--text); text-decoration:underline; cursor:pointer}
 .push-link:focus-visible{outline:2px solid var(--text); outline-offset:2px; border-radius:4px}
 @media (prefers-reduced-motion: reduce){.push-switch, .push-switch span{transition:none}}
+
+/* ——— цілі дотику ≥ 44 px для дрібних кнопок нових блоків (видимий розмір той самий) ——— */
+.goal-links .link-btn, .push-switch{position:relative}
+.goal-links .link-btn::after, .push-switch::after{content:""; position:absolute}
+.goal-links .link-btn:first-child::after{inset:-12px -8px 0 -8px}
+.goal-links .link-btn:last-child::after{inset:0 -8px -12px -8px}
+.goal-links .link-btn:only-child::after{inset:-6px -8px}
+.push-switch::after{inset:-6px -4px}
+.domain-chip .link-btn{min-height:44px}
+.domain-thin{font-size:13px; color:var(--orange); margin-top:8px}
+.domain-thin[hidden]{display:none}

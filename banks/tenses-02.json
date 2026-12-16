@@ -1604,7 +1604,7 @@
       "level": "B1",
       "type": "mcq",
       "domain": "travel",
-      "prompt": "The shop ___ closed on Monday because of the holiday.",
+      "prompt": "The shop ___ closed next Monday because of the holiday.",
       "options": [
         "will be",
         "was",
@@ -1612,8 +1612,8 @@
         "has been"
       ],
       "answer": "will be",
-      "explain": "Майбутній стан (наступний понеділок) — will be closed.\n✗ was — минулий час.\n✗ be — без will немає майбутнього, присудок неповний.\n✗ has been — Present Perfect не говорить про майбутній день.",
-      "ua": "У понеділок магазин буде зачинений через свято."
+      "explain": "Майбутній стан (next Monday) — will be closed.\n✗ was — минулий час, а next Monday — у майбутньому.\n✗ be — без will немає майбутнього, присудок неповний.\n✗ has been — Present Perfect не говорить про майбутній день.",
+      "ua": "Наступного понеділка магазин буде зачинений через свято."
     },
     {
       "id": "ten-future-will-be-05",
@@ -2196,7 +2196,7 @@
       "level": "C2",
       "type": "mcq",
       "domain": "it",
-      "prompt": "The error should ___ during testing, not by our customers.",
+      "prompt": "The error should ___ during last week's testing, not by our customers after the release.",
       "options": [
         "have been caught",
         "have caught",
@@ -2204,8 +2204,8 @@
         "had been caught"
       ],
       "answer": "have been caught",
-      "explain": "Докір про минуле + пасив (помилку виявляють): should have been caught.\n✗ have caught — активний стан: ніби помилка сама щось упіймала.\n✗ be caught — теперішній або майбутній пасив, без докору про минуле.\n✗ had been caught — після модального — have, не had.",
-      "ua": "Помилку мали виявити під час тестування, а не наші клієнти."
+      "explain": "Докір про минуле + пасив (помилку виявляють): should have been caught — мали виявити тоді, але не виявили.\n✗ have caught — активний стан: ніби помилка сама щось упіймала.\n✗ be caught — про теперішнє чи майбутнє, а тестування минулого тижня вже відбулося.\n✗ had been caught — після модального — have, не had.",
+      "ua": "Помилку мали виявити під час тестування минулого тижня, а не наші клієнти після релізу."
     },
     {
       "id": "c2-mod-perfect-passive-05",
@@ -2230,7 +2230,7 @@
       "level": "C2",
       "type": "mcq",
       "domain": "it",
-      "prompt": "These files might ___ by mistake during the update.",
+      "prompt": "These files might ___ by mistake during yesterday's update.",
       "options": [
         "have been deleted",
         "have deleted",
@@ -2238,8 +2238,8 @@
         "had been deleted"
       ],
       "answer": "have been deleted",
-      "explain": "Припущення про минуле в пасиві: might have been + V3.\n✗ have deleted — актив: файли самі щось видалили.\n✗ be deleted — про майбутню можливість, а оновлення вже відбулося.\n✗ had been deleted — після might — have, не had.",
-      "ua": "Ці файли могли видалити помилково під час оновлення."
+      "explain": "Припущення про минуле в пасиві: might have been + V3 — оновлення вже було вчора.\n✗ have deleted — актив: файли самі щось видалили.\n✗ be deleted — про майбутню можливість, а вчорашнє оновлення вже відбулося.\n✗ had been deleted — після might — have, не had.",
+      "ua": "Ці файли могли помилково видалити під час учорашнього оновлення."
     },
     {
       "id": "c2-mod-may-well-04",

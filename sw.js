@@ -65,7 +65,7 @@ self.addEventListener("fetch", (e) => {
   if (req.mode === "navigate") {
     e.respondWith(
       fetch(req)
-        .then((res) => { caches.open(CACHE).then((c) => c.put("index.html", res.clone())); return res; })
+        .then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put("index.html", copy)); return res; })
         .catch(() => caches.match("index.html").then((r) => r || caches.match(".")))
     );
     return;
@@ -75,7 +75,7 @@ self.addEventListener("fetch", (e) => {
   if (url.pathname.includes("/banks/") || url.pathname.includes("/theory/")) {
     e.respondWith(
       fetch(req)
-        .then((res) => { caches.open(CACHE).then((c) => c.put(req, res.clone())); return res; })
+        .then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; })
         .catch(() => caches.match(req))
     );
     return;
@@ -85,7 +85,11 @@ self.addEventListener("fetch", (e) => {
   // Офлайн — з кешу.
   e.respondWith(
     fetch(req)
-      .then((res) => { if (res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone())); return res; })
+      .then((res) => {
+        // clone — синхронно, до віддачі: коли браузер почне читати тіло, клонувати вже пізно
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+        return res;
+      })
       .catch(() => caches.match(req))
   );
 });

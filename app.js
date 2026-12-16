@@ -225,8 +225,9 @@ function cardLevels(card) {
   return order.filter(l => set.has(l));
 }
 
+// «Повторити»: тема слабка або настав строк повторення — так само, як у Мапі часів
 const cardIsWeak = (card, weak) =>
-  (weak || []).some(w => isWeak(w) && card.topics.includes(w.item_key));
+  (weak || []).some(w => (isWeak(w) || isDue(w)) && card.topics.includes(w.item_key));
 
 function track(name, data) {
   try { if (window.umami) umami.track(name, data); } catch (e) { /* аналітика не має ламати гру */ }
@@ -247,19 +248,28 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 let navDepth = 0;
 let listScroll = 0;
 
+// Глибину зберігаємо в самому стані: тоді й «вперед» у браузері не збиває лічильник
 function navPush(state) {
-  history.pushState({ nivo: state }, "");
   navDepth++;
+  history.pushState({ nivo: { ...state, idx: navDepth } }, "");
 }
 
 /* Виходячи з теорії не через «назад» (почали вправи), прибираємо її кроки з історії,
    інакше пізніше «назад» відкрив би стару картку. */
 let navUnwinding = false;
-function navReset() {
-  if (!navDepth) return;
+let navAfterUnwind = null;   // що зробити, коли history.go(-n) справді завершиться (він асинхронний)
+function navReset(then) {
+  if (!navDepth) { if (then) then(); return; }
   navUnwinding = true;
+  navAfterUnwind = then || null;
   history.go(-navDepth);
   navDepth = 0;
+}
+
+/* Сесія й вправи — теж крок в історії: системне «назад» посеред гри не закриває
+   застосунок, а завершує сесію так само, як кнопка «Вийти» (відповіді зберігаються). */
+function navEnterPlay() {
+  navReset(() => navPush({ screen: "play" }));
 }
 
 // Кнопки «назад» у застосунку роблять те саме, що й системне «назад»
@@ -269,10 +279,16 @@ function navBack(fallback) {
 }
 
 window.addEventListener("popstate", e => {
-  if (navUnwinding) { navUnwinding = false; return; }
-  navDepth = Math.max(0, navDepth - 1);
+  if (navUnwinding) {
+    navUnwinding = false;
+    const then = navAfterUnwind; navAfterUnwind = null;
+    if (then) then();
+    return;
+  }
   const st = e.state && e.state.nivo;
+  navDepth = (st && st.idx) || 0;
   if (sheetOpen) { closeSheet({ fromHistory: true }); return; }
+  if (currentScreen === "play") { quitSession(); return; }
   // Поза теорією системне «назад» нічого не робить: так випадково не загубиш сесію.
   if (currentScreen !== "theory" && currentScreen !== "theory-list" && currentScreen !== "tense-map") return;
   if (st && st.screen === "theory-list") { show("theory-list", { scroll: listScroll }); return; }
@@ -561,7 +577,8 @@ function renderTenseMap(stats) {
       }
       const acc = document.createElement("span");
       acc.className = "tmap-acc";
-      if (d.n) {
+      // Відсоток — лише від 3 відповідей: одна-дві дають «100%» чи «0%», які нічого не кажуть
+      if (d.n >= 3) {
         const pct = Math.round(d.ok / d.n * 100);
         const rail = document.createElement("span");
         rail.className = "tmap-rail";
@@ -576,7 +593,7 @@ function renderTenseMap(stats) {
         row.title = `${d.ok} з ${d.n} правильно`;
       } else {
         acc.classList.add("none");
-        acc.textContent = "ще не було";
+        acc.textContent = d.n ? `${d.ok} з ${d.n}` : "ще не було";
       }
       row.appendChild(acc);
       row.onclick = () => openTheory(c.id, "tenses");
@@ -625,7 +642,7 @@ function startTopicSession(card) {
   const dist = q => lv ? Math.abs(Level.ORDER.indexOf(q.level) - Level.ORDER.indexOf(lv)) : 0;
   const pool = shuffle(cardQuestions(card)).sort((a, b) => dist(a) - dist(b));
   if (!pool.length) return;
-  navReset();
+  navEnterPlay();
   PRACTICE = card;
   PROBES = new Set();
   WEAK_IDS = new Set();
@@ -789,6 +806,7 @@ async function startSession(weakOnly) {
     return;
   }
   PRACTICE = null;
+  navEnterPlay();
   queue = q;
   idx = 0;
   streak = Store.getStreak().current;   // серія тягнеться між сесіями
@@ -926,8 +944,11 @@ function grade(q, correct) {
   } else {
     streak = 0;
   }
-  const st = Store.getStreak();
-  Store.setStreak(streak, Math.max(st.best, streak));
+  // Вправи з теми йдуть одразу після правила — серію з них у «найкращу» не пишемо
+  if (!PRACTICE) {
+    const st = Store.getStreak();
+    Store.setStreak(streak, Math.max(st.best, streak));
+  }
 
   feedback.update({
     correct,
@@ -947,6 +968,7 @@ function grade(q, correct) {
 
 /* ---------- кінець сесії ---------- */
 async function finish() {
+  navReset();   // крок «гра» в історії більше не потрібен
   playProgress.update({ value: 1 });
   const btn = btnNext;
   setBtnLoading(btn, true);
@@ -966,7 +988,7 @@ async function finish() {
     else if (pct >= 50) line = "Частина правила вже є. Перечитай типові помилки й спробуй ще раз.";
     else line = "Поки складно — це нормально. Повернись до прикладів і спробуй ще раз.";
   } else if (pct >= 90) line = "Рівень тримається впевнено. Час підвищувати складність.";
-  else if (pct >= 70) line = "Міцний B1+ результат. Кілька категорій ще просідають.";
+  else if (pct >= 70) line = "Міцний результат. Кілька категорій ще просідають.";
   else if (pct >= 50) line = "Основа є, але половина правил ще не стала автоматичною.";
   else line = "Багато нового — це нормально. Пояснення важливіші за рахунок.";
   $("res-line").textContent = line;
@@ -1096,7 +1118,10 @@ function closeHabitSheet() {
   habitSheet.hidden = true;
   habitSheet = null;
   if (!sheetOpen) document.body.classList.remove("sheet-open");
-  if (habitReturnFocus && habitReturnFocus.focus && habitReturnFocus.isConnected) habitReturnFocus.focus({ preventScroll: true });
+  // Відкрили з меню аватара — пункт меню вже схований, тож фокус повертаємо на аватар
+  const back = habitReturnFocus && habitReturnFocus.isConnected && habitReturnFocus.offsetParent !== null
+    ? habitReturnFocus : $("avatar-btn");
+  if (back && back.focus) back.focus({ preventScroll: true });
 }
 
 document.querySelectorAll(".habit-sheet").forEach(sh => {
@@ -1420,7 +1445,13 @@ async function pushEnable() {
   const res = await Store.savePushSubscription(sub.toJSON(), s);
   if (!res.ok) {
     pushSetSwitch(false);
-    if (res.error === "unavailable") { $("push-box").hidden = true; return; }
+    if (res.error === "unavailable") {
+      // Таблиці на сервері ще немає (міграцію не виконано) — пояснюємо, а не ховаємо мовчки
+      try { await sub.unsubscribe(); } catch (e) { /* не страшно */ }
+      $("push-switch").disabled = true;
+      pushNote("Сповіщення від NIVO ще налаштовуються. Поки що додай подію в календар — кнопка нижче.", "error");
+      return;
+    }
     pushNote("Не вдалося зберегти розклад. Перевір зв’язок і спробуй ще раз.", "error");
     return;
   }
@@ -1450,7 +1481,7 @@ $("push-switch").onclick = async () => {
     else await pushEnable();
   } finally {
     pushBusy = false;
-    if (Notification.permission !== "denied") $("push-switch").disabled = false;
+    if (Notification.permission !== "denied" && Store._pushTable !== false) $("push-switch").disabled = false;
   }
 };
 
@@ -1653,6 +1684,20 @@ $("install-sheet-close").onclick = closeInstallSheet;
 $("install-sheet-ok").onclick = closeInstallSheet;
 $("install-sheet-backdrop").onclick = closeInstallSheet;
 document.addEventListener("keydown", e => { if (e.key === "Escape" && installSheetOpen) closeInstallSheet(); });
+
+/* Фокус не виходить за межі відкритої шторки (усі шторки — aria-modal) */
+document.addEventListener("keydown", e => {
+  if (e.key !== "Tab") return;
+  const sheet = [...document.querySelectorAll(".sheet")].find(s => !s.hidden);
+  if (!sheet) return;
+  const items = [...sheet.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")]
+    .filter(el => !el.disabled && el.offsetParent !== null);
+  if (!items.length) return;
+  const first = items[0], last = items[items.length - 1];
+  if (!sheet.contains(document.activeElement)) { e.preventDefault(); first.focus(); return; }
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 
 /* ---------- головний екран ---------- */
 // найдовший ланцюг is_correct поспіль у хронологічному масиві відповідей
@@ -1979,6 +2024,8 @@ $("newpass-submit").onclick = async () => {
 };
 
 $("auth-skip").onclick = async () => {
+  await BANK_READY;   // натиснули ще під час завантаження — чекаємо банк, інакше онбординг без питань
+  guestChosen = true;
   Store.useGuest();
   if (needsOnboarding()) {
     Onboard.start(BANK, async () => { await renderHome(); show("home"); });
@@ -2085,6 +2132,11 @@ function renderLevelMenu() {
 }
 
 $("btn-signout").onclick = async () => {
+  // Пуші належать акаунту: після виходу цей браузер не має отримувати чужі нагадування.
+  // Поки сесія ще жива — видаляємо рядок і відписуємо браузер.
+  if (Store.getPushLocal && Store.getPushLocal()) {
+    try { await pushDisable(); } catch (e) { console.warn("push off on signout", e); }
+  }
   await Store.signOut();
   // Рівень належить акаунту, а не браузеру. Якби він лишався, наступна людина
   // на цьому пристрої отримала б його в гостьовому режимі без самооцінки —
@@ -2128,6 +2180,9 @@ function goNext() {
 btnNext.onclick = goNext;
 
 async function quitSession() {
+  if (currentScreen !== "play") return;   // уже вийшли (кнопка й системне «назад» разом)
+  navReset();
+  show("home");   // одразу, щоб повторне «назад» не запустило вихід удруге
   if (answersLog.length) {
     session.total = answersLog.length;
     if (PRACTICE) await Store.savePractice(answersLog);
@@ -2219,7 +2274,10 @@ function pathText(pp, { short = false } = {}) {
   if (!pp) return "";
   const cur = Level.current();
   if (pp.status === "top") {
-    return short ? "" : `${pp.est} — найвищий рівень у NIVO. Далі — тримати точність.`;
+    if (short) return "";
+    return cur.locked
+      ? `Рівень обрано вручну. Оцінка додатка — ${pp.est}, найвищий рівень у NIVO.`
+      : `${pp.est} — найвищий рівень у NIVO. Далі — тримати точність.`;
   }
   if (pp.status === "pending") return short ? "" : "Перевірка рівня — після наступної сесії.";
   if (pp.status === "falling") {
@@ -2236,7 +2294,8 @@ function pathText(pp, { short = false } = {}) {
   if (short) return head + ".";
 
   const upPct = Math.round(Level.CFG.UP * 100), fastPct = Math.round(Level.CFG.FAST_UP * 100);
-  const two = `дві перевірки поспіль по ${pp.size} відповідей з точністю від ${upPct}%`;
+  const unitSize = pp.probing ? plural(pp.size, "проба", "проби", "проб") : plural(pp.size, "відповідь", "відповіді", "відповідей");
+  const two = `дві перевірки поспіль по ${pp.size} ${unitSize} з точністю від ${upPct}%`;
   let text;
   if (pp.canUp && pp.upDone + 1 >= pp.upNeed) {
     text = `${head}: у цій перевірці треба ${pp.needUp} правильних із ${pp.size} (від ${upPct}%).`;
@@ -2347,7 +2406,9 @@ function domainRest(pool, n, fixed, top) {
   const want = Math.min(n, Math.max(0, DOMAIN_MIN - have));
   const recent = Store.getRecentQids();
   const fresh = take(top(pool.filter(q => q.domain === d && !recent.has(q.id)), want));
-  const mine = [...fresh, ...take(top(pool.filter(q => q.domain === d && !taken.has(q.id)), want - fresh.length))];
+  // Нещодавні питання сфери не повторюємо, щоб сесії не ставали однаковими:
+  // якщо свіжих не вистачає — решту дає general (нещодавні сфери — лише як останній запас).
+  const mine = fresh;
   const gen = take(top(pool.filter(q => q.domain === "general" && !taken.has(q.id)), n - mine.length));
   // Запас, якщо general не вистачило: спершу ще зі сфери, потім будь-що з пулу
   const extra = take(top(pool.filter(q => q.domain === d && !taken.has(q.id)), n - mine.length - gen.length));
@@ -2358,7 +2419,21 @@ function domainRest(pool, n, fixed, top) {
   return shuffle([...mine, ...gen, ...extra, ...other]);
 }
 
+/* Попередження, коли для сфери на рівні замало питань: щоб людина не дивувалась,
+   чому прикладів зі сфери в сесії мало. */
+function renderDomainThin() {
+  const d = Store.getDomain(), el = $("domain-thin");
+  const lv = window.Level ? Level.current().level : null;
+  if (d === "general" || !lv) { el.hidden = true; return; }
+  const n = BANK.filter(q => q.domain === d && q.level === lv).length;
+  el.hidden = n >= DOMAIN_MIN * 2;
+  if (!el.hidden) el.textContent = n
+    ? `На рівні ${lv} для сфери «${DOMAIN_UA[d] || d}» поки лише ${n} питань — решту сесії доберемо із загальної англійської.`
+    : `На рівні ${lv} для сфери «${DOMAIN_UA[d] || d}» питань поки немає — сесії будуть із загальної англійської. Ми додамо їх згодом.`;
+}
+
 function syncDomainOpts() {
+  renderDomainThin();
   const d = Store.getDomain();
   document.querySelectorAll("#domain-opts [data-domain]").forEach(b => {
     b.setAttribute("aria-checked", String(b.dataset.domain === d));
@@ -2406,10 +2481,17 @@ Store.onPasswordRecovery(() => {
   show("newpass");
 });
 
+/* Банк і теорія — до будь-якої дії гостя. guestChosen: людина вже натиснула
+   «Спробувати без акаунта», поки вантажилось, — тоді не повертаємо її на екран входу. */
+let BANK_READY_DONE;
+const BANK_READY = new Promise(r => { BANK_READY_DONE = r; });
+let guestChosen = false;
+
 (async function () {
   try {
     await loadBank();
     await loadTheory();
+    BANK_READY_DONE();
   } catch (e) {
     console.error(e);
     document.body.innerHTML =
@@ -2420,6 +2502,7 @@ Store.onPasswordRecovery(() => {
     return;
   }
   const u = await Store.init();
+  if (guestChosen) return;
   if (u) {
     await enterAccount();
   } else {
