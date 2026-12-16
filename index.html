@@ -62,6 +62,7 @@
               <button type="button" data-lv="C2">C2</button>
             </div>
             <p class="note dim level-est" id="level-est"></p>
+            <button class="btn ghost" id="btn-remind-menu" type="button">Нагадування</button>
             <div class="menu-foot">
               <button class="btn ghost" id="btn-retest">Пройти тест рівня</button>
               <button class="link-btn" id="btn-signout" type="button">Вийти</button>
@@ -180,6 +181,22 @@
           <button class="btn primary big" id="btn-start">Почати сесію</button>
           <button class="btn ghost" id="btn-weak">Тренувати слабкі місця</button>
         </div>
+        <!-- Денна ціль: прогрес за сьогодні й дні поспіль. Заповнює app.js -->
+        <div class="goal" id="goal" hidden>
+          <svg class="goal-ring" viewBox="0 0 40 40" aria-hidden="true">
+            <circle class="goal-track" cx="20" cy="20" r="16"/>
+            <circle class="goal-arc" id="goal-arc" cx="20" cy="20" r="16" pathLength="100" stroke-dasharray="0 100"/>
+            <path class="goal-check" d="M14 20.5l4 4 8-9"/>
+          </svg>
+          <div class="goal-text">
+            <p class="goal-today" id="goal-today">Сьогодні 0 / 15</p>
+            <p class="goal-days" id="goal-days">Днів поспіль: 0</p>
+          </div>
+          <div class="goal-links">
+            <button class="link-btn" id="btn-goal-change" type="button" aria-label="Змінити денну ціль">Змінити</button>
+            <button class="link-btn" id="btn-goal-remind" type="button">Нагадування</button>
+          </div>
+        </div>
         <div class="stat-block">
           <div class="stat"><span class="stat-num" id="s-sessions">0</span><span class="stat-lab">сесій</span></div>
           <div class="stat"><span class="stat-num" id="s-answers">0</span><span class="stat-lab">відповідей</span></div>
@@ -282,6 +299,66 @@
   </div>
 </div>
 
+<!-- Шторка денної цілі -->
+<div class="sheet habit-sheet" id="goal-sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="goal-sheet-title">
+    <div class="sheet-head">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <button class="icon-btn" type="button" data-close aria-label="Закрити">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <h2 class="habit-title" id="goal-sheet-title">Денна ціль</h2>
+      <p class="note dim">Скільки відповідей на день. Рахуються і сесії, і вправи з теми.</p>
+      <div class="goal-opts" id="goal-opts" role="radiogroup" aria-labelledby="goal-sheet-title">
+        <button type="button" role="radio" data-goal="10" aria-checked="false"><b>10</b><span>коротко</span></button>
+        <button type="button" role="radio" data-goal="15" aria-checked="false"><b>15</b><span>одна сесія</span></button>
+        <button type="button" role="radio" data-goal="30" aria-checked="false"><b>30</b><span>дві сесії</span></button>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary" type="button" data-close>Готово</button>
+    </div>
+  </div>
+</div>
+
+<!-- Шторка нагадувань: етап 1 — повторювана подія в календар (.ics) -->
+<div class="sheet habit-sheet" id="remind-sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="remind-sheet-title">
+    <div class="sheet-head">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <button class="icon-btn" type="button" data-close aria-label="Закрити">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <h2 class="habit-title" id="remind-sheet-title">Нагадування</h2>
+      <p class="note dim">Нагадування житиме у твоєму календарі як щотижнева подія. Сповіщення від самого NIVO з’являться згодом.</p>
+      <p class="habit-label" id="remind-days-label">Дні</p>
+      <div class="remind-days" id="remind-days" role="group" aria-labelledby="remind-days-label">
+        <button type="button" data-day="MO" aria-pressed="false" aria-label="Понеділок">Пн</button>
+        <button type="button" data-day="TU" aria-pressed="false" aria-label="Вівторок">Вт</button>
+        <button type="button" data-day="WE" aria-pressed="false" aria-label="Середа">Ср</button>
+        <button type="button" data-day="TH" aria-pressed="false" aria-label="Четвер">Чт</button>
+        <button type="button" data-day="FR" aria-pressed="false" aria-label="П’ятниця">Пт</button>
+        <button type="button" data-day="SA" aria-pressed="false" aria-label="Субота">Сб</button>
+        <button type="button" data-day="SU" aria-pressed="false" aria-label="Неділя">Нд</button>
+      </div>
+      <label class="field remind-time">
+        <span>Час</span>
+        <input type="time" id="remind-time" value="19:00" step="300">
+      </label>
+      <p class="note" id="remind-msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary" type="button" id="btn-remind-ics">Додати в календар</button>
+    </div>
+  </div>
+</div>
+
 <!-- ЕКРАН: підсумок -->
 <section id="screen-result" class="screen">
   <div class="shell narrow">
@@ -289,6 +366,7 @@
       <p class="eyebrow" id="res-eyebrow">Сесію завершено</p>
       <h1 class="result-score" id="res-score">0 / 15</h1>
       <p class="result-line" id="res-line"></p>
+      <p class="note res-goal" id="res-goal" hidden></p>
       <div id="res-breakdown" class="res-breakdown"></div>
       <div id="res-theory" class="res-theory" hidden></div>
       <button class="btn primary" id="btn-again">Ще одна сесія</button>
