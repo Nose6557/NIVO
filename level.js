@@ -329,8 +329,86 @@
     return Math.max(0, Math.min(1, state.accuracy / CFG.UP));
   }
 
+  /* ---------- шлях до наступного рівня (лише читання) ----------
+     Що саме має статися, щоб compute() підняв оцінку на щабель вище. Стан НЕ
+     пише й рішень не ухвалює — повторює ту саму арифметику, що й compute:
+     вікно `size` свіжих відповідей рівня оцінки → перевірка; підвищення, якщо
+     точність перевірки ≥ FAST_UP одразу або ≥ UP у confirmUp перевірках поспіль.
+     Викликати ПІСЛЯ compute (на головній так і є): тоді свіжих відповідей
+     менше за вікно, і перевірка ще попереду.
+
+     Повертає null, якщо рівня ще немає, або об'єкт:
+       status  "top"     — оцінка C2, вище нікуди
+               "pending" — вікно вже повне, перевірка — при наступному compute
+               "falling" — найближча перевірка знизить оцінку за будь-яких
+                           подальших відповідей; шляху вгору від est немає
+               "path"    — шлях пораховано, поля нижче
+       est, next         — рівень оцінки і наступний щабель
+       locked, probing   — ручний режим; оцінку міряють проби (4 на сесію)
+       size              — вікно перевірки (15 / 20 / 30 відповідей)
+       fresh, freshOk    — свіжих відповідей у поточному вікні й правильних серед них
+       left              — скільки ще відповідей до найближчої перевірки
+       needUp, needFast  — правильних на перевірці для UP і FAST_UP (з size)
+       upDone, upNeed    — зараховано перевірок ≥ UP поспіль і скільки треба
+       canFast           — найближча перевірка ще може дати ≥ FAST_UP
+       canUp             — найближча перевірка ще може дати ≥ UP
+       minAnswers        — найменше відповідей рівня оцінки до підвищення,
+                           якщо далі відповідати без помилок
+       minChecks         — скільки перевірок на цьому найкоротшому шляху */
+  function promotionPath(answers, levelById) {
+    const s = readState();
+    if (!s.level || !valid(s.est)) return null;
+    const base = { est: s.est, next: null, locked: s.locked, probing: s.locked && s.est !== s.level };
+    const i = idx(s.est);
+    if (i === ORDER.length - 1) return { ...base, status: "top" };
+    base.next = ORDER[i + 1];
+
+    const t = trustOf(s.source);
+    const size = base.probing ? CFG.PROBE_WINDOW : t.window;
+    const rows = (answers || [])
+      .filter(a => a && a.question_id && levelById[a.question_id] === s.est)
+      .sort((a, b) => new Date(a.answered_at || 0) - new Date(b.answered_at || 0));
+    const seen = s.seen === null ? rows.length : s.seen;   // так перебазує compute
+    const fresh = Math.max(0, rows.length - seen);
+    if (fresh >= size) return { ...base, status: "pending", size };
+
+    const freshRows = rows.slice(rows.length - fresh);
+    const freshOk = freshRows.filter(a => a.is_correct).length;
+    const left = size - fresh;
+    // Найменше правильних, за якого c / size проходить поріг — та сама
+    // порівнялка, що в compute, без округлень.
+    const atLeast = thr => { let c = 0; while (c <= size && c / size < thr) c++; return c; };
+    const needUp = atLeast(CFG.UP), needFast = atLeast(CFG.FAST_UP);
+    const canFast = needFast - freshOk <= left;
+    const canUp = needUp - freshOk <= left;
+    const upDone = s.up || 0, upNeed = t.confirmUp;
+
+    // Найближча перевірка знизить оцінку навіть без жодної помилки далі —
+    // тоді шлях «вгору» від цього рівня рахувати безглуздо.
+    const best = (freshOk + left) / size;
+    if (i > 0 && (best <= CFG.FAST_DOWN || (best <= CFG.DOWN && (s.down || 0) + 1 >= t.confirmDown))) {
+      return { ...base, status: "falling", size, fresh, freshOk, left };
+    }
+
+    // Найкоротший шлях без помилок:
+    // - найближча перевірка дає ≥ FAST_UP або закриває серію ≥ UP — вона й остання;
+    // - зараховується як ≥ UP, але серії бракує — ще одна перевірка: на ній
+    //   або FAST_UP, або UP завершить серію (confirmUp ≤ 2, тож одна);
+    // - уже не проходить UP — лічильник обнулиться, і далі потрібна одна
+    //   перевірка ≥ FAST_UP (без помилок вона й буде 100%).
+    let minChecks;
+    if (canFast || (canUp && upDone + 1 >= upNeed)) minChecks = 1;
+    else minChecks = 2;
+    const minAnswers = left + (minChecks - 1) * size;
+
+    return {
+      ...base, status: "path", size, fresh, freshOk, left,
+      needUp, needFast, upDone, upNeed, canFast, canUp, minAnswers, minChecks
+    };
+  }
+
   window.Level = {
-    compute, progressToNext, reset, hydrate,
+    compute, progressToNext, promotionPath, reset, hydrate,
     setSelf, setPlacement, setManual, setLocked, current, probeLevel,
     ORDER, CFG
   };
