@@ -573,5 +573,110 @@
     }
   });
 
+  /* ---------- пуші-нагадування (етап 2) ----------
+     Таблиця push_subscriptions: один рядок на браузер (endpoint), RLS — лише свої.
+     Працює тільки з акаунтом: сервер шле пуш користувачеві, а не браузеру гостя.
+     Поки міграцію з README не виконано, таблиці немає — тоді _pushTable = false
+     і пуші мовчки вимикаються, без повторних запитів.
+     nivo.push — на пристрої: який endpoint увімкнено і для якого акаунта; щоб
+     не питати сервер під час кожного рендера головної.
+     nivo.push_summary:<id> — останнє зведення цілі, вже відправлене на сервер. */
+  const LS_PUSH = "nivo.push";
+  const LS_PUSH_SUMMARY = "nivo.push_summary:";
+
+  function pushReady() { return mode === "supabase" && sb && user && Store._pushTable; }
+  function pushTableError(error) {
+    const s = ((error && (error.message || error.details || "")) + "").toLowerCase();
+    if (error && (error.code === "42P01" || error.code === "PGRST205" || s.includes("push_subscriptions"))) {
+      Store._pushTable = false;
+      console.warn("push_subscriptions: таблиці ще немає — пуші вимкнено, потрібна міграція з README");
+      return true;
+    }
+    return false;
+  }
+
+  Object.assign(Store, {
+    _pushTable: true,
+
+    // { endpoint, user } — увімкнені на цьому пристрої пуші, або null
+    getPushLocal() {
+      const p = readJSON(LS_PUSH, null);
+      return p && typeof p.endpoint === "string" && user && p.user === user.id ? p : null;
+    },
+    setPushLocal(endpoint) {
+      try {
+        if (endpoint && user) localStorage.setItem(LS_PUSH, JSON.stringify({ endpoint, user: user.id }));
+        else localStorage.removeItem(LS_PUSH);
+      } catch {}
+    },
+
+    // Рядок підписки цього браузера, якщо він належить поточному акаунту
+    async getPushSubscription(endpoint) {
+      if (!pushReady() || !endpoint) return null;
+      const { data, error } = await sb.from("push_subscriptions")
+        .select("endpoint,days,time_local,tz").eq("endpoint", endpoint).maybeSingle();
+      if (error) { if (!pushTableError(error)) console.warn("push select", error); return null; }
+      return data || null;
+    },
+
+    // sub — результат PushSubscription.toJSON(); sched — { days, time, tz }
+    async savePushSubscription(sub, sched) {
+      if (!pushReady()) return { ok: false, error: "unavailable" };
+      const row = {
+        user_id: user.id,
+        endpoint: sub.endpoint,
+        p256dh: sub.keys && sub.keys.p256dh,
+        auth: sub.keys && sub.keys.auth,
+        days: sched.days,
+        time_local: sched.time,
+        tz: sched.tz
+      };
+      const put = () => sb.from("push_subscriptions").upsert(row, { onConflict: "endpoint" });
+      let { error } = await put();
+      // Цей браузер раніше підписав інший акаунт: звільняємо endpoint і пишемо ще раз
+      if (error && (error.code === "42501" || /row-level security/i.test(error.message || ""))) {
+        const rel = await sb.rpc("push_release_endpoint", { p_endpoint: sub.endpoint });
+        if (!rel.error) ({ error } = await put());
+      }
+      if (error) {
+        if (!pushTableError(error)) console.warn("push upsert", error);
+        return { ok: false, error: Store._pushTable ? "save" : "unavailable" };
+      }
+      this.setPushLocal(sub.endpoint);
+      try { localStorage.removeItem(LS_PUSH_SUMMARY + user.id); } catch {}   // нове зведення — з наступним рендером
+      return { ok: true };
+    },
+
+    async updatePushSchedule(endpoint, sched) {
+      if (!pushReady() || !endpoint) return false;
+      const { error } = await sb.from("push_subscriptions")
+        .update({ days: sched.days, time_local: sched.time, tz: sched.tz })
+        .eq("endpoint", endpoint);
+      if (error) { if (!pushTableError(error)) console.warn("push update", error); return false; }
+      return true;
+    },
+
+    async deletePushSubscription(endpoint) {
+      this.setPushLocal(null);
+      if (!pushReady() || !endpoint) return false;
+      const { error } = await sb.from("push_subscriptions").delete().eq("endpoint", endpoint);
+      if (error) { if (!pushTableError(error)) console.warn("push delete", error); return false; }
+      return true;
+    },
+
+    /* Зведення для тексту пуша: { streak_days, streak_through, goal_met_on }.
+       Пишемо в усі підписки акаунта (ціль могли виконати на іншому пристрої) і лише
+       тоді, коли воно змінилося. Без увімкнених пушів на цьому пристрої не пишемо. */
+    async syncPushSummary(summary) {
+      if (!pushReady() || !this.getPushLocal()) return;
+      const json = JSON.stringify(summary);
+      const key = LS_PUSH_SUMMARY + user.id;
+      try { if (localStorage.getItem(key) === json) return; } catch {}
+      const { error } = await sb.from("push_subscriptions").update(summary).eq("user_id", user.id);
+      if (error) { if (!pushTableError(error)) console.warn("push summary", error); return; }
+      try { localStorage.setItem(key, json); } catch {}
+    }
+  });
+
   window.Store = Store;
 })();
