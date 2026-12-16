@@ -194,6 +194,7 @@
        поспіль у звичайних сесіях, коли правило вже не перед очима. */
     async savePractice(answers) {
       if (!answers.length) return;
+      bumpPracticeDay(answers.length);   // для денної цілі: у answers вправи не потрапляють
       if (mode === "supabase" && sb && user) {
         await this._bumpWeak(answers, true);
         return;
@@ -342,6 +343,74 @@
       };
     }
   };
+
+  /* ---------- денна ціль і нагадування ----------
+     Усе тут живе на пристрої (localStorage), без колонок у Supabase:
+     - nivo.goal — денна ціль, скільки відповідей на день (10 / 15 / 30);
+     - nivo.practice_days — відповіді у «Вправах з теми» по локальних днях.
+       Вправи не пишуться в answers (див. savePractice), тож без цього лічильника
+       вони не рахувалися б у денну ціль. Тримаємо останні 60 днів;
+     - nivo.reminders — розклад нагадувань (дні тижня й час). Етап 1 робить з нього
+       .ics для календаря, етап 2 (пуші) візьме звідси ж. */
+  const LS_GOAL = "nivo.goal";
+  const LS_PRACTICE_DAYS = "nivo.practice_days";
+  const LS_REMIND = "nivo.reminders";
+  const GOALS = [10, 15, 30];
+  const GOAL_DEFAULT = 15;          // = одна звичайна сесія
+  const PRACTICE_KEEP_DAYS = 60;
+
+  // Локальна дата користувача "YYYY-MM-DD" — дні рахуємо за його годинником, не за UTC
+  function localDay(d) {
+    const x = d instanceof Date ? d : new Date(d);
+    if (isNaN(x)) return null;
+    const p = n => String(n).padStart(2, "0");
+    return x.getFullYear() + "-" + p(x.getMonth() + 1) + "-" + p(x.getDate());
+  }
+  function readJSON(key, fallback) {
+    try {
+      const v = JSON.parse(localStorage.getItem(key) || "null");
+      return v === null ? fallback : v;
+    } catch { return fallback; }
+  }
+  function readPracticeDays() {
+    const d = readJSON(LS_PRACTICE_DAYS, {});
+    return d && typeof d === "object" && !Array.isArray(d) ? d : {};
+  }
+  function bumpPracticeDay(n) {
+    const d = readPracticeDays();
+    const today = localDay(new Date());
+    d[today] = (d[today] || 0) + n;
+    // старі дні прибираємо, щоб ключ не ріс безкінечно
+    const edge = new Date();
+    edge.setDate(edge.getDate() - PRACTICE_KEEP_DAYS);
+    const min = localDay(edge);
+    Object.keys(d).forEach(k => { if (k < min) delete d[k]; });
+    try { localStorage.setItem(LS_PRACTICE_DAYS, JSON.stringify(d)); } catch {}
+  }
+
+  Object.assign(Store, {
+    GOALS,
+    localDay,
+    getGoal() {
+      const g = readJSON(LS_GOAL, null);
+      const n = g && typeof g === "object" ? g.perDay : g;
+      return GOALS.includes(n) ? n : GOAL_DEFAULT;
+    },
+    setGoal(n) {
+      if (!GOALS.includes(n)) return;
+      try { localStorage.setItem(LS_GOAL, JSON.stringify({ perDay: n })); } catch {}
+    },
+    // { "YYYY-MM-DD": кількість відповідей у вправах з теми }
+    getPracticeDays() { return readPracticeDays(); },
+    // { days: ["MO", …], time: "19:00", uid, seq } або null, якщо ще не налаштовано
+    getReminders() {
+      const r = readJSON(LS_REMIND, null);
+      return r && Array.isArray(r.days) && typeof r.time === "string" ? r : null;
+    },
+    setReminders(r) {
+      try { localStorage.setItem(LS_REMIND, JSON.stringify(r)); } catch {}
+    }
+  });
 
   window.Store = Store;
 })();

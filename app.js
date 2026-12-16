@@ -882,9 +882,280 @@ async function finish() {
   }
   resTh.hidden = !toShow.length;
   $("btn-again").textContent = PRACTICE ? "Ще раз ці вправи" : "Ще одна сесія";
+  renderGoalResult();
 
   show("result");
 }
+
+/* ---------- денна ціль і нагадування ----------
+   Ціль — скільки відповідей на день (Store.getGoal: 10 / 15 / 30). Рахуються відповіді
+   звичайних сесій з answers (за answered_at) і вправ з теми (локальний лічильник
+   Store.getPracticeDays — у answers вони не пишуться). Дні — за локальною датою.
+   «Днів поспіль» — дні з виконаною ціллю, що закінчуються сьогодні; поки сьогодні
+   ціль не виконана, відлік іде від учора: день ще не скінчився, ланцюг не перервано.
+   Це не «серія» — серія в NIVO означає правильні відповіді поспіль. */
+function goalCounts(answers) {
+  const by = {};
+  (answers || []).forEach(a => {
+    const d = a.answered_at && Store.localDay(a.answered_at);
+    if (d) by[d] = (by[d] || 0) + 1;
+  });
+  Object.entries(Store.getPracticeDays()).forEach(([d, n]) => { by[d] = (by[d] || 0) + (n || 0); });
+  return by;
+}
+
+function goalState(answers) {
+  const goal = Store.getGoal();
+  const by = goalCounts(answers);
+  const now = new Date();
+  const today = by[Store.localDay(now)] || 0;
+  const met = today >= goal;
+  let days = 0;
+  // new Date(р, м, д - 1) коректно переходить через місяці й літній час
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (met ? 0 : 1));
+  while ((by[Store.localDay(d)] || 0) >= goal) {
+    days++;
+    d.setDate(d.getDate() - 1);
+  }
+  return { goal, today, met, days };
+}
+
+function renderGoal(answers) {
+  const st = goalState(answers);
+  const box = $("goal");
+  box.hidden = false;
+  box.classList.toggle("met", st.met);
+  const pct = Math.min(100, Math.round(st.today / st.goal * 100));
+  $("goal-arc").setAttribute("stroke-dasharray", pct + " 100");
+  $("goal-today").textContent = st.met
+    ? `Ціль на сьогодні виконано · ${st.today} / ${st.goal}`
+    : `Сьогодні ${st.today} / ${st.goal}`;
+  $("goal-days").textContent = "Днів поспіль: " + st.days;
+}
+
+// Рядок у підсумку. Після збереження відповідей, тож рахує й щойно зіграну сесію.
+async function renderGoalResult() {
+  const el = $("res-goal");
+  el.hidden = true;   // не показувати рядок від попередньої сесії, поки рахуємо
+  const stats = await Store.getStats();
+  const st = goalState(stats.answers);
+  el.textContent = st.met
+    ? `Ціль на сьогодні: ${st.today} / ${st.goal} — виконано`
+    : `Ціль на сьогодні: ${st.today} / ${st.goal} — ще ${st.goal - st.today} до цілі`;
+  el.classList.toggle("met", st.met);
+  el.hidden = false;
+}
+
+/* Шторки цілі й нагадувань. Історію браузера не чіпають (на відміну від шторки
+   теорії): закриваються хрестиком, тлом, «Готово», Esc або свайпом униз. */
+let habitSheet = null;
+let habitReturnFocus = null;
+
+function openHabitSheet(id) {
+  if (habitSheet) closeHabitSheet();
+  closeAvatarMenu();
+  habitReturnFocus = document.activeElement;
+  habitSheet = $(id);
+  habitSheet.querySelector(".sheet-panel").style.transform = "";
+  habitSheet.hidden = false;
+  document.body.classList.add("sheet-open");
+  const first = habitSheet.querySelector("[aria-checked='true'], [aria-pressed], input, .btn");
+  if (first) first.focus({ preventScroll: true });
+}
+
+function closeHabitSheet() {
+  if (!habitSheet) return;
+  habitSheet.hidden = true;
+  habitSheet = null;
+  if (!sheetOpen) document.body.classList.remove("sheet-open");
+  if (habitReturnFocus && habitReturnFocus.focus && habitReturnFocus.isConnected) habitReturnFocus.focus({ preventScroll: true });
+}
+
+document.querySelectorAll(".habit-sheet").forEach(sh => {
+  sh.querySelectorAll("[data-close]").forEach(b => { b.onclick = closeHabitSheet; });
+  // Свайп униз за «ручку» — як у шторки теорії
+  const head = sh.querySelector(".sheet-head"), panel = sh.querySelector(".sheet-panel");
+  let y0 = null, t0 = 0, dy = 0;
+  head.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    y0 = e.clientY; t0 = performance.now(); dy = 0;
+    panel.classList.add("dragging");
+    head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener("pointermove", e => {
+    if (y0 === null) return;
+    dy = Math.max(0, e.clientY - y0);
+    panel.style.transform = `translateY(${dy}px)`;
+  });
+  const end = () => {
+    if (y0 === null) return;
+    const fast = dy / Math.max(1, performance.now() - t0) > 0.6;
+    panel.classList.remove("dragging");
+    y0 = null;
+    if (dy > 80 || (fast && dy > 30)) {
+      panel.style.transform = "translateY(100%)";
+      setTimeout(closeHabitSheet, 180);
+    } else panel.style.transform = "";
+  };
+  head.addEventListener("pointerup", end);
+  head.addEventListener("pointercancel", end);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && habitSheet) closeHabitSheet(); });
+
+/* Вибір цілі: зберігаємо одразу, блок на головній оновлюється під шторкою */
+function syncGoalOpts() {
+  const g = Store.getGoal();
+  document.querySelectorAll("#goal-opts [data-goal]").forEach(b => {
+    b.setAttribute("aria-checked", String(+b.dataset.goal === g));
+  });
+}
+$("goal-opts").addEventListener("click", e => {
+  const b = e.target.closest("[data-goal]");
+  if (!b) return;
+  Store.setGoal(+b.dataset.goal);
+  syncGoalOpts();
+  renderGoal(LAST_ANSWERS);
+  track("goal-set", { goal: +b.dataset.goal });
+});
+// Стрілки в групі радіокнопок
+$("goal-opts").addEventListener("keydown", e => {
+  if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+  const opts = [...document.querySelectorAll("#goal-opts [data-goal]")];
+  const i = opts.indexOf(document.activeElement);
+  if (i < 0) return;
+  e.preventDefault();
+  const next = opts[(i + (e.key === "ArrowLeft" || e.key === "ArrowUp" ? opts.length - 1 : 1)) % opts.length];
+  next.focus();
+  next.click();
+});
+$("btn-goal-change").onclick = () => { syncGoalOpts(); openHabitSheet("goal-sheet"); };
+
+/* ---------- нагадування, етап 1: .ics ----------
+   Щотижнева подія з RRULE і сигналом на старті. DTSTART — «плаваючий» локальний час
+   без TZID: календар ставить подію на 19:00 там, де людина зараз, і так найнадійніше
+   імпортують і iOS Calendar, і Google Calendar. UID постійний для розкладу, тож
+   повторний імпорт оновлює подію, а не дублює її (SEQUENCE росте). */
+const ICS_DAYS = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];   // індекс = Date.getDay()
+const REMIND_DEFAULT = { days: ["MO", "TU", "WE", "TH", "FR"], time: "19:00" };
+
+function remindForm() {
+  const days = [...document.querySelectorAll("#remind-days [data-day]")]
+    .filter(b => b.getAttribute("aria-pressed") === "true").map(b => b.dataset.day);
+  return { days, time: $("remind-time").value || REMIND_DEFAULT.time };
+}
+
+function syncRemindForm() {
+  const r = Store.getReminders() || REMIND_DEFAULT;
+  document.querySelectorAll("#remind-days [data-day]").forEach(b => {
+    b.setAttribute("aria-pressed", String(r.days.includes(b.dataset.day)));
+  });
+  $("remind-time").value = r.time;
+  $("btn-remind-ics").disabled = !r.days.length;
+  setMsg($("remind-msg"), Store.getReminders()
+    ? "Збережено: " + remindSummary(r) + ". Змінив розклад — додай у календар ще раз, подія оновиться."
+    : "");
+}
+
+function remindSummary(r) {
+  const ua = { MO: "Пн", TU: "Вт", WE: "Ср", TH: "Чт", FR: "Пт", SA: "Сб", SU: "Нд" };
+  const order = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
+  return order.filter(d => r.days.includes(d)).map(d => ua[d]).join(", ") + " о " + r.time;
+}
+
+$("remind-days").addEventListener("click", e => {
+  const b = e.target.closest("[data-day]");
+  if (!b) return;
+  b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+  $("btn-remind-ics").disabled = !remindForm().days.length;
+  setMsg($("remind-msg"), remindForm().days.length ? "" : "Обери хоча б один день.");
+});
+
+// Текст властивості iCalendar: екрануємо \ ; , і переноси рядків
+const icsText = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+
+// Рядки довші за 75 октетів (UTF-8) переносимо: CRLF + пробіл. Багатобайтові літери не ріжемо.
+function icsFold(line) {
+  const enc = new TextEncoder();
+  const out = [];
+  let cur = "", bytes = 0, limit = 75;
+  for (const ch of line) {
+    const n = enc.encode(ch).length;
+    if (bytes + n > limit) {
+      out.push(cur);
+      cur = " "; bytes = 1; limit = 75;
+    }
+    cur += ch; bytes += n;
+  }
+  out.push(cur);
+  return out.join("\r\n");
+}
+
+const pad2 = n => String(n).padStart(2, "0");
+const icsLocal = d => d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) +
+  "T" + pad2(d.getHours()) + pad2(d.getMinutes()) + "00";
+const icsUtc = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+
+function buildIcs(r, now = new Date()) {
+  const [hh, mm] = r.time.split(":").map(Number);
+  // Перша подія — найближчий обраний день, час якого ще не минув: DTSTART має збігатися з RRULE
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm);
+  for (let i = 0; i < 8; i++) {
+    if (r.days.includes(ICS_DAYS[start.getDay()]) && start > now) break;
+    start.setDate(start.getDate() + 1);
+  }
+  const end = new Date(start.getTime() + 10 * 60000);
+  const url = location.origin + location.pathname;
+  const title = "NIVO — 10 хвилин англійської";
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//NIVO//Reminders//UK",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    "UID:" + r.uid,
+    "SEQUENCE:" + (r.seq || 0),
+    "DTSTAMP:" + icsUtc(now),
+    "DTSTART:" + icsLocal(start),
+    "DTEND:" + icsLocal(end),
+    "RRULE:FREQ=WEEKLY;BYDAY=" + ICS_DAYS.filter(d => r.days.includes(d)).join(","),
+    "SUMMARY:" + icsText(title),
+    "DESCRIPTION:" + icsText("Час для англійської: одна сесія — 15 завдань.\nВідкрити NIVO: " + url),
+    "URL:" + url,
+    "BEGIN:VALARM",
+    "ACTION:DISPLAY",
+    "DESCRIPTION:" + icsText(title),
+    "TRIGGER:PT0M",
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ];
+  return lines.map(icsFold).join("\r\n") + "\r\n";
+}
+
+$("btn-remind-ics").onclick = () => {
+  const form = remindForm();
+  if (!form.days.length) { setMsg($("remind-msg"), "Обери хоча б один день.", "error"); return; }
+  const prev = Store.getReminders();
+  const uid = (prev && prev.uid) ||
+    ((crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)) + "@nivo");
+  const r = { ...form, uid, seq: prev ? (prev.seq || 0) + 1 : 0, updated_at: new Date().toISOString() };
+  Store.setReminders(r);
+  const blob = new Blob([buildIcs(r)], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "nivo-nagaduvannia.ics";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  setMsg($("remind-msg"), "Файл завантажено — відкрий його, щоб додати подію: " + remindSummary(r) + ".", "success");
+  track("reminder-ics", { days: r.days.length, time: r.time });
+};
+
+function openReminders() { syncRemindForm(); openHabitSheet("remind-sheet"); }
+$("btn-goal-remind").onclick = openReminders;
+$("btn-remind-menu").onclick = openReminders;
 
 /* ---------- головний екран ---------- */
 // найдовший ланцюг is_correct поспіль у хронологічному масиві відповідей
@@ -941,6 +1212,7 @@ async function renderHome() {
   renderHomeTheory(LAST_WEAK);
   renderLevelBadge(LAST_ANSWERS);
   renderLevelMenu();
+  renderGoal(LAST_ANSWERS);
 }
 
 /* ---------- бейдж рівня ---------- */
