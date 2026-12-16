@@ -65,7 +65,14 @@ self.addEventListener("fetch", (e) => {
   if (req.mode === "navigate") {
     e.respondWith(
       fetch(req)
-        .then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put("index.html", copy)); return res; })
+        .then((res) => {
+          // Як офлайн-оболонку зберігаємо лише сам застосунок (/ або index.html) і лише 200:
+          // інакше theory.html, check.html чи 404 підмінили б index.html у кеші
+          const p = url.pathname;
+          const isApp = p.endsWith("/") || p.endsWith("/index.html");
+          if (isApp && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put("index.html", copy)); }
+          return res;
+        })
         .catch(() => caches.match("index.html").then((r) => r || caches.match(".")))
     );
     return;
@@ -75,7 +82,7 @@ self.addEventListener("fetch", (e) => {
   if (url.pathname.includes("/banks/") || url.pathname.includes("/theory/")) {
     e.respondWith(
       fetch(req)
-        .then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; })
+        .then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; })
         .catch(() => caches.match(req))
     );
     return;

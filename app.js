@@ -289,6 +289,7 @@ window.addEventListener("popstate", e => {
   navDepth = (st && st.idx) || 0;
   if (sheetOpen) { closeSheet({ fromHistory: true }); return; }
   if (currentScreen === "play") { quitSession(); return; }
+  if (currentScreen === "result") { renderHome().then(() => show("home")); return; }
   // Поза теорією системне «назад» нічого не робить: так випадково не загубиш сесію.
   if (currentScreen !== "theory" && currentScreen !== "theory-list" && currentScreen !== "tense-map") return;
   if (st && st.screen === "theory-list") { show("theory-list", { scroll: listScroll }); return; }
@@ -615,7 +616,10 @@ function renderHomeTheory(weak) {
   let picks = THEORY.filter(c => cardIsWeak(c, weak));
   let note;
   if (picks.length) {
-    note = "Тут у тебе найбільше помилок — варто перечитати правило й потренуватися:";
+    const anyWeak = (weak || []).some(w => isWeak(w) && picks.some(c => c.topics.includes(w.item_key)));
+    note = anyWeak
+      ? "Тут у тебе найбільше помилок — варто перечитати правило й потренуватися:"
+      : "Час повторити ці теми — перечитай правило й потренуйся:";
   } else {
     picks = lv ? THEORY.filter(c => cardLevels(c).includes(lv)) : THEORY;
     picks = shuffle(picks);
@@ -968,7 +972,8 @@ function grade(q, correct) {
 
 /* ---------- кінець сесії ---------- */
 async function finish() {
-  navReset();   // крок «гра» в історії більше не потрібен
+  // Крок «гра» стає кроком «підсумок»: системне «назад» з підсумку веде на головну
+  if (navDepth > 0) history.replaceState({ nivo: { screen: "result", idx: navDepth } }, "");
   playProgress.update({ value: 1 });
   const btn = btnNext;
   setBtnLoading(btn, true);
@@ -1361,8 +1366,15 @@ function pushNote(text, type = "") { setMsg($("push-note"), text, type); }
 // Стан блоку в шторці. Викликається при відкритті шторки й після дій
 async function pushRender() {
   const box = $("push-box");
-  if (!PUSH_KEY || !Store._pushTable) { box.hidden = true; return; }
+  if (!PUSH_KEY) { box.hidden = true; return; }
   box.hidden = false;
+  if (!Store._pushTable) {
+    // Таблиці на сервері ще немає — показуємо причину, а не ховаємо блок мовчки
+    pushSetSwitch(false);
+    $("push-switch").disabled = true;
+    pushNote("Сповіщення від NIVO ще налаштовуються. Поки що додай подію в календар — кнопка нижче.", "error");
+    return;
+  }
   $("remind-intro").textContent = "Обери дні й час — NIVO надішле сповіщення, або додай щотижневу подію в календар.";
   const sw = $("push-switch"), inst = $("push-install");
   inst.hidden = true;
@@ -2205,7 +2217,7 @@ $("th-sheet-backdrop").onclick = () => closeSheet();
 document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetOpen) closeSheet(); });
 $("btn-theory-practice").onclick = () => theoryCard && startTopicSession(theoryCard);
 
-$("btn-home").onclick = async () => { await renderHome(); show("home"); };
+$("btn-home").onclick = async () => { navReset(); await renderHome(); show("home"); };
 
 function closeExportModal() {
   $("export-modal").hidden = true;
@@ -2408,7 +2420,9 @@ function domainRest(pool, n, fixed, top) {
   const fresh = take(top(pool.filter(q => q.domain === d && !recent.has(q.id)), want));
   // Нещодавні питання сфери не повторюємо, щоб сесії не ставали однаковими:
   // якщо свіжих не вистачає — решту дає general (нещодавні сфери — лише як останній запас).
-  const mine = fresh;
+  const half = Math.ceil(want / 2);
+  const mine = fresh.length >= half ? fresh
+    : [...fresh, ...take(top(pool.filter(q => q.domain === d && !taken.has(q.id)), half - fresh.length))];
   const gen = take(top(pool.filter(q => q.domain === "general" && !taken.has(q.id)), n - mine.length));
   // Запас, якщо general не вистачило: спершу ще зі сфери, потім будь-що з пулу
   const extra = take(top(pool.filter(q => q.domain === d && !taken.has(q.id)), n - mine.length - gen.length));
@@ -2428,7 +2442,7 @@ function renderDomainThin() {
   const n = BANK.filter(q => q.domain === d && q.level === lv).length;
   el.hidden = n >= DOMAIN_MIN * 2;
   if (!el.hidden) el.textContent = n
-    ? `На рівні ${lv} для сфери «${DOMAIN_UA[d] || d}» поки лише ${n} питань — решту сесії доберемо із загальної англійської.`
+    ? `На рівні ${lv} для сфери «${DOMAIN_UA[d] || d}» поки лише ${n} ${plural(n, "питання", "питання", "питань")} — решту сесії доберемо із загальної англійської.`
     : `На рівні ${lv} для сфери «${DOMAIN_UA[d] || d}» питань поки немає — сесії будуть із загальної англійської. Ми додамо їх згодом.`;
 }
 
