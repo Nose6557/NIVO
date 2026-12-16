@@ -1,0 +1,67 @@
+{
+  "id": "article-the",
+  "title": "Артикль the",
+  "category": "articles",
+  "topics": [
+    "a2-art-second-mention",
+    "art-first-mention",
+    "art-definite-known",
+    "art-the-known-page"
+  ],
+  "lead": "**the** — «той самий, конкретний». Ставимо, коли співрозмовник **розуміє, про що саме** мова.",
+  "cases": [
+    {
+      "title": "Уже згадували",
+      "examples": [
+        [
+          "I bought a book. The book is about history.",
+          "Я купив книжку. Книжка про історію."
+        ]
+      ]
+    },
+    {
+      "title": "Зрозуміло з ситуації",
+      "examples": [
+        [
+          "Could you check the dates on the invoice?",
+          "Можеш перевірити дати в рахунку?"
+        ]
+      ]
+    },
+    {
+      "title": "Єдиний у своєму роді або названий",
+      "examples": [
+        [
+          "Added the Account Access page.",
+          "Додано сторінку Account Access."
+        ],
+        [
+          "the sun · the internet · the first",
+          "сонце · інтернет · перший"
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "We rented a car. A car had no AC.",
+      "right": "We rented a car. The car had no AC.",
+      "why": "Повторна згадка — the."
+    }
+  ],
+  "compare": {
+    "title": "a чи the",
+    "items": [
+      {
+        "name": "a / an",
+        "when": "Один із багатьох, уперше",
+        "example": "I need a laptop."
+      },
+      {
+        "name": "the",
+        "when": "Той самий, відомий обом",
+        "example": "The laptop on my desk is broken."
+      }
+    ]
+  }
+}

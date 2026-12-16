@@ -1,0 +1,29 @@
+{
+  "id": "adjective-order",
+  "title": "Порядок прикметників",
+  "category": "word order",
+  "topics": [
+    "ord-adjective-order"
+  ],
+  "lead": "Коли прикметників кілька, вони стоять у **стабільному порядку**. Носій відчуває, коли щось не так.",
+  "formula": [
+    "думка → розмір → вік → форма → колір → походження → матеріал → призначення + іменник"
+  ],
+  "examples": [
+    [
+      "a beautiful small wooden table",
+      "гарний невеликий дерев'яний стіл"
+    ],
+    [
+      "an old red Italian car",
+      "старе червоне італійське авто"
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "a wooden small beautiful table",
+      "right": "a beautiful small wooden table",
+      "why": "Оцінка — першою, матеріал — останнім."
+    }
+  ]
+}

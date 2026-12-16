@@ -1,0 +1,31 @@
+{
+  "id": "convince-persuade",
+  "title": "convince чи persuade",
+  "category": "vocabulary",
+  "topics": [
+    "voc-convince-persuade"
+  ],
+  "lead": "Обидва — «переконати», але одне про **думку**, інше — про **дію**.",
+  "mistakes": [
+    {
+      "wrong": "He convinced me to buy it.",
+      "right": "He persuaded me to buy it.",
+      "why": "Умовити до дії — persuade (у розмовній мові convince теж трапляється)."
+    }
+  ],
+  "compare": {
+    "title": "Думка чи дія",
+    "items": [
+      {
+        "name": "convince",
+        "when": "Переконати, що щось правда: + that / of",
+        "example": "The data convinced me that we were wrong."
+      },
+      {
+        "name": "persuade",
+        "when": "Умовити щось зробити: + to",
+        "example": "She persuaded me to stay."
+      }
+    ]
+  }
+}

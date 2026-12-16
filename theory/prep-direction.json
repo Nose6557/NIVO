@@ -1,0 +1,75 @@
+{
+  "id": "prep-direction",
+  "title": "Рух і напрямок: to, from, at, by",
+  "category": "prepositions",
+  "topics": [
+    "a1-prep-to-from",
+    "a2-pre-go-to",
+    "a2-pre-arrive-at",
+    "a2-pre-transport-by"
+  ],
+  "lead": "Куди, звідки і чим ми рухаємося.",
+  "cases": [
+    {
+      "title": "to — куди, from — звідки",
+      "examples": [
+        [
+          "She goes to school every day.",
+          "Вона щодня ходить до школи."
+        ],
+        [
+          "I'm from Ukraine.",
+          "Я з України."
+        ]
+      ]
+    },
+    {
+      "title": "arrive at / in — не to",
+      "markers": [
+        "at — будівля, точка",
+        "in — місто, країна"
+      ],
+      "examples": [
+        [
+          "We arrived at the airport early.",
+          "Ми приїхали в аеропорт рано."
+        ],
+        [
+          "We arrived in Lviv at night.",
+          "Ми приїхали до Львова вночі."
+        ]
+      ]
+    },
+    {
+      "title": "by + транспорт, без артикля",
+      "markers": [
+        "by car",
+        "by train",
+        "on foot"
+      ],
+      "examples": [
+        [
+          "I go to work by bus.",
+          "Я їжджу на роботу автобусом."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "arrive to the airport",
+      "right": "arrive at the airport",
+      "why": "arrive не вживається з to."
+    },
+    {
+      "wrong": "go to home",
+      "right": "go home",
+      "why": "home — без to."
+    },
+    {
+      "wrong": "by the bus",
+      "right": "by bus",
+      "why": "by + транспорт без артикля."
+    }
+  ]
+}

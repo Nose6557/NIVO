@@ -1,0 +1,48 @@
+{
+  "id": "prep-adjectives",
+  "title": "Прикметник + прийменник",
+  "category": "prepositions",
+  "topics": [
+    "prep-responsible-for",
+    "prep-interested-in",
+    "prep-good-at",
+    "prep-available-to"
+  ],
+  "lead": "Ці прийменники не виводяться логікою — вчи прикметник одразу разом із ним.",
+  "formula": [
+    "responsible **for** · interested **in** · good / bad **at**",
+    "available **to** + людина · available **for** + мета",
+    "afraid **of** · proud **of** · different **from**"
+  ],
+  "examples": [
+    [
+      "My daughter is very interested in space.",
+      "Моя донька дуже цікавиться космосом."
+    ],
+    [
+      "My brother is good at fixing things.",
+      "Мій брат уміє все лагодити."
+    ],
+    [
+      "The library is available to all students.",
+      "Бібліотека доступна всім студентам."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "interested about",
+      "right": "interested in",
+      "why": "Тільки in."
+    },
+    {
+      "wrong": "good in fixing",
+      "right": "good at fixing",
+      "why": "Уміння — at."
+    },
+    {
+      "wrong": "responsible of",
+      "right": "responsible for",
+      "why": "Тільки for."
+    }
+  ]
+}

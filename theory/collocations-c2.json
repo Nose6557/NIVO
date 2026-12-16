@@ -1,0 +1,48 @@
+{
+  "id": "collocations-c2",
+  "title": "Сталі сполуки C2: withstand scrutiny, at stake",
+  "category": "vocabulary",
+  "topics": [
+    "c2-voc-coll-scrutiny",
+    "c2-voc-coll-bearing",
+    "c2-voc-coll-stake",
+    "c2-voc-coll-scope"
+  ],
+  "lead": "Ще кілька книжних сполук, у яких дієслово чи прийменник фіксовані.",
+  "formula": [
+    "**withstand / come under** scrutiny",
+    "**have** a bearing on",
+    "**at** stake · **have** a stake in",
+    "**beyond / within** the scope of"
+  ],
+  "examples": [
+    [
+      "The vendor's benchmarks don't withstand scrutiny.",
+      "Бенчмарки постачальника не витримують перевірки."
+    ],
+    [
+      "Age has little bearing on how often it fails.",
+      "Вік мало впливає на те, як часто воно ламається."
+    ],
+    [
+      "A lot is at stake.",
+      "На кону багато."
+    ],
+    [
+      "That's beyond the scope of this sprint.",
+      "Це не входить у цей спринт."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "out of the scope",
+      "right": "beyond / outside the scope",
+      "why": "Стала форма — beyond або outside."
+    },
+    {
+      "wrong": "make a bearing on",
+      "right": "have a bearing on",
+      "why": "Дієслово тут завжди have."
+    }
+  ]
+}

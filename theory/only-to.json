@@ -1,0 +1,26 @@
+{
+  "id": "only-to",
+  "title": "only to — і зрештою (несподівано)",
+  "category": "syntax",
+  "topics": [
+    "c2-syn-only-to"
+  ],
+  "lead": "**only to** + інфінітив називає неочікуваний, зазвичай неприємний результат попередньої дії.",
+  "examples": [
+    [
+      "She queued for two hours, only to be told the tickets had sold out.",
+      "Вона дві години стояла в черзі, а їй сказали, що квитки закінчились."
+    ],
+    [
+      "He rushed to the station, only to find the train had gone.",
+      "Він примчав на вокзал, а потяг уже пішов."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "only for being told",
+      "right": "only to be told",
+      "why": "Після only — to + інфінітив."
+    }
+  ]
+}

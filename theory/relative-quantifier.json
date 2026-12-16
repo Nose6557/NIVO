@@ -1,0 +1,31 @@
+{
+  "id": "relative-quantifier",
+  "title": "three of whom, most of which",
+  "category": "syntax",
+  "topics": [
+    "c2-syn-relative-quantifier"
+  ],
+  "lead": "Кількість + **of whom** (люди) / **of which** (речі) вводить уточнення про частину групи.",
+  "examples": [
+    [
+      "We hired six engineers, three of whom had no SQL background.",
+      "Ми найняли шістьох інженерів, троє з яких не знали SQL."
+    ],
+    [
+      "He wrote ten reports, most of which nobody read.",
+      "Він написав десять звітів, більшість яких ніхто не читав."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "three of who",
+      "right": "three of whom",
+      "why": "Після прийменника — whom."
+    },
+    {
+      "wrong": "three of them had no background",
+      "right": "three of whom had no background",
+      "why": "of them робить друге речення самостійним — тоді потрібна крапка або and."
+    }
+  ]
+}

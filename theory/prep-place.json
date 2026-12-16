@@ -1,0 +1,35 @@
+{
+  "id": "prep-place",
+  "title": "Прийменники місця: in, on, under, between",
+  "category": "prepositions",
+  "topics": [
+    "a1-prep-place",
+    "a2-pre-place-next-to"
+  ],
+  "lead": "Де щось розташоване відносно іншого предмета.",
+  "formula": [
+    "**in** — всередині · **on** — на поверхні · **under** — під",
+    "**next to** — поруч · **between** — між двома · **behind** — позаду · **in front of** — перед"
+  ],
+  "examples": [
+    [
+      "The cat is under the table.",
+      "Кіт під столом."
+    ],
+    [
+      "The bank is between the shop and the café.",
+      "Банк між магазином і кафе."
+    ],
+    [
+      "There's a map on the wall.",
+      "На стіні мапа."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "next the bank",
+      "right": "next to the bank",
+      "why": "next — тільки разом із to."
+    }
+  ]
+}

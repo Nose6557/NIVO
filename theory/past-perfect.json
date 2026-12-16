@@ -1,0 +1,31 @@
+{
+  "id": "past-perfect",
+  "title": "Past Perfect",
+  "category": "tenses",
+  "topics": [
+    "ten-past-perfect"
+  ],
+  "lead": "Дія сталася **раніше за іншу дію в минулому**. Це «минуле від минулого».",
+  "formula": [
+    "+ **had** + V3 (для всіх осіб)",
+    "− hadn't + V3",
+    "Раніша дія — Past Perfect, пізніша — Past Simple"
+  ],
+  "examples": [
+    [
+      "When we arrived, the train had already left.",
+      "Коли ми приїхали, потяг уже поїхав."
+    ],
+    [
+      "She had never seen snow before she moved to Canada.",
+      "До переїзду в Канаду вона ніколи не бачила снігу."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "When we arrived, the train already left.",
+      "right": "When we arrived, the train had already left.",
+      "why": "Без had виходить, що потяг поїхав у ту саму мить або після."
+    }
+  ]
+}

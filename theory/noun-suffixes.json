@@ -1,0 +1,38 @@
+{
+  "id": "noun-suffixes",
+  "title": "Іменники від прикметників: -ity, -ance, -ness",
+  "category": "word formation",
+  "topics": [
+    "wf-noun-suffixes",
+    "c1-wf-noun-suffix"
+  ],
+  "lead": "Абстрактні іменники утворюються суфіксами. Від закінчення прикметника часто видно, який суфікс потрібен.",
+  "formula": [
+    "-able / -ible → **-ility**: reliable → reliability, responsible → responsibility",
+    "-ant → **-ance**: relevant → relevance, important → importance",
+    "-ent → **-ence**: different → difference, confident → confidence",
+    "-ive → **-ness** / **-ity**: effective → effectiveness, creative → creativity"
+  ],
+  "examples": [
+    [
+      "The system's reliability has improved.",
+      "Надійність системи покращилась."
+    ],
+    [
+      "They questioned the relevance of the evidence.",
+      "Вони засумнівалися в доречності доказів."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "reliableness",
+      "right": "reliability",
+      "why": "-able → -ility."
+    },
+    {
+      "wrong": "relevantness",
+      "right": "relevance",
+      "why": "-ant → -ance."
+    }
+  ]
+}

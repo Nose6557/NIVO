@@ -1,0 +1,26 @@
+{
+  "id": "every-each",
+  "title": "every / each + однина",
+  "category": "agreement",
+  "topics": [
+    "agr-every-singular"
+  ],
+  "lead": "Після **every** і **each** іменник в однині, і дієслово теж в однині — хоча за змістом це «всі».",
+  "examples": [
+    [
+      "Every student has a laptop.",
+      "У кожного студента є ноутбук."
+    ],
+    [
+      "Each room has its own bathroom.",
+      "У кожному номері своя ванна."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "Every students have…",
+      "right": "Every student has…",
+      "why": "every — тільки з одниною."
+    }
+  ]
+}

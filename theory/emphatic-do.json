@@ -1,0 +1,26 @@
+{
+  "id": "emphatic-do",
+  "title": "Емфатичне do: I did lock it",
+  "category": "syntax",
+  "topics": [
+    "c2-syn-emphatic-do"
+  ],
+  "lead": "**do / does / did** перед смисловим дієсловом у стверджувальному реченні підсилює його: «таки», «справді».",
+  "examples": [
+    [
+      "I did lock the door — I remember turning the key.",
+      "Я таки замкнув двері — пам'ятаю, як повертав ключ."
+    ],
+    [
+      "She does work hard.",
+      "Вона справді багато працює."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "I did locked the door.",
+      "right": "I did lock the door.",
+      "why": "Після did — базова форма."
+    }
+  ]
+}

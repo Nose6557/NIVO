@@ -1,0 +1,45 @@
+{
+  "id": "reported-speech",
+  "title": "Непряма мова",
+  "category": "syntax",
+  "topics": [
+    "ord-reported-speech",
+    "c2-reg-reported-formal"
+  ],
+  "lead": "Коли переказуємо чужі слова в минулому, час зазвичай **зсувається на крок назад**, а питання стають непрямими — з прямим порядком.",
+  "formula": [
+    "\"I live here\" → She said (that) she **lived** there",
+    "\"Where do you live?\" → She asked me where I **lived**",
+    "\"Are you ready?\" → He asked **if / whether** I was ready"
+  ],
+  "cases": [
+    {
+      "title": "Формальний стиль: точніше дієслово замість say",
+      "markers": [
+        "confirm",
+        "state",
+        "announce",
+        "acknowledge",
+        "deny"
+      ],
+      "examples": [
+        [
+          "The spokesperson confirmed that the merger had been approved.",
+          "Речник підтвердив, що злиття схвалили."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "She asked me where did I live.",
+      "right": "She asked me where I lived.",
+      "why": "Непряме питання — без did і з прямим порядком."
+    },
+    {
+      "wrong": "He said me that…",
+      "right": "He told me that… / He said that…",
+      "why": "say без адресата, tell — з адресатом."
+    }
+  ]
+}

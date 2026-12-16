@@ -1,0 +1,20 @@
+{
+  "id": "whereas-while",
+  "title": "whereas, while, whilst",
+  "category": "vocabulary",
+  "topics": [
+    "c2-voc-whereas-whilst"
+  ],
+  "lead": "Сполучники протиставлення: «тоді як». Поєднують два речення з контрастними фактами.",
+  "note": "`whilst` — британський книжний варіант while. `while` має ще значення «поки».",
+  "examples": [
+    [
+      "Berlin reports to the CFO, whereas Warsaw answers to the CEO.",
+      "Берлін підпорядковується фінансовому директору, тоді як Варшава — генеральному."
+    ],
+    [
+      "While I agree in principle, the cost is too high.",
+      "Хоч я в принципі згоден, ціна зависока."
+    ]
+  ]
+}

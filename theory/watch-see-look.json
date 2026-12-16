@@ -1,0 +1,55 @@
+{
+  "id": "watch-see-look",
+  "title": "watch, see, look at",
+  "category": "vocabulary",
+  "topics": [
+    "a2-voc-watch-see-look"
+  ],
+  "lead": "Три різні «дивитися / бачити».",
+  "cases": [
+    {
+      "title": "see — бачити (без зусиль, просто помічаєш)",
+      "examples": [
+        [
+          "I can't see the screen.",
+          "Я не бачу екрана."
+        ]
+      ]
+    },
+    {
+      "title": "look at — подивитися, спрямувати погляд",
+      "examples": [
+        [
+          "Look at this photo!",
+          "Подивись на це фото!"
+        ]
+      ]
+    },
+    {
+      "title": "watch — дивитися тривало, стежити",
+      "markers": [
+        "watch TV",
+        "watch a film",
+        "watch a match"
+      ],
+      "examples": [
+        [
+          "Every evening we watch TV.",
+          "Щовечора ми дивимося телевізор."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "look TV",
+      "right": "watch TV",
+      "why": "Телевізор, фільм — watch."
+    },
+    {
+      "wrong": "Look this!",
+      "right": "Look at this!",
+      "why": "look перед об'єктом — з at."
+    }
+  ]
+}

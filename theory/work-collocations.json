@@ -1,0 +1,60 @@
+{
+  "id": "work-collocations",
+  "title": "Робочі сполуки: meet a deadline, take responsibility",
+  "category": "vocabulary",
+  "topics": [
+    "voc-coll-deadline",
+    "voc-coll-responsibility",
+    "voc-source-of-truth"
+  ],
+  "lead": "Сталі сполуки, які часто перекладають дослівно — і помиляються.",
+  "cases": [
+    {
+      "title": "deadline",
+      "markers": [
+        "meet a deadline — встигнути",
+        "miss a deadline — зірвати",
+        "extend a deadline — перенести"
+      ],
+      "examples": [
+        [
+          "We'll miss the deadline if we don't hurry.",
+          "Якщо не поквапимось, зірвемо дедлайн."
+        ]
+      ]
+    },
+    {
+      "title": "responsibility",
+      "markers": [
+        "take responsibility for"
+      ],
+      "examples": [
+        [
+          "You should take responsibility for your decisions.",
+          "Варто брати відповідальність за свої рішення."
+        ]
+      ]
+    },
+    {
+      "title": "source of truth",
+      "examples": [
+        [
+          "This document is the single source of truth.",
+          "Цей документ — єдине джерело правди."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "catch the deadline",
+      "right": "meet the deadline",
+      "why": "Встигнути — meet."
+    },
+    {
+      "wrong": "carry responsibility",
+      "right": "take / bear responsibility",
+      "why": "Звична сполука — take."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "third-conditional",
+  "title": "Третій тип умови",
+  "category": "conditionals",
+  "topics": [
+    "cond-third"
+  ],
+  "lead": "Нереальне **минуле**: умова вже не виконалась, і змінити нічого не можна. Часто — жаль або докір.",
+  "formula": [
+    "**If** + Past Perfect, **would / could / might have** + V3"
+  ],
+  "examples": [
+    [
+      "If they had told us earlier, we could have fixed it.",
+      "Якби вони сказали раніше, ми б це виправили."
+    ],
+    [
+      "If I hadn't missed the bus, I wouldn't have been late.",
+      "Якби я не пропустив автобус, то не запізнився б."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "If they would have told us, we would have fixed it.",
+      "right": "If they had told us, we would have fixed it.",
+      "why": "В умові — had + V3, не would have."
+    }
+  ]
+}

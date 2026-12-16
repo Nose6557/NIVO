@@ -1,0 +1,26 @@
+{
+  "id": "let-alone",
+  "title": "let alone — тим паче не",
+  "category": "syntax",
+  "topics": [
+    "c2-syn-let-alone"
+  ],
+  "lead": "Після заперечення додає ще **менш імовірний** варіант.",
+  "examples": [
+    [
+      "He can't write a unit test, let alone ship a feature.",
+      "Він не може написати юніт-тест, не те що випустити фічу."
+    ],
+    [
+      "I don't have time to read it, let alone review it.",
+      "У мене немає часу це прочитати, а тим паче переглянути."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "He can write a test, let alone ship a feature.",
+      "right": "He can't write a test, let alone ship a feature.",
+      "why": "let alone вживається після заперечення."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "neither-nor",
+  "title": "neither … nor, both … and",
+  "category": "word order",
+  "topics": [
+    "ord-neither-nor"
+  ],
+  "lead": "Парні сполучники: «ні … ні», «і … і». Себе ввічливо ставити **останнім**.",
+  "examples": [
+    [
+      "Neither Anna nor I can join the call.",
+      "Ні Анна, ні я не можемо долучитися до дзвінка."
+    ],
+    [
+      "Both Anna and I can join.",
+      "І Анна, і я можемо долучитися."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "Neither I nor Anna…",
+      "right": "Neither Anna nor I…",
+      "why": "Себе — останнім."
+    },
+    {
+      "wrong": "Neither Anna nor I can't join.",
+      "right": "Neither Anna nor I can join.",
+      "why": "neither уже заперечення — not не потрібне."
+    }
+  ]
+}

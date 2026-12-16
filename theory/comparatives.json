@@ -1,0 +1,43 @@
+{
+  "id": "comparatives",
+  "title": "Вищий ступінь: bigger than",
+  "category": "vocabulary",
+  "topics": [
+    "a2-comp-er-than",
+    "a2-comp-irregular",
+    "voc-than-then"
+  ],
+  "lead": "Порівнюємо дві речі. Короткі прикметники отримують **-er**, довгі — **more**. Після — **than**.",
+  "formula": [
+    "короткі: cheap → **cheaper** · big → **bigger** · easy → **easier**",
+    "довгі: interesting → **more** interesting",
+    "неправильні: good → **better** · bad → **worse** · far → **further**"
+  ],
+  "examples": [
+    [
+      "This bag is cheaper than the one I saw yesterday.",
+      "Ця сумка дешевша за ту, що я бачив учора."
+    ],
+    [
+      "Today is better than yesterday.",
+      "Сьогодні краще, ніж учора."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "more cheap",
+      "right": "cheaper",
+      "why": "Короткий прикметник — з -er."
+    },
+    {
+      "wrong": "gooder",
+      "right": "better",
+      "why": "Неправильна форма."
+    },
+    {
+      "wrong": "bigger then",
+      "right": "bigger than",
+      "why": "than — для порівняння, then — «потім»."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "phrasal-verbs-b2",
+  "title": "Фразові дієслова: bring up, come up with, look into, put up with",
+  "category": "phrasal verbs",
+  "topics": [
+    "phr-bring-up",
+    "phr-come-up-with",
+    "phr-look-into",
+    "phr-put-up-with"
+  ],
+  "lead": "Ще чотири часті фразові дієслова для роботи й обговорень.",
+  "formula": [
+    "**bring up** — підняти тему",
+    "**come up with** — придумати",
+    "**look into** — дослідити, розібратися",
+    "**put up with** — терпіти, миритися"
+  ],
+  "examples": [
+    [
+      "She brought up a good point about accessibility.",
+      "Вона підняла слушне питання про доступність."
+    ],
+    [
+      "We need to come up with a better name.",
+      "Треба придумати кращу назву."
+    ],
+    [
+      "Can you look into why conversion dropped?",
+      "Можеш розібратися, чому впала конверсія?"
+    ],
+    [
+      "I don't know how you put up with that noise.",
+      "Не знаю, як ти терпиш цей шум."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "come up a name",
+      "right": "come up with a name",
+      "why": "Трикомпонентне — with обов'язкове."
+    },
+    {
+      "wrong": "put up that noise",
+      "right": "put up with that noise",
+      "why": "«Терпіти» — put up with."
+    }
+  ]
+}

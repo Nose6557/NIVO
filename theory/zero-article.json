@@ -1,0 +1,76 @@
+{
+  "id": "zero-article",
+  "title": "Без артикля",
+  "category": "articles",
+  "topics": [
+    "a2-art-no-article-general",
+    "art-zero-abstract",
+    "art-zero-plural",
+    "art-zero-proper-names",
+    "art-zero-institutions"
+  ],
+  "lead": "Артикль не ставиться, коли говоримо **загалом** — про множину, незлічуване чи абстрактне поняття — і перед більшістю імен.",
+  "cases": [
+    {
+      "title": "Загальне: множина, незлічуване, абстрактне",
+      "examples": [
+        [
+          "Cats sleep a lot.",
+          "Коти багато сплять."
+        ],
+        [
+          "Honesty is more important than money.",
+          "Чесність важливіша за гроші."
+        ],
+        [
+          "I like swimming.",
+          "Я люблю плавати."
+        ]
+      ]
+    },
+    {
+      "title": "Імена, назви розділів, країни, міста",
+      "examples": [
+        [
+          "It's in Account Settings.",
+          "Це в Account Settings."
+        ],
+        [
+          "She lives in Poland.",
+          "Вона живе в Польщі."
+        ]
+      ]
+    },
+    {
+      "title": "Установа за призначенням",
+      "markers": [
+        "in hospital",
+        "at school",
+        "in prison",
+        "at university"
+      ],
+      "examples": [
+        [
+          "He spent two weeks in hospital.",
+          "Він два тижні лежав у лікарні."
+        ],
+        [
+          "His wife went to the hospital every day.",
+          "Його дружина щодня ходила до лікарні (як відвідувачка)."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "The honesty is important.",
+      "right": "Honesty is important.",
+      "why": "Абстрактне поняття загалом — без артикля."
+    },
+    {
+      "wrong": "The cats sleep a lot.",
+      "right": "Cats sleep a lot.",
+      "why": "Про всіх котів — без the."
+    }
+  ]
+}

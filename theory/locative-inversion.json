@@ -1,0 +1,30 @@
+{
+  "id": "locative-inversion",
+  "title": "Інверсія після обставини місця: Here comes…",
+  "category": "syntax",
+  "topics": [
+    "c2-syn-locative-inversion"
+  ],
+  "lead": "Коли речення починається з обставини місця чи напрямку, **смислове** дієслово може стати перед підметом-іменником. Так оповідають історії.",
+  "examples": [
+    [
+      "Onto the stage walked the director.",
+      "На сцену вийшов режисер."
+    ],
+    [
+      "Here comes the bus.",
+      "А ось і автобус."
+    ],
+    [
+      "Down came the rain.",
+      "І ринув дощ."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "Here comes he.",
+      "right": "Here he comes.",
+      "why": "Із займенником інверсії немає."
+    }
+  ]
+}

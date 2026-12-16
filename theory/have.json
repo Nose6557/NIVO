@@ -1,0 +1,69 @@
+{
+  "id": "have",
+  "title": "have: мати, have got, have breakfast",
+  "category": "vocabulary",
+  "topics": [
+    "a1-have-got",
+    "a1-have-expressions",
+    "voc-have-session"
+  ],
+  "lead": "**have** — не лише «мати». Воно утворює багато сталих виразів, де українською інше дієслово.",
+  "cases": [
+    {
+      "title": "Мати: have або have got",
+      "examples": [
+        [
+          "She has got two brothers.",
+          "У неї двоє братів."
+        ],
+        [
+          "I have a car.",
+          "У мене є машина."
+        ]
+      ]
+    },
+    {
+      "title": "have + їжа, душ, перерва",
+      "markers": [
+        "have lunch",
+        "have a break",
+        "have a rest"
+      ],
+      "examples": [
+        [
+          "I usually have breakfast at eight.",
+          "Зазвичай я снідаю о восьмій."
+        ],
+        [
+          "I'll have a shower.",
+          "Я прийму душ."
+        ]
+      ]
+    },
+    {
+      "title": "have + зустріч, розмова",
+      "examples": [
+        [
+          "We had a long conversation.",
+          "Ми довго розмовляли."
+        ],
+        [
+          "Let's have a meeting tomorrow.",
+          "Давай зустрінемося завтра."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "She have got…",
+      "right": "She has got…",
+      "why": "Третя особа — has."
+    },
+    {
+      "wrong": "have a breakfast",
+      "right": "have breakfast",
+      "why": "Прийоми їжі — без артикля."
+    }
+  ]
+}

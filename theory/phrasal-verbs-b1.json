@@ -1,0 +1,49 @@
+{
+  "id": "phrasal-verbs-b1",
+  "title": "Фразові дієслова: put off, run out of, figure out, point out",
+  "category": "phrasal verbs",
+  "topics": [
+    "phr-put-off",
+    "phr-run-out-of",
+    "phr-figure-out",
+    "phr-point-out"
+  ],
+  "lead": "Фразове дієслово — дієслово + частка, що разом мають **нове значення**. Його вчать як одне слово.",
+  "formula": [
+    "**put off** — відкладати",
+    "**run out of** — закінчитися (запаси)",
+    "**figure out** — розібратися, зрозуміти",
+    "**point out** — звернути увагу, вказати"
+  ],
+  "note": "Минулий час утворює саме дієслово: `put off → put off`, `run out → ran out`.",
+  "examples": [
+    [
+      "Stop putting off your homework!",
+      "Годі відкладати домашнє!"
+    ],
+    [
+      "We ran out of petrol on the motorway.",
+      "У нас закінчився бензин на трасі."
+    ],
+    [
+      "I can't figure out how this works.",
+      "Не можу розібратися, як це працює."
+    ],
+    [
+      "My teacher pointed out a few mistakes.",
+      "Учитель вказав на кілька помилок."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "We ran out petrol.",
+      "right": "We ran out of petrol.",
+      "why": "Трикомпонентне — of обов'язкове."
+    },
+    {
+      "wrong": "Stop to put off…",
+      "right": "Stop putting off…",
+      "why": "Після stop про дію, яку припиняєш, — -ing."
+    }
+  ]
+}

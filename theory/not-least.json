@@ -1,0 +1,26 @@
+{
+  "id": "not-least",
+  "title": "not least — і насамперед",
+  "category": "syntax",
+  "topics": [
+    "c2-syn-not-least"
+  ],
+  "lead": "Виділяє **найважливіший** пункт серед кількох причин чи прикладів.",
+  "examples": [
+    [
+      "The rollout slipped for several reasons, not least the missing migration.",
+      "Запуск зсунувся з кількох причин, і насамперед через відсутню міграцію."
+    ],
+    [
+      "It's a popular city, not least because of its food.",
+      "Місто популярне, не в останню чергу завдяки кухні."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "not less",
+      "right": "not least",
+      "why": "Стала форма — найвищий ступінь least."
+    }
+  ]
+}

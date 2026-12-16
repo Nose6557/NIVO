@@ -1,0 +1,45 @@
+{
+  "id": "conjunction-or-preposition",
+  "title": "because чи because of, although чи despite",
+  "category": "syntax",
+  "topics": [
+    "syn-because-of",
+    "voc-although-despite"
+  ],
+  "lead": "Пари з однаковим значенням, але різною граматикою: після сполучника йде **речення**, після прийменника — **іменник** або -ing.",
+  "formula": [
+    "because / although + підмет + дієслово",
+    "because of / despite / in spite of + іменник або -ing"
+  ],
+  "examples": [
+    [
+      "The flight was cancelled because of the storm.",
+      "Рейс скасували через шторм."
+    ],
+    [
+      "Despite the tight deadline, the quality stayed high.",
+      "Попри стислий дедлайн, якість лишилась високою."
+    ],
+    [
+      "Although the deadline was tight, the quality stayed high.",
+      "Хоч дедлайн був стислий, якість лишилась високою."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "because the storm",
+      "right": "because of the storm",
+      "why": "Перед іменником — because of."
+    },
+    {
+      "wrong": "Despite of the rain",
+      "right": "Despite the rain / In spite of the rain",
+      "why": "despite — без of."
+    },
+    {
+      "wrong": "Despite it was late, …",
+      "right": "Although it was late, …",
+      "why": "Перед реченням — although."
+    }
+  ]
+}

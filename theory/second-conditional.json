@@ -1,0 +1,45 @@
+{
+  "id": "second-conditional",
+  "title": "Другий тип умови",
+  "category": "conditionals",
+  "topics": [
+    "cond-second"
+  ],
+  "lead": "Нереальна або малоймовірна ситуація **зараз чи в майбутньому**: «якби …, то …».",
+  "formula": [
+    "**If** + Past Simple, **would** + базова форма",
+    "If I **were** you … — з be у книжній нормі were для всіх осіб"
+  ],
+  "examples": [
+    [
+      "If I had a bigger flat, I would get a dog.",
+      "Якби в мене була більша квартира, я завів би собаку."
+    ],
+    [
+      "If I were you, I'd take the offer.",
+      "На твоєму місці я б погодився."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "If I would have time, I would help.",
+      "right": "If I had time, I would help.",
+      "why": "would — тільки в частині з наслідком."
+    }
+  ],
+  "compare": {
+    "title": "Перший чи другий тип",
+    "items": [
+      {
+        "name": "First",
+        "when": "Реально може статися",
+        "example": "If I get the job, I'll move to Lviv."
+      },
+      {
+        "name": "Second",
+        "when": "Малоймовірно або уявно",
+        "example": "If I got the job, I'd move to Lviv."
+      }
+    ]
+  }
+}

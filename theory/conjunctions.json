@@ -1,0 +1,41 @@
+{
+  "id": "conjunctions",
+  "title": "and, but, or, because, so",
+  "category": "syntax",
+  "topics": [
+    "a1-and-but-or",
+    "a2-syn-because-so"
+  ],
+  "lead": "Сполучники з'єднують два речення й показують, як вони пов'язані.",
+  "cases": [
+    {
+      "title": "and — і, but — але, or — або",
+      "examples": [
+        [
+          "I like tea, but I don't like coffee.",
+          "Я люблю чай, але не люблю каву."
+        ]
+      ]
+    },
+    {
+      "title": "because — причина, so — наслідок",
+      "examples": [
+        [
+          "I stayed at home because I was ill.",
+          "Я залишився вдома, бо захворів."
+        ],
+        [
+          "I was ill, so I stayed at home.",
+          "Я захворів, тому залишився вдома."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Because I was ill, so I stayed home.",
+      "right": "Because I was ill, I stayed home.",
+      "why": "because і so в одному реченні не вживаються."
+    }
+  ]
+}

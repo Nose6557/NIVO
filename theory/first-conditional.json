@@ -1,0 +1,36 @@
+{
+  "id": "first-conditional",
+  "title": "Перший тип умови і unless",
+  "category": "conditionals",
+  "topics": [
+    "cond-first",
+    "cond-unless"
+  ],
+  "lead": "Реальна умова в майбутньому: якщо станеться X, буде Y.",
+  "formula": [
+    "**If** + Present Simple, **will** + базова форма",
+    "**unless** = if … not"
+  ],
+  "examples": [
+    [
+      "If it rains tomorrow, we'll stay in the hotel.",
+      "Якщо завтра буде дощ, ми залишимося в готелі."
+    ],
+    [
+      "You won't get on the plane unless you have a passport.",
+      "Тебе не пустять у літак, якщо не матимеш паспорта."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "If it will rain, we'll stay.",
+      "right": "If it rains, we'll stay.",
+      "why": "Після if майбутнє передається Present Simple."
+    },
+    {
+      "wrong": "Unless you don't hurry, you'll be late.",
+      "right": "Unless you hurry, you'll be late.",
+      "why": "unless уже містить «не» — друге заперечення зайве."
+    }
+  ]
+}

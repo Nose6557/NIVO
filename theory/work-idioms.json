@@ -1,0 +1,48 @@
+{
+  "id": "work-idioms",
+  "title": "Робочі ідіоми",
+  "category": "idioms",
+  "topics": [
+    "idm-bite-the-bullet",
+    "idm-cut-corners",
+    "idm-drawing-board",
+    "idm-in-the-loop",
+    "idm-same-page",
+    "idm-touch-base"
+  ],
+  "lead": "Ідіоми не перекладаються дослівно, але в робочому чаті трапляються щодня. Форма фіксована — слова не міняються.",
+  "formula": [
+    "**bite the bullet** — зважитися на неприємне, але потрібне",
+    "**cut corners** — робити абияк, заради швидкості",
+    "**back to the drawing board** — почати спочатку",
+    "**keep someone in the loop** — тримати в курсі",
+    "**be on the same page** — однаково розуміти ситуацію",
+    "**touch base** — коротко звіритися"
+  ],
+  "examples": [
+    [
+      "We had to bite the bullet and rewrite it.",
+      "Довелося змиритися й переписати."
+    ],
+    [
+      "Keep me in the loop if anything changes.",
+      "Тримай мене в курсі, якщо щось зміниться."
+    ],
+    [
+      "Let's touch base next week.",
+      "Звірмося наступного тижня."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "keep me on the loop",
+      "right": "keep me in the loop",
+      "why": "Прийменник фіксований — in."
+    },
+    {
+      "wrong": "on one page",
+      "right": "on the same page",
+      "why": "Ідіому не змінюємо."
+    }
+  ]
+}

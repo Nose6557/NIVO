@@ -1,0 +1,41 @@
+{
+  "id": "mixed-conditional",
+  "title": "Змішані умови",
+  "category": "conditionals",
+  "topics": [
+    "cond-mixed",
+    "c1-con-mixed-past-present",
+    "c1-con-mixed-present-past"
+  ],
+  "lead": "Умова й наслідок належать до **різних часів**. Обирай форму кожної частини окремо.",
+  "cases": [
+    {
+      "title": "Минуле → наслідок зараз",
+      "markers": [
+        "had + V3",
+        "would + базова",
+        "now",
+        "today"
+      ],
+      "examples": [
+        [
+          "If we had caught the bug earlier, the app wouldn't be down now.",
+          "Якби ми помітили баг раніше, застосунок зараз би не лежав."
+        ]
+      ]
+    },
+    {
+      "title": "Постійне зараз → наслідок у минулому",
+      "markers": [
+        "Past Simple",
+        "would have + V3"
+      ],
+      "examples": [
+        [
+          "If she weren't so cautious, she would have accepted the offer.",
+          "Якби вона не була така обережна, то прийняла б ту пропозицію."
+        ]
+      ]
+    }
+  ]
+}

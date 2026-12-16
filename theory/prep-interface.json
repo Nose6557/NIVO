@@ -1,0 +1,37 @@
+{
+  "id": "prep-interface",
+  "title": "Прийменники в інтерфейсі: in settings, on the screen",
+  "category": "prepositions",
+  "topics": [
+    "prep-in-settings",
+    "prep-on-surface"
+  ],
+  "lead": "Розділ інтерфейсу — це «простір», тому **in**. Екран і сторінка — «поверхня», тому **on**.",
+  "note": "`in the menu`, `in the sidebar`, `in the app` · `on the page`, `on the screen`, `on the website`.",
+  "examples": [
+    [
+      "You can change the language in the settings.",
+      "Мову можна змінити в налаштуваннях."
+    ],
+    [
+      "Click the button on the right.",
+      "Натисни кнопку праворуч."
+    ],
+    [
+      "The error appears on the screen.",
+      "Помилка з'являється на екрані."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "on the settings",
+      "right": "in the settings",
+      "why": "Розділ — in."
+    },
+    {
+      "wrong": "in the screen",
+      "right": "on the screen",
+      "why": "Екран — on."
+    }
+  ]
+}

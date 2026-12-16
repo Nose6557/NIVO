@@ -1,0 +1,63 @@
+{
+  "id": "capitals",
+  "title": "Великі літери",
+  "category": "spelling",
+  "topics": [
+    "a1-caps-days",
+    "sp-capitalization",
+    "sp-proper-caps",
+    "sp-section-caps"
+  ],
+  "lead": "Англійська пише з великої більше, ніж українська.",
+  "cases": [
+    {
+      "title": "Дні, місяці, мови, національності",
+      "examples": [
+        [
+          "See you on Monday.",
+          "До понеділка."
+        ],
+        [
+          "She speaks Ukrainian and English.",
+          "Вона говорить українською та англійською."
+        ]
+      ]
+    },
+    {
+      "title": "Бренди — так, як пише сам бренд",
+      "markers": [
+        "WhatsApp",
+        "iPhone",
+        "YouTube",
+        "LinkedIn"
+      ],
+      "examples": [
+        [
+          "I'll send it on WhatsApp.",
+          "Надішлю у WhatsApp."
+        ]
+      ]
+    },
+    {
+      "title": "Розділи інтерфейсу — як на екрані",
+      "examples": [
+        [
+          "You'll find it under Privacy Settings.",
+          "Знайдеш у Privacy Settings."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "on monday",
+      "right": "on Monday",
+      "why": "Дні тижня — з великої."
+    },
+    {
+      "wrong": "whatsapp / Whatsapp",
+      "right": "WhatsApp",
+      "why": "Назву бренду не змінюємо."
+    }
+  ]
+}

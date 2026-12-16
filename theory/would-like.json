@@ -1,0 +1,31 @@
+{
+  "id": "would-like",
+  "title": "would like — ввічливе бажання",
+  "category": "syntax",
+  "topics": [
+    "a1-would-like"
+  ],
+  "lead": "`I'd like` — ввічливіше, ніж `I want`. Так замовляють у кафе й просять у магазині.",
+  "formula": [
+    "I'd like + іменник: I'd like **a** coffee",
+    "I'd like **to** + дієслово: I'd like to book a table",
+    "? **Would you like** …?"
+  ],
+  "examples": [
+    [
+      "I'd like a coffee, please.",
+      "Мені каву, будь ласка."
+    ],
+    [
+      "Would you like some tea?",
+      "Хочете чаю?"
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "I would like go.",
+      "right": "I would like to go.",
+      "why": "Перед дієсловом потрібне to."
+    }
+  ]
+}

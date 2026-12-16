@@ -1,0 +1,29 @@
+{
+  "id": "past-perfect-continuous",
+  "title": "Past Perfect Continuous",
+  "category": "tenses",
+  "topics": [
+    "ten-past-perfect-cont"
+  ],
+  "lead": "Тривала дія **до певного моменту в минулому**. Часто пояснює, чому щось було видно тоді.",
+  "formula": [
+    "+ **had been** + -ing"
+  ],
+  "examples": [
+    [
+      "Her eyes were red — she had been crying.",
+      "Очі в неї були червоні — вона плакала."
+    ],
+    [
+      "We had been waiting for an hour when the bus finally came.",
+      "Ми чекали вже годину, коли автобус нарешті приїхав."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "He was tired because he was working all day.",
+      "right": "He was tired because he had been working all day.",
+      "why": "Дія тривала ДО моменту «був утомлений» — потрібне had been."
+    }
+  ]
+}

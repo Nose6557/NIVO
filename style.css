@@ -285,6 +285,9 @@ h1,h2,h3{font-family:'Unbounded',sans-serif; font-weight:700; letter-spacing:-.0
    щоб значок оптично врівноважився з написом. */
 .brand-sm .mark-glyph{width:32px; height:32px; margin-right:4px; transform:translateY(-1px)}
 .topbar-right{display:flex; align-items:center; gap:16px}
+.topbar[hidden]{display:none}
+.topbar-left{display:flex; align-items:center; gap:4px}
+.topbar-left .icon-btn{margin-left:-10px}
 .who{font-family:'IBM Plex Sans',sans-serif; font-size:14px; color:var(--text-muted); word-break:break-all}
 
 /* ——— аватар і дропдаун ——— */
@@ -338,14 +341,14 @@ h1,h2,h3{font-family:'Unbounded',sans-serif; font-weight:700; letter-spacing:-.0
 
 @media (prefers-reduced-motion:reduce){
   .avatar-dropdown:not([hidden]),
-  body:has(#avatar-dropdown:not([hidden])) #screen-home::after{animation:none}
+  body:has(#avatar-dropdown:not([hidden])) .screen.active::after{animation:none}
 }
 
 /* Затемнення контенту, поки відкрите меню аватара (як у модалок).
-   Оверлей — псевдоелемент #screen-home (z-index:1, свій контекст накладання):
+   Оверлей — псевдоелемент активного екрана (z-index:1, свій контекст накладання):
    z-index:5 кладе його над контентом .shell, але під .topbar (z-index:10),
    тож шапка з аватаром і дропдаун лишаються поверх затемнення. */
-body:has(#avatar-dropdown:not([hidden])) #screen-home::after{
+body:has(#avatar-dropdown:not([hidden])) .screen.active::after{
   content:"";
   position:fixed; inset:0; z-index:5;
   background:rgba(0,0,0,.5);
@@ -508,7 +511,7 @@ body:has(#avatar-dropdown:not([hidden])) #screen-home::after{
   .shell{padding:24px 16px 48px}
   .card{padding:24px}
   #screen-home .shell{padding-left:24px; padding-right:24px}
-  #screen-home .topbar{padding-left:24px; padding-right:24px}
+  .topbar{padding-left:24px; padding-right:24px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -682,3 +685,143 @@ body:has(#avatar-dropdown:not([hidden])) #screen-home::after{
   border-color:var(--no-fg);
   box-shadow:0 0 0 4px color-mix(in srgb, var(--no-fg) 18%, transparent);
 }
+
+/* ——— картка теорії (ui/theory-card.js) ——— */
+.theory{display:flex; flex-direction:column; gap:16px; color:var(--text); line-height:1.55}
+.th-head{display:flex; flex-direction:column; gap:8px}
+.th-levels{display:flex; gap:6px; flex-wrap:wrap}
+.th-lvl{font-family:'Unbounded',sans-serif; font-weight:700; font-size:12px; color:var(--gray-900);
+        background:var(--level-color, var(--text-muted)); border-radius:99px; padding:3px 10px}
+.th-eyebrow{margin:0}
+.th-title{font-size:28px; line-height:1.15; color:#fff}
+.th-lead{font-size:17px}
+.th-en{font-weight:500; color:#fff}
+.theory b{font-weight:600; color:#fff}
+.th-sec{background:var(--surface); border:1px solid var(--border); border-radius:var(--r);
+        padding:24px; display:flex; flex-direction:column; gap:12px}
+.th-h{color:var(--text-muted); font-weight:500}
+.th-formula{display:flex; flex-direction:column; gap:8px; font-size:16px}
+.th-f-row{display:grid; grid-template-columns:24px minmax(0,1fr); align-items:baseline}
+.th-f-sign{font-weight:600; color:var(--text-muted)}
+.th-f-sign.plus{color:var(--ok-fg)} .th-f-sign.minus{color:var(--no-fg)}
+.th-note{font-size:14px; color:var(--text-muted); background:var(--fill); border-radius:16px; padding:12px 16px}
+.th-case{display:flex; flex-direction:column; gap:6px}
+.th-case + .th-case{padding-top:12px; border-top:1px solid var(--border)}
+.th-case-t{font-weight:600; color:#fff}
+.th-markers{display:flex; flex-wrap:wrap; gap:4px}
+.th-mk{font-size:12px; padding:2px 8px; border:1px solid var(--border); border-radius:99px}
+.th-ex{display:flex; flex-direction:column}
+.th-ex-en{font-weight:500; color:#fff}
+.th-ex-ua{color:var(--text-muted); font-size:14px}
+.th-mistake{display:flex; flex-direction:column; gap:6px}
+.th-mistake + .th-mistake{padding-top:12px; border-top:1px solid var(--border)}
+.th-wrong,.th-right{background:var(--fill); border-radius:16px; padding:10px 14px; border:1px solid}
+.th-wrong{border-color:var(--no)} .th-right{border-color:var(--ok)}
+.th-wrong s{text-decoration-color:var(--no)}
+.th-tag{display:block; font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase}
+.th-wrong .th-tag{color:var(--no-fg)} .th-right .th-tag{color:var(--ok-fg)}
+.th-why{font-size:14px; color:var(--text-muted)}
+.th-compare{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.th-cmp{background:var(--fill); border-radius:16px; padding:14px; display:flex; flex-direction:column; gap:6px; font-size:14px}
+.th-cmp-name{font-weight:600; color:#fff}
+.th-cmp-mk{font-size:12px; color:var(--text-muted)}
+@media (max-width:420px){ .th-sec{padding:20px 16px} .th-compare{grid-template-columns:1fr} }
+
+/* ——— теорія в застосунку ——— */
+.theory-link{display:inline-block; width:auto; margin-top:12px; text-align:left; color:var(--green-fg);
+  text-decoration:none; min-height:44px}
+.theory-link:hover{color:var(--text)}
+/* Кругла кнопка-іконка: «назад», «закрити». Ціль 44×44, як у решти кнопок. */
+.icon-btn{display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; width:44px; height:44px;
+  border-radius:50%; border:0; background:transparent; color:var(--text); cursor:pointer; padding:0}
+.icon-btn svg{width:24px; height:24px}
+.icon-btn:hover{background:var(--surface)}
+.icon-btn:focus-visible{outline:2px solid var(--text); outline-offset:2px}
+.icon-btn[hidden]{display:none}
+.icon-btn-spacer{width:44px; flex-shrink:0}
+
+/* Панель картки: завжди нагорі. Назва проявляється, коли великий заголовок
+   картки сховався під час прокрутки (IntersectionObserver у app.js). */
+.appbar{position:sticky; top:0; z-index:10; display:flex; align-items:center; gap:4px; padding:6px 8px;
+  background:color-mix(in srgb, var(--bg) 72%, transparent);
+  backdrop-filter:blur(20px) saturate(180%); -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid transparent; transition:border-color .2s}
+.appbar.scrolled{border-bottom-color:var(--border)}
+.appbar-title{flex:1; min-width:0; text-align:center; font-weight:600; font-size:16px; color:#fff;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; opacity:0; transform:translateY(4px);
+  transition:opacity .2s, transform .2s}
+.appbar.scrolled .appbar-title{opacity:1; transform:none}
+.theory-screen{padding-top:8px; padding-bottom:120px}
+.theory-screen .theory{margin-bottom:16px}
+.th-practice-note{text-align:center; font-size:13px}
+.th-practice-note[hidden]{display:none}
+
+/* Головна дія — внизу, під великим пальцем */
+.cta-bar{position:fixed; left:0; right:0; bottom:0; z-index:10;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top, var(--bg) 70%, transparent)}
+.cta-bar .btn{display:block; width:100%; max-width:628px; margin:0 auto}
+.cta-bar[hidden]{display:none}
+
+/* Шторка теорії поверх питання */
+.sheet{position:fixed; inset:0; z-index:50}
+.sheet[hidden]{display:none}
+.sheet-backdrop{position:absolute; inset:0; background:rgba(0,0,0,.6); animation:sheet-fade .22s ease}
+.sheet-panel{position:absolute; left:0; right:0; bottom:0; max-width:680px; margin:0 auto; max-height:92vh;
+  max-height:92dvh; display:flex; flex-direction:column; background:var(--bg); border:1px solid var(--border);
+  border-bottom:0; border-radius:28px 28px 0 0; animation:sheet-up .28s cubic-bezier(.2,.8,.2,1);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.sheet-panel.dragging{transition:none}
+.sheet-head{position:relative; display:flex; align-items:center; gap:8px; padding:14px 8px 0 20px;
+  touch-action:none; cursor:grab}
+.sheet-grabber{position:absolute; top:6px; left:50%; width:40px; height:5px; margin-left:-20px;
+  border-radius:99px; background:var(--border)}
+/* Назва картки вже є великим заголовком у тілі шторки — тут лише для читачів екрана */
+.sheet-title{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.sheet-head .icon-btn{margin-left:auto}
+.sheet-body{flex:1; overflow-y:auto; overscroll-behavior:contain; padding:4px 16px 16px}
+.sheet-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid var(--border)}
+.sheet-foot .btn{width:100%}
+body.sheet-open{overflow:hidden}
+@keyframes sheet-up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes sheet-fade{from{opacity:0}to{opacity:1}}
+
+.th-home{max-width:640px; margin:0 auto 24px; text-align:center}
+.th-home .th-chips{justify-content:center}
+.th-home .temper-head{margin-bottom:12px}
+.th-chips{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 16px}
+.th-chip{font:inherit; font-size:14px; color:var(--text); background:var(--surface); border:1px solid var(--border);
+  border-radius:99px; padding:8px 14px; min-height:40px; cursor:pointer}
+.th-chip:hover{border-color:var(--text-muted)}
+.th-chip.weak{border-color:var(--orange)}
+
+.th-lib h1{font-size:28px; margin-bottom:8px}
+.th-weak-btn{display:block; width:100%; margin-top:12px; font:inherit; font-size:15px; font-weight:600; color:var(--orange);
+  border:1px solid var(--orange); border-radius:99px; min-height:44px; cursor:pointer}
+.th-weak-btn[hidden]{display:none}
+.th-weak-btn[aria-pressed="true"]{color:var(--gray-900); background:var(--orange)}
+.th-weak-btn:focus-visible{outline:2px solid var(--orange); outline-offset:2px}
+.th-lib .seg-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(40px,1fr)); gap:6px; margin:12px 0 20px}
+.th-lib .seg-row button{font:inherit; font-size:14px; font-weight:600; color:var(--text-muted); border:1px solid var(--border);
+  border-radius:99px; padding:8px 0; min-height:44px; cursor:pointer; position:relative}
+.th-lib .seg-row button[data-level]{color:var(--level-color)}
+.th-lib .seg-row button:hover{border-color:var(--text-muted)}
+.th-lib .seg-row button[aria-pressed="true"]{color:var(--gray-900); background:var(--text); border-color:var(--text)}
+.th-lib .seg-row button[data-level][aria-pressed="true"]{background:var(--level-color); border-color:var(--level-color)}
+.th-lib .seg-row button.mine::after{content:""; position:absolute; top:4px; right:6px; width:6px; height:6px;
+  border-radius:50%; background:currentColor}
+.th-group{margin-bottom:24px}
+.th-group h2{font-family:'IBM Plex Sans',sans-serif; font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--text-muted); font-weight:500; margin-bottom:8px}
+.th-row{display:flex; align-items:center; gap:10px; width:100%; text-align:left; font:inherit; color:var(--text);
+  background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:12px 14px; margin-bottom:8px;
+  min-height:52px; cursor:pointer}
+.th-row:hover{border-color:var(--text-muted)}
+.th-row .t{flex:1; font-size:15px; line-height:1.35}
+.th-row .lv{display:flex; gap:4px; flex-shrink:0}
+.th-row .lv span{font-size:11px; font-weight:700; color:var(--gray-900); border-radius:99px; padding:2px 7px;
+  background:var(--level-color, var(--text-muted))}
+.th-row .wk{font-size:11px; color:var(--orange); border:1px solid var(--orange); border-radius:99px; padding:2px 7px; flex-shrink:0}
+.res-theory[hidden]{display:none}
+.res-theory{display:flex; flex-direction:column; gap:8px; margin:8px 0 16px; text-align:left}
+.res-theory .note{font-size:13px}

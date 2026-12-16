@@ -1,0 +1,36 @@
+{
+  "id": "affect-effect",
+  "title": "affect чи effect",
+  "category": "vocabulary",
+  "topics": [
+    "voc-affect-effect"
+  ],
+  "lead": "**affect** — дієслово «впливати». **effect** — іменник «вплив, наслідок».",
+  "examples": [
+    [
+      "The change didn't affect retention.",
+      "Зміна не вплинула на утримання."
+    ],
+    [
+      "The change had no effect on retention.",
+      "Зміна не мала впливу на утримання."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "It didn't effect the results.",
+      "right": "It didn't affect the results.",
+      "why": "Після didn't — дієслово affect."
+    },
+    {
+      "wrong": "a big affect",
+      "right": "a big effect",
+      "why": "Після a big — іменник."
+    },
+    {
+      "wrong": "affect on",
+      "right": "effect on / affect (без прийменника)",
+      "why": "affect — без on."
+    }
+  ]
+}

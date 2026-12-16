@@ -1,0 +1,29 @@
+{
+  "id": "might-as-well",
+  "title": "might as well / may well",
+  "category": "tenses",
+  "topics": [
+    "c2-mod-may-well"
+  ],
+  "lead": "Два схожі на вигляд звороти з різним значенням.",
+  "cases": [
+    {
+      "title": "might / may as well — «то вже краще», нічого кращого немає",
+      "examples": [
+        [
+          "The build is broken anyway — we might as well revert.",
+          "Збірка однаково зламана — то вже краще відкотити."
+        ]
+      ]
+    },
+    {
+      "title": "may / might well — «цілком можливо»",
+      "examples": [
+        [
+          "The client may well ask for a refund.",
+          "Цілком можливо, що клієнт попросить повернути гроші."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "imperative-lets",
+  "title": "Наказовий спосіб і Let's",
+  "category": "syntax",
+  "topics": [
+    "a1-imperative",
+    "a2-syn-lets"
+  ],
+  "lead": "Прохання чи вказівка — базова форма **без підмета**. Пропозиція зробити щось разом — **Let's** + базова форма.",
+  "examples": [
+    [
+      "Close the door, please.",
+      "Зачини, будь ласка, двері."
+    ],
+    [
+      "Don't worry.",
+      "Не хвилюйся."
+    ],
+    [
+      "Let's go to the cinema tonight.",
+      "Ходімо сьогодні в кіно."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "You close the door, please.",
+      "right": "Close the door, please.",
+      "why": "У наказовому способі підмета немає."
+    },
+    {
+      "wrong": "Let's to go.",
+      "right": "Let's go.",
+      "why": "Після Let's — без to."
+    }
+  ]
+}

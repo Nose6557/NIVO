@@ -1,0 +1,44 @@
+{
+  "id": "modal-deduction",
+  "title": "Висновки про минуле: must have, can't have",
+  "category": "tenses",
+  "topics": [
+    "c1-mod-deduction-must",
+    "c1-mod-deduction-cant",
+    "c2-mod-perfect-passive"
+  ],
+  "lead": "Модальне + **have + V3** — це здогад або оцінка того, що вже сталося.",
+  "formula": [
+    "**must have** + V3 — точно сталося (я впевнений)",
+    "**can't have** + V3 — точно не сталося",
+    "**might / may have** + V3 — можливо, сталося",
+    "**should / ought to have** + V3 — мало статися, але не сталося (докір)"
+  ],
+  "note": "У пасиві: модальне + `have been` + V3.",
+  "examples": [
+    [
+      "The lights are off — everyone must have gone home.",
+      "Світло вимкнене — мабуть, усі вже пішли додому."
+    ],
+    [
+      "He can't have left — his coat is still here.",
+      "Він не міг піти — його пальто ще тут."
+    ],
+    [
+      "The migration ought to have been run before the release.",
+      "Міграцію слід було запустити до релізу."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "He mustn't have left.",
+      "right": "He can't have left.",
+      "why": "Упевнений заперечний висновок — can't have, а не mustn't."
+    },
+    {
+      "wrong": "Everyone must went home.",
+      "right": "Everyone must have gone home.",
+      "why": "Після модального — have + третя форма."
+    }
+  ]
+}

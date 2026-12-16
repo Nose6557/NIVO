@@ -1,0 +1,46 @@
+{
+  "id": "word-order-basic",
+  "title": "Порядок слів: хто — що робить — що",
+  "category": "word order",
+  "topics": [
+    "a1-word-order-svo",
+    "a1-adj-before-noun",
+    "ord-noun-modifier"
+  ],
+  "lead": "Українська дозволяє переставляти слова, англійська — ні. Роль слова визначає **місце**, а не закінчення.",
+  "formula": [
+    "Підмет → дієслово → додаток → місце → час",
+    "Прикметник і іменник-означення — **перед** іменником"
+  ],
+  "examples": [
+    [
+      "I like tea very much.",
+      "Я дуже люблю чай."
+    ],
+    [
+      "I have a new phone.",
+      "У мене новий телефон."
+    ],
+    [
+      "We bought two return tickets.",
+      "Ми купили два квитки туди й назад."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "Tea I like very much.",
+      "right": "I like tea very much.",
+      "why": "Додаток — після дієслова."
+    },
+    {
+      "wrong": "I like very much tea.",
+      "right": "I like tea very much.",
+      "why": "Між дієсловом і додатком нічого не ставимо."
+    },
+    {
+      "wrong": "a phone new",
+      "right": "a new phone",
+      "why": "Прикметник перед іменником."
+    }
+  ]
+}

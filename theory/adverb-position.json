@@ -1,0 +1,61 @@
+{
+  "id": "adverb-position",
+  "title": "Місце прислівників: always, also, only, probably",
+  "category": "word order",
+  "topics": [
+    "a2-adv-frequency-pos",
+    "a2-adv-frequency-verb",
+    "ord-adverb-placement",
+    "ord-also-placement",
+    "ord-probably-placement",
+    "ord-only-placement"
+  ],
+  "lead": "Короткі прислівники (always, usually, often, never, also, probably) стоять **посередині** речення.",
+  "formula": [
+    "**перед** смисловим дієсловом: I **usually** drink coffee",
+    "**після** be: She is **always** late",
+    "**після** допоміжного або модального: They can **also** …, It will **probably** …"
+  ],
+  "cases": [
+    {
+      "title": "only — прямо перед тим, що обмежує",
+      "examples": [
+        [
+          "An admin can create only a root account.",
+          "Адмін може створити лише кореневий акаунт."
+        ]
+      ]
+    }
+  ],
+  "examples": [
+    [
+      "I rarely eat breakfast on weekdays.",
+      "У будні я рідко снідаю."
+    ],
+    [
+      "They can also create another account.",
+      "Вони також можуть створити ще один акаунт."
+    ],
+    [
+      "It will probably look like the old modal.",
+      "Імовірно, це виглядатиме як старе модальне вікно."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "I drink usually coffee.",
+      "right": "I usually drink coffee.",
+      "why": "Прислівник частоти — перед смисловим дієсловом."
+    },
+    {
+      "wrong": "She always is late.",
+      "right": "She is always late.",
+      "why": "Із be — після нього."
+    },
+    {
+      "wrong": "They also can create…",
+      "right": "They can also create…",
+      "why": "Після модального."
+    }
+  ]
+}

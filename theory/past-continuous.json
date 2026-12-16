@@ -1,0 +1,55 @@
+{
+  "id": "past-continuous",
+  "title": "Past Continuous",
+  "category": "tenses",
+  "topics": [
+    "a2-ten-past-cont-while"
+  ],
+  "lead": "Дія **тривала** в певний момент минулого. Часто її перериває коротша дія в Past Simple.",
+  "formula": [
+    "+ I / he / she **was** + -ing · we / you / they **were** + -ing",
+    "Довга дія (Past Continuous) + коротка (Past Simple)"
+  ],
+  "cases": [
+    {
+      "title": "while — під час довгої дії",
+      "markers": [
+        "while"
+      ],
+      "examples": [
+        [
+          "While I was watching TV, someone knocked on the door.",
+          "Поки я дивився телевізор, хтось постукав у двері."
+        ]
+      ]
+    },
+    {
+      "title": "when — коротка дія вривається",
+      "markers": [
+        "when"
+      ],
+      "examples": [
+        [
+          "I was cooking when you called.",
+          "Я готував, коли ти подзвонив."
+        ]
+      ]
+    },
+    {
+      "title": "Що ти робив о певній годині",
+      "examples": [
+        [
+          "At 8 p.m. we were having dinner.",
+          "О восьмій вечора ми вечеряли."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "While I watched TV, the phone was ringing.",
+      "right": "While I was watching TV, the phone rang.",
+      "why": "Тривала дія — Continuous, коротка подія — Simple."
+    }
+  ]
+}

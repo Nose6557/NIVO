@@ -1,0 +1,67 @@
+{
+  "id": "article-a-an",
+  "title": "Артикль a / an",
+  "category": "articles",
+  "topics": [
+    "a1-art-a-an-basic",
+    "a2-art-a-an",
+    "art-a-an-sound",
+    "art-a-new-countable",
+    "art-a-one"
+  ],
+  "lead": "**a / an** — «один, якийсь» перед злічуваним іменником в однині, коли називаємо щось уперше або говоримо про професію.",
+  "formula": [
+    "**a** — перед приголосним **звуком**: a book, a university [ju:]",
+    "**an** — перед голосним **звуком**: an apple, an hour [aʊ]"
+  ],
+  "cases": [
+    {
+      "title": "Новий предмет, «якийсь»",
+      "examples": [
+        [
+          "This is an apple.",
+          "Це яблуко."
+        ],
+        [
+          "It's an improvement over the old flow.",
+          "Це покращення порівняно зі старим сценарієм."
+        ]
+      ]
+    },
+    {
+      "title": "Професія",
+      "examples": [
+        [
+          "My sister is an engineer.",
+          "Моя сестра — інженерка."
+        ]
+      ]
+    },
+    {
+      "title": "one — коли важить саме кількість",
+      "examples": [
+        [
+          "I only have one sister.",
+          "У мене лише одна сестра."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "a hour",
+      "right": "an hour",
+      "why": "Важить звук, а не літера: h не читається."
+    },
+    {
+      "wrong": "an university",
+      "right": "a university",
+      "why": "Звук [ju:] — приголосний."
+    },
+    {
+      "wrong": "a one file",
+      "right": "one file / just one file",
+      "why": "a й one разом — подвоєння."
+    }
+  ]
+}

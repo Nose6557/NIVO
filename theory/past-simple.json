@@ -1,0 +1,69 @@
+{
+  "id": "past-simple",
+  "title": "Past Simple",
+  "category": "tenses",
+  "topics": [
+    "a1-past-regular",
+    "a1-past-irregular",
+    "a2-ten-past-irregular",
+    "a2-ten-past-negative",
+    "ten-past-simple",
+    "ten-irregular-past",
+    "a2-ten-perfect-ago"
+  ],
+  "lead": "Завершена дія в минулому, коли відомо або зрозуміло **коли**: учора, минулого року, два дні тому.",
+  "formula": [
+    "+ правильні: дієслово + **-ed** (worked, watched)",
+    "+ неправильні: друга форма (go → **went**, see → **saw**)",
+    "− **didn't** + базова форма",
+    "? **Did** + підмет + базова форма?"
+  ],
+  "note": "Часті неправильні: `go–went`, `have–had`, `see–saw`, `buy–bought`, `make–made`, `take–took`, `come–came`, `fly–flew`, `break–broke`, `write–wrote`. Їх просто треба знати напам'ять.",
+  "cases": [
+    {
+      "title": "Конкретний момент у минулому",
+      "markers": [
+        "yesterday",
+        "last week",
+        "in 2020",
+        "when I was a kid"
+      ],
+      "examples": [
+        [
+          "We went to Poland last summer.",
+          "Минулого літа ми їздили до Польщі."
+        ]
+      ]
+    },
+    {
+      "title": "ago — «тому»",
+      "markers": [
+        "two days ago",
+        "a year ago"
+      ],
+      "examples": [
+        [
+          "I saw him two weeks ago.",
+          "Я бачив його два тижні тому."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "I didn't saw her.",
+      "right": "I didn't see her.",
+      "why": "Минулий час уже в didn't — дієслово базове."
+    },
+    {
+      "wrong": "I have seen him two weeks ago.",
+      "right": "I saw him two weeks ago.",
+      "why": "З ago — тільки Past Simple."
+    },
+    {
+      "wrong": "Ago two weeks",
+      "right": "two weeks ago",
+      "why": "ago ставиться після проміжку, а не перед ним."
+    }
+  ]
+}

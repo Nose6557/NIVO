@@ -1,0 +1,35 @@
+{
+  "id": "avoid-prevent",
+  "title": "avoid чи prevent",
+  "category": "vocabulary",
+  "topics": [
+    "voc-avoid-prevent"
+  ],
+  "lead": "**avoid** — самому уникати. **prevent** — не дати чомусь статися або комусь щось зробити.",
+  "formula": [
+    "avoid + -ing: avoid making mistakes",
+    "prevent + someone **from** + -ing"
+  ],
+  "examples": [
+    [
+      "Try to avoid using jargon.",
+      "Намагайся не вживати жаргону."
+    ],
+    [
+      "The rules prevent users from submitting incomplete forms.",
+      "Правила не дають надсилати незаповнені форми."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "avoid to use",
+      "right": "avoid using",
+      "why": "avoid — з -ing."
+    },
+    {
+      "wrong": "prevent users to submit",
+      "right": "prevent users from submitting",
+      "why": "prevent … from + -ing."
+    }
+  ]
+}

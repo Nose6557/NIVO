@@ -1,0 +1,60 @@
+{
+  "id": "as-as-too-enough",
+  "title": "as … as, too, enough",
+  "category": "vocabulary",
+  "topics": [
+    "a2-comp-as-as",
+    "a2-comp-too-enough"
+  ],
+  "lead": "Рівність і міра: «такий самий як», «надто», «достатньо».",
+  "cases": [
+    {
+      "title": "as + прикметник + as — такий самий",
+      "examples": [
+        [
+          "She is as tall as her sister.",
+          "Вона така сама висока, як сестра."
+        ],
+        [
+          "It's not as hard as I thought.",
+          "Це не так складно, як я думав."
+        ]
+      ]
+    },
+    {
+      "title": "too + прикметник — надто",
+      "examples": [
+        [
+          "This coffee is too hot to drink.",
+          "Ця кава надто гаряча, щоб пити."
+        ]
+      ]
+    },
+    {
+      "title": "прикметник + enough — достатньо",
+      "examples": [
+        [
+          "He isn't old enough to drive.",
+          "Він ще недостатньо дорослий, щоб водити."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "as tall than",
+      "right": "as tall as",
+      "why": "Друге слово теж as."
+    },
+    {
+      "wrong": "enough old",
+      "right": "old enough",
+      "why": "enough стоїть ПІСЛЯ прикметника."
+    },
+    {
+      "wrong": "too hotter",
+      "right": "too hot",
+      "why": "Після too — звичайна форма."
+    }
+  ]
+}

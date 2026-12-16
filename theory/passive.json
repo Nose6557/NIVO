@@ -1,0 +1,41 @@
+{
+  "id": "passive",
+  "title": "Пасивний стан",
+  "category": "tenses",
+  "topics": [
+    "ord-passive",
+    "ten-passive-perfect",
+    "syn-passive-needed"
+  ],
+  "lead": "Пасив потрібен, коли важливо, **що зробили** з предметом, а не хто це зробив. Предмет сам себе не будує, не надає доступ і не встановлює.",
+  "formula": [
+    "**be** (у потрібному часі) + V3",
+    "is built · was built · has been built · will be built · to be built"
+  ],
+  "examples": [
+    [
+      "This bridge was built in 1890.",
+      "Цей міст збудували 1890 року."
+    ],
+    [
+      "Access hasn't been granted yet.",
+      "Доступ ще не надали."
+    ],
+    [
+      "They asked for this connector to be installed.",
+      "Вони попросили встановити цей конектор."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "The bridge built in 1890.",
+      "right": "The bridge was built in 1890.",
+      "why": "Без be це означає, що міст сам щось будував."
+    },
+    {
+      "wrong": "They requested this connector to install.",
+      "right": "They requested this connector to be installed.",
+      "why": "Конектор — об'єкт дії, тож пасивний інфінітив to be + V3."
+    }
+  ]
+}

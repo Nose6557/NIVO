@@ -1,0 +1,24 @@
+{
+  "id": "family",
+  "title": "Родина",
+  "category": "vocabulary",
+  "topics": [
+    "a1-family"
+  ],
+  "lead": "Базові слова для родичів. Українська розрізняє більше (дядько по матері чи батькові), англійська — менше.",
+  "note": "`aunt` — тітка, `uncle` — дядько, `cousin` — двоюрідний брат або сестра, `niece / nephew` — племінниця / племінник, `grandparents` — бабуся й дідусь.",
+  "examples": [
+    [
+      "My mother's sister is my aunt.",
+      "Сестра мами — моя тітка."
+    ],
+    [
+      "My uncle's son is my cousin.",
+      "Син дядька — мій двоюрідний брат."
+    ],
+    [
+      "My parents and grandparents live in Lviv.",
+      "Мої батьки й бабуся з дідусем живуть у Львові."
+    ]
+  ]
+}

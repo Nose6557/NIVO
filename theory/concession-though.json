@@ -1,0 +1,52 @@
+{
+  "id": "concession-though",
+  "title": "Поступка: Clever though it was, However hard",
+  "category": "syntax",
+  "topics": [
+    "c2-syn-fronting-though",
+    "c2-syn-however-adj",
+    "c2-syn-albeit"
+  ],
+  "lead": "Книжні способи сказати «хоч і …», «хоч би який …».",
+  "cases": [
+    {
+      "title": "Прикметник + though / as + підмет + be",
+      "examples": [
+        [
+          "Clever though the idea was, we shelved it.",
+          "Хоч ідея була й розумна, ми її відклали."
+        ]
+      ]
+    },
+    {
+      "title": "However / No matter how + прикметник",
+      "examples": [
+        [
+          "However tempting the offer may seem, read the small print.",
+          "Хоч би якою привабливою здавалася пропозиція, прочитай дрібний шрифт."
+        ]
+      ]
+    },
+    {
+      "title": "albeit — «хоч і», без підмета й дієслова",
+      "examples": [
+        [
+          "The workaround holds, albeit slowly.",
+          "Обхідне рішення працює, хоч і повільно."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Though clever the idea was…",
+      "right": "Clever though the idea was…",
+      "why": "Прикметник виноситься на початок, though — після нього."
+    },
+    {
+      "wrong": "albeit it is slow",
+      "right": "albeit slowly",
+      "why": "Після albeit не ставиться підмет із дієсловом."
+    }
+  ]
+}

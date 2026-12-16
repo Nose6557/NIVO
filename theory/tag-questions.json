@@ -1,0 +1,39 @@
+{
+  "id": "tag-questions",
+  "title": "Хвостові питання: isn't it?",
+  "category": "syntax",
+  "topics": [
+    "syn-tag-question"
+  ],
+  "lead": "Коротке питання в кінці — «чи не так?». Будується з **допоміжного** дієслова і має **протилежну** полярність.",
+  "formula": [
+    "стверджувальне речення → заперечний хвостик",
+    "заперечне речення → стверджувальний хвостик"
+  ],
+  "examples": [
+    [
+      "It's ready, isn't it?",
+      "Готово, так?"
+    ],
+    [
+      "It's not used, is it?",
+      "Це ж не використовується, правда?"
+    ],
+    [
+      "You called him, didn't you?",
+      "Ти ж йому дзвонив?"
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "It's not used, isn't it?",
+      "right": "It's not used, is it?",
+      "why": "Після заперечення хвостик стверджувальний."
+    },
+    {
+      "wrong": "You called him, isn't it?",
+      "right": "You called him, didn't you?",
+      "why": "Хвостик повторює допоміжне й підмет речення, а не завжди isn't it."
+    }
+  ]
+}

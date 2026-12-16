@@ -1,0 +1,48 @@
+{
+  "id": "indirect-questions",
+  "title": "Непрямі питання: прямий порядок",
+  "category": "syntax",
+  "topics": [
+    "ord-indirect-questions",
+    "ord-indirect-q2",
+    "syn-aux-do-question"
+  ],
+  "lead": "Коли питання вбудоване в інше речення (`Do you know…`, `Can you tell me…`, `I wonder…`), у ньому **прямий порядок** слів і немає do / does / did.",
+  "formula": [
+    "Пряме: What time **does the museum open**?",
+    "Непряме: Do you know what time **the museum opens**?"
+  ],
+  "cases": [
+    {
+      "title": "Але у звичайному альтернативному питанні порядок питальний в обох частинах",
+      "examples": [
+        [
+          "Is this for onboarding, or is the goal conversion?",
+          "Це для онбордингу чи мета — конверсія?"
+        ]
+      ]
+    }
+  ],
+  "examples": [
+    [
+      "Can you tell me where the station is?",
+      "Скажіть, будь ласка, де вокзал?"
+    ],
+    [
+      "Ask Nicole how to act on that call.",
+      "Запитай у Ніколь, як діяти на тому дзвінку."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "Do you know what time does it open?",
+      "right": "Do you know what time it opens?",
+      "why": "У непрямому питанні без does."
+    },
+    {
+      "wrong": "I don't know where is the station.",
+      "right": "I don't know where the station is.",
+      "why": "Підмет перед дієсловом."
+    }
+  ]
+}

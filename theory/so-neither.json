@@ -1,0 +1,35 @@
+{
+  "id": "so-neither",
+  "title": "So do I / Neither have I",
+  "category": "syntax",
+  "topics": [
+    "c2-syn-ellipsis-so-neither"
+  ],
+  "lead": "Коротка згода «я теж»: **so** — після ствердження, **neither / nor** — після заперечення. Далі — допоміжне дієслово і підмет.",
+  "examples": [
+    [
+      "— I love jazz. — So do I.",
+      "— Я люблю джаз. — Я теж."
+    ],
+    [
+      "— I've never seen that error. — Neither have I.",
+      "— Я ніколи не бачив цієї помилки. — Я теж."
+    ],
+    [
+      "— She can't come. — Nor can he.",
+      "— Вона не прийде. — Він теж."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "— I've never been there. — Neither I have.",
+      "right": "— Neither have I.",
+      "why": "Після neither — інверсія."
+    },
+    {
+      "wrong": "— I don't like it. — Me too.",
+      "right": "— Me neither. / Neither do I.",
+      "why": "Після заперечення — neither."
+    }
+  ]
+}

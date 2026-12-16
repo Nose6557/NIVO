@@ -57,6 +57,8 @@
     document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
     const el = $("screen-onboard");
     if (el) el.classList.add("active");
+    const bar = $("app-topbar");   // спільна шапка живе поза екранами — на онбордингу її немає
+    if (bar) bar.hidden = true;
     window.scrollTo(0, 0);
   }
 

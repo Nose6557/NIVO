@@ -1,0 +1,49 @@
+{
+  "id": "hedging",
+  "title": "Пом'якшення: suggests, I would have thought",
+  "category": "register",
+  "topics": [
+    "c1-reg-hedging",
+    "c2-reg-would-have-thought"
+  ],
+  "lead": "В академічному й діловому стилі висновки й незгоду **пом'якшують**: так звучить обережніше і ввічливіше.",
+  "cases": [
+    {
+      "title": "Висновок без категоричності",
+      "markers": [
+        "suggests",
+        "indicates",
+        "appears to",
+        "it seems that",
+        "may"
+      ],
+      "examples": [
+        [
+          "The data suggests that engagement declines after week three.",
+          "Дані вказують, що залученість падає після третього тижня."
+        ]
+      ]
+    },
+    {
+      "title": "Ввічлива незгода",
+      "markers": [
+        "I would have thought",
+        "One would think",
+        "I'm not sure that"
+      ],
+      "examples": [
+        [
+          "I would have thought a week's notice was enough.",
+          "Я гадав, що тижня на попередження достатньо."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "The data proves that…",
+      "right": "The data suggests that…",
+      "why": "Без повної певності — м'якше дієслово."
+    }
+  ]
+}

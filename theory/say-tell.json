@@ -1,0 +1,36 @@
+{
+  "id": "say-tell",
+  "title": "say чи tell",
+  "category": "vocabulary",
+  "topics": [
+    "a2-voc-say-tell"
+  ],
+  "lead": "Обидва — «сказати». Різниця в тому, як вони приєднують **адресата**.",
+  "formula": [
+    "**tell** + кому (без прийменника): tell **me**, tell **the team**",
+    "**say** + що: say hello · say something **to** someone"
+  ],
+  "note": "Сталі вирази з tell: `tell the truth`, `tell a lie`, `tell a story`, `tell the time`.",
+  "examples": [
+    [
+      "Can you tell me the truth?",
+      "Можеш сказати мені правду?"
+    ],
+    [
+      "She said she was busy.",
+      "Вона сказала, що зайнята."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "She said me that…",
+      "right": "She told me that…",
+      "why": "З адресатом — tell."
+    },
+    {
+      "wrong": "Tell to me",
+      "right": "Tell me",
+      "why": "Після tell адресат без to."
+    }
+  ]
+}

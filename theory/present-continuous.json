@@ -1,0 +1,82 @@
+{
+  "id": "present-continuous",
+  "title": "Present Continuous",
+  "category": "tenses",
+  "topics": [
+    "a1-pres-cont-now",
+    "a2-ten-present-cont"
+  ],
+  "lead": "Дія відбувається **просто зараз**, у момент мовлення, або в цей тимчасовий період.",
+  "formula": [
+    "+ I **am** · he / she / it **is** · we / you / they **are** + дієслово**-ing**",
+    "− I'm not working · she isn't working",
+    "? **Are** you working? · **Is** he working?"
+  ],
+  "note": "Правопис -ing: `make → making`, `sit → sitting`, `lie → lying`.",
+  "cases": [
+    {
+      "title": "Просто зараз",
+      "markers": [
+        "now",
+        "right now",
+        "Look!",
+        "Listen!"
+      ],
+      "examples": [
+        [
+          "Shh! The baby is sleeping.",
+          "Тихо! Дитина спить."
+        ]
+      ]
+    },
+    {
+      "title": "Тимчасово, у цей період",
+      "markers": [
+        "this week",
+        "these days",
+        "at the moment"
+      ],
+      "examples": [
+        [
+          "I'm reading a great book this week.",
+          "Цього тижня я читаю чудову книжку."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Look! It rains.",
+      "right": "Look! It's raining.",
+      "why": "Те, що видно просто зараз, — Continuous."
+    },
+    {
+      "wrong": "I am know the answer.",
+      "right": "I know the answer.",
+      "why": "know, like, want, need, believe — дієслова стану, у Continuous зазвичай не вживаються."
+    }
+  ],
+  "compare": {
+    "title": "Present Continuous чи Present Simple",
+    "items": [
+      {
+        "name": "Present Continuous",
+        "when": "Зараз, тимчасово",
+        "markers": [
+          "now",
+          "today"
+        ],
+        "example": "She's working from home today."
+      },
+      {
+        "name": "Present Simple",
+        "when": "Завжди, регулярно",
+        "markers": [
+          "usually",
+          "on Fridays"
+        ],
+        "example": "She works from home on Fridays."
+      }
+    ]
+  }
+}

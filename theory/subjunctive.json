@@ -1,0 +1,57 @@
+{
+  "id": "subjunctive",
+  "title": "Умовний спосіб: insist that he be",
+  "category": "tenses",
+  "topics": [
+    "c1-ten-subjunctive-insist",
+    "c1-ten-subjunctive-essential",
+    "c2-syn-subjunctive-formulaic",
+    "c2-syn-be-that-as-it-may"
+  ],
+  "lead": "Після слів вимоги й важливості дієслово стоїть у **базовій формі** для всіх осіб: без -s, без should, be замість is.",
+  "formula": [
+    "insist / demand / recommend / require + that + підмет + **базова форма**",
+    "it is essential / vital / important + that + підмет + **базова форма**"
+  ],
+  "cases": [
+    {
+      "title": "Застиглі формули",
+      "examples": [
+        [
+          "Suffice it to say, the launch didn't go as planned.",
+          "Досить сказати, що запуск пішов не за планом."
+        ],
+        [
+          "Be that as it may, the deadline stands.",
+          "Як би там не було, дедлайн не змінюється."
+        ],
+        [
+          "Come what may, we ship on Monday.",
+          "Хай там що, ми випускаємо в понеділок."
+        ]
+      ]
+    }
+  ],
+  "examples": [
+    [
+      "The board insisted that the report be rewritten.",
+      "Рада наполягла, щоб звіт переписали."
+    ],
+    [
+      "It is essential that every applicant have a valid certificate.",
+      "Важливо, щоб кожен кандидат мав чинний сертифікат."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "It is essential that he has a certificate.",
+      "right": "It is essential that he have a certificate.",
+      "why": "Умовний спосіб — базова форма, без -s."
+    },
+    {
+      "wrong": "They insisted that the report is rewritten.",
+      "right": "They insisted that the report be rewritten.",
+      "why": "be замість is."
+    }
+  ]
+}

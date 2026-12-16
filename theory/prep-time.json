@@ -1,0 +1,68 @@
+{
+  "id": "prep-time",
+  "title": "at, on, in з часом",
+  "category": "prepositions",
+  "topics": [
+    "a1-prep-time",
+    "a2-pre-time-on",
+    "a2-pre-time-in",
+    "a2-pre-time-at",
+    "prep-in-on-time"
+  ],
+  "lead": "Від точного до широкого: **at** — точка, **on** — день, **in** — довший період.",
+  "formula": [
+    "**at** + година, момент: at six, at midnight, at the weekend (брит.)",
+    "**on** + день, дата: on Monday, on 5 May, on my birthday",
+    "**in** + місяць, рік, пора року, частина доби: in July, in 2020, in winter, in the morning"
+  ],
+  "cases": [
+    {
+      "title": "on time чи in time",
+      "markers": [
+        "on time — за розкладом",
+        "in time — встигнути, не запізнитися"
+      ],
+      "examples": [
+        [
+          "The build finished on time.",
+          "Збірка завершилась вчасно, за розкладом."
+        ],
+        [
+          "We got there in time to see the start.",
+          "Ми встигли якраз до початку."
+        ]
+      ]
+    }
+  ],
+  "examples": [
+    [
+      "The train leaves at six o'clock.",
+      "Потяг відходить о шостій."
+    ],
+    [
+      "The meeting is on Monday morning.",
+      "Зустріч у понеділок уранці."
+    ],
+    [
+      "My birthday is in July.",
+      "Мій день народження в липні."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "in Monday",
+      "right": "on Monday",
+      "why": "День — on."
+    },
+    {
+      "wrong": "on July",
+      "right": "in July",
+      "why": "Місяць — in."
+    },
+    {
+      "wrong": "at the morning",
+      "right": "in the morning",
+      "why": "Частина доби — in (але at night)."
+    }
+  ]
+}

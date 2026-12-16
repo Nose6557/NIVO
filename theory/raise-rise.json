@@ -1,0 +1,39 @@
+{
+  "id": "raise-rise",
+  "title": "raise чи rise",
+  "category": "vocabulary",
+  "topics": [
+    "voc-raise-rise"
+  ],
+  "lead": "**rise** — підніматися **само**. **raise** — піднімати **щось**.",
+  "formula": [
+    "rise — rose — risen (без додатка)",
+    "raise — raised — raised (+ що піднімають)"
+  ],
+  "examples": [
+    [
+      "Costs rose sharply.",
+      "Витрати різко зросли."
+    ],
+    [
+      "They raised prices.",
+      "Вони підняли ціни."
+    ],
+    [
+      "Raise your hand.",
+      "Підніми руку."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "Prices raised.",
+      "right": "Prices rose.",
+      "why": "Ціни зросли самі — rise."
+    },
+    {
+      "wrong": "They rose the prices.",
+      "right": "They raised the prices.",
+      "why": "Є додаток — raise."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "present-perfect-continuous",
+  "title": "Present Perfect Continuous",
+  "category": "tenses",
+  "topics": [
+    "ten-present-perfect-cont"
+  ],
+  "lead": "Дія почалася в минулому й **триває досі** (або щойно скінчилась), і нас цікавить сам **процес**, його тривалість.",
+  "formula": [
+    "+ have / has + **been** + -ing",
+    "? How long **have** you **been** waiting?"
+  ],
+  "examples": [
+    [
+      "She has been working on this prototype since Monday.",
+      "Вона працює над цим прототипом з понеділка."
+    ],
+    [
+      "I'm tired because I've been running.",
+      "Я втомлений, бо бігав."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "I am waiting for you for an hour.",
+      "right": "I've been waiting for you for an hour.",
+      "why": "Скільки триває дія до цього моменту — Perfect Continuous, а не Present Continuous."
+    }
+  ],
+  "compare": {
+    "title": "Present Perfect чи Perfect Continuous",
+    "items": [
+      {
+        "name": "Present Perfect",
+        "when": "Результат, скільки зроблено",
+        "example": "I've written three emails."
+      },
+      {
+        "name": "Perfect Continuous",
+        "when": "Процес, скільки триває",
+        "example": "I've been writing emails all morning."
+      }
+    ]
+  }
+}

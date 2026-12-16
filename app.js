@@ -27,6 +27,7 @@ let PROBES = new Set();    // id проб у поточній сесії — к�
 let WEAK_IDS = new Set();  // id повторень слабких тем у поточній сесії — мітка «Повторення»
 let idx = 0;
 let session = null;
+let PRACTICE = null;       // картка теорії, якщо зараз вправи з теми, а не звичайна сесія
 let answersLog = [];
 let streak = 0;
 let qStart = 0;
@@ -81,11 +82,19 @@ function mapAuthError(err) {
 }
 
 /* ---------- навігація між екранами ---------- */
-function show(name) {
+/* Спільна шапка видна на розділах (головна, список теорії). Деталі (картка) мають
+   власну компактну панель, гра й онбординг — без шапки. */
+const TOPBAR_SCREENS = new Set(["home", "theory-list"]);
+
+function show(name, { scroll = 0 } = {}) {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
   $("screen-" + name).classList.add("active");
-  window.scrollTo(0, 0);
+  currentScreen = name;
+  $("app-topbar").hidden = !TOPBAR_SCREENS.has(name);
+  $("btn-topbar-back").hidden = name === "home";
+  window.scrollTo(0, scroll);
 }
+let currentScreen = "auth";
 
 /* ---------- завантаження питань ---------- */
 /* Питання, яке не можна пройти, краще пропустити, ніж показати гравцеві.
@@ -177,6 +186,359 @@ async function loadBank() {
 
   if (skipped) console.warn(`Пропущено зламаних питань: ${skipped}. Деталі — у check.html`);
   if (!BANK.length) throw new Error("Банк питань порожній");
+}
+
+/* ---------- теорія ----------
+   Картки з theory/*.json. Одна картка покриває кілька тем банку (поле topics).
+   Теорія не критична: якщо вона не завантажилась, гра працює без неї. */
+let THEORY = [];
+const THEORY_BY_TOPIC = {};   // slug теми -> картка
+const PRACTICE_LEN = 10;
+
+async function loadTheory() {
+  try {
+    const bust = url => url + "?v=" + BANK_VERSION;
+    const index = await (await fetch(bust("theory/index.json"))).json();
+    const cards = await Promise.all((index.cards || []).map(f =>
+      fetch(bust("theory/" + f)).then(r => r.json()).catch(e => {
+        console.error("Картка теорії не завантажилась:", f, e);
+        return null;
+      })));
+    THEORY = cards.filter(c => c && c.id && Array.isArray(c.topics));
+    THEORY.forEach(c => c.topics.forEach(t => { THEORY_BY_TOPIC[t] = c; }));
+  } catch (e) {
+    console.warn("Теорія не завантажилась — граємо без неї", e);
+    THEORY = [];
+  }
+}
+
+const cardQuestions = card => BANK.filter(q => card.topics.includes(q.topic));
+
+function cardLevels(card) {
+  const order = window.Level ? Level.ORDER : ["A1","A2","B1","B2","C1","C2"];
+  const set = new Set(cardQuestions(card).map(q => q.level));
+  return order.filter(l => set.has(l));
+}
+
+const cardIsWeak = (card, weak) =>
+  (weak || []).some(w => isWeak(w) && card.topics.includes(w.item_key));
+
+function track(name, data) {
+  try { if (window.umami) umami.track(name, data); } catch (e) { /* аналітика не має ламати гру */ }
+}
+
+/* Звідки відкрили картку — туди й повертає «Назад».
+   З гри повертаємось до того самого питання: сесія не скидається. */
+let theoryFrom = "home";
+let theoryCard = null;
+
+/* ---------- навігація теорії й системне «назад» ----------
+   Кожен крок у теорії пишемо в історію браузера, тож свайп «назад» на iPhone
+   і кнопка «назад» на Android повертають на крок, а не закривають застосунок.
+   navBase — звідки зайшли в теорію (головна або підсумок): туди веде останній крок. */
+let navBase = "home";
+// Прокрутку відновлюємо самі (список тем), інакше браузер стрибає на стару позицію.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+let navDepth = 0;
+let listScroll = 0;
+
+function navPush(state) {
+  history.pushState({ nivo: state }, "");
+  navDepth++;
+}
+
+/* Виходячи з теорії не через «назад» (почали вправи), прибираємо її кроки з історії,
+   інакше пізніше «назад» відкрив би стару картку. */
+let navUnwinding = false;
+function navReset() {
+  if (!navDepth) return;
+  navUnwinding = true;
+  history.go(-navDepth);
+  navDepth = 0;
+}
+
+// Кнопки «назад» у застосунку роблять те саме, що й системне «назад»
+function navBack(fallback) {
+  if (navDepth > 0) history.back();
+  else fallback();
+}
+
+window.addEventListener("popstate", e => {
+  if (navUnwinding) { navUnwinding = false; return; }
+  navDepth = Math.max(0, navDepth - 1);
+  const st = e.state && e.state.nivo;
+  if (sheetOpen) { closeSheet({ fromHistory: true }); return; }
+  // Поза теорією системне «назад» нічого не робить: так випадково не загубиш сесію.
+  if (currentScreen !== "theory" && currentScreen !== "theory-list") return;
+  if (st && st.screen === "theory-list") { show("theory-list", { scroll: listScroll }); return; }
+  if (st && st.screen === "theory") { renderTheoryScreen(st.id, st.from); return; }
+  if (navBase === "result") show("result");
+  else renderHome().then(() => show("home"));
+});
+
+function openTheory(id, from) {
+  if (!THEORY.some(c => c.id === id)) return;
+  // Із питання — шторка поверх гри, а не окрема сторінка
+  if (from === "play") { openSheet(id); return; }
+  if (from === "list") listScroll = window.scrollY;
+  else navBase = from;
+  navPush({ screen: "theory", id, from });
+  renderTheoryScreen(id, from);
+}
+
+function renderTheoryScreen(id, from) {
+  const card = THEORY.find(c => c.id === id);
+  theoryCard = card;
+  theoryFrom = from;
+  const box = $("th-card");
+  box.innerHTML = "";
+  box.appendChild(NivoUI.createTheoryCard({
+    card,
+    levels: cardLevels(card),
+    eyebrow: "Теорія · " + (CAT_UA[card.category] || card.category)
+  }));
+  $("th-bar-title").textContent = card.title;
+  const label = { list: "До списку тем", result: "До підсумку", home: "На головну" };
+  $("btn-theory-back").setAttribute("aria-label", label[from] || "Назад");
+  const n = Math.min(PRACTICE_LEN, cardQuestions(card).length);
+  $("th-cta").hidden = !n;
+  $("th-practice-note").hidden = !n;
+  $("btn-theory-practice").textContent = "Вправи з теми · " + n;
+  track("theory-open", { card: card.id, from });
+  show("theory");
+  watchTitle();
+}
+
+// Назва в панелі проявляється, коли великий заголовок картки пішов під панель
+let titleObserver = null;
+function watchTitle() {
+  const bar = $("th-appbar");
+  bar.classList.remove("scrolled");
+  if (titleObserver) titleObserver.disconnect();
+  const h = $("th-card").querySelector(".th-title");
+  if (!h || !("IntersectionObserver" in window)) return;
+  titleObserver = new IntersectionObserver(([en]) => {
+    bar.classList.toggle("scrolled", !en.isIntersecting && en.boundingClientRect.top < 60);
+  }, { rootMargin: "-56px 0px 0px 0px" });
+  titleObserver.observe(h);
+}
+
+async function goHomeFromTheory() {
+  await renderHome();
+  show("home");
+}
+
+/* ---------- шторка теорії поверх питання ---------- */
+let sheetOpen = false;
+let sheetReturnFocus = null;
+
+function openSheet(id) {
+  const card = THEORY.find(c => c.id === id);
+  sheetReturnFocus = document.activeElement;
+  $("th-sheet-title").textContent = card.title;
+  const body = $("th-sheet-body");
+  body.innerHTML = "";
+  body.appendChild(NivoUI.createTheoryCard({
+    card,
+    levels: cardLevels(card),
+    eyebrow: "Теорія · " + (CAT_UA[card.category] || card.category)
+  }));
+  body.scrollTop = 0;
+  $("th-sheet-panel").style.transform = "";
+  $("th-sheet").hidden = false;
+  document.body.classList.add("sheet-open");
+  sheetOpen = true;
+  navPush({ screen: "sheet" });
+  track("theory-open", { card: card.id, from: "play" });
+  $("th-sheet-close").focus({ preventScroll: true });
+}
+
+function closeSheet({ fromHistory = false } = {}) {
+  if (!sheetOpen) return;
+  if (!fromHistory) { history.back(); return; }   // закриє popstate
+  sheetOpen = false;
+  $("th-sheet").hidden = true;
+  document.body.classList.remove("sheet-open");
+  if (sheetReturnFocus && sheetReturnFocus.focus) sheetReturnFocus.focus({ preventScroll: true });
+}
+
+// Свайп униз за «ручку» шторки: далі 120 px або різкий рух — закрити, інакше повернути
+(function sheetDrag() {
+  const head = $("th-sheet-head"), panel = $("th-sheet-panel");
+  let y0 = null, t0 = 0, dy = 0;
+  head.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    y0 = e.clientY; t0 = performance.now(); dy = 0;
+    panel.classList.add("dragging");
+    head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener("pointermove", e => {
+    if (y0 === null) return;
+    dy = Math.max(0, e.clientY - y0);
+    panel.style.transform = `translateY(${dy}px)`;
+  });
+  const end = () => {
+    if (y0 === null) return;
+    const fast = dy / Math.max(1, performance.now() - t0) > 0.6;
+    panel.classList.remove("dragging");
+    y0 = null;
+    if (dy > 120 || (fast && dy > 30)) {
+      panel.style.transform = "translateY(100%)";
+      setTimeout(() => closeSheet(), 180);
+    } else {
+      panel.style.transform = "";
+    }
+  };
+  head.addEventListener("pointerup", end);
+  head.addEventListener("pointercancel", end);
+})();
+
+/* Фільтр списку теорії: null — усі рівні, "weak" — теми з помилками (з усіх рівнів),
+   інакше рівень. undefined — ще не обирали: тоді відкриваємо на рівні користувача. */
+let theoryFilter;
+
+async function openTheoryList() {
+  theoryFilter = undefined;   // з головної список щоразу відкривається на твоєму рівні
+  navBase = "home";
+  const stats = await Store.getStats();
+  renderTheoryList(stats.weak);
+  navPush({ screen: "theory-list" });
+  show("theory-list");
+}
+
+function renderTheoryList(weak) {
+  const lv = window.Level ? Level.current().level : null;
+  if (theoryFilter === undefined) theoryFilter = lv || null;
+  const weakCount = THEORY.filter(c => cardIsWeak(c, weak)).length;
+  if (theoryFilter === "weak" && !weakCount) theoryFilter = lv || null;   // усе вже закрито
+  const onlyWeak = theoryFilter === "weak";
+  const mine = onlyWeak ? null : theoryFilter;
+
+  // «Повторити» — окремо від рівнів: теми з помилками бувають з будь-якого рівня.
+  const wb = $("th-weak");
+  wb.hidden = !weakCount;
+  wb.textContent = "Повторити · " + weakCount;
+  wb.setAttribute("aria-pressed", String(onlyWeak));
+  wb.onclick = () => { theoryFilter = onlyWeak ? (lv || null) : "weak"; renderTheoryList(weak); track("theory-filter", { level: "weak" }); };
+
+  // Кнопки рівнів: «Усі» і лише ті рівні, для яких є хоч одна картка.
+  const seg = $("th-levels");
+  seg.innerHTML = "";
+  const withCards = new Set(THEORY.flatMap(cardLevels));
+  [null, ...Level.ORDER.filter(l => withCards.has(l))].forEach(l => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = l === null ? "Усі" : l;
+    if (l) b.dataset.level = l;
+    if (l && l === lv) b.classList.add("mine");
+    b.title = l === lv ? "Твій рівень" : "";
+    b.setAttribute("aria-pressed", String(!onlyWeak && l === mine));
+    b.onclick = () => { theoryFilter = l; renderTheoryList(weak); track("theory-filter", { level: l || "all" }); };
+    seg.appendChild(b);
+  });
+
+  const box = $("th-list");
+  box.innerHTML = "";
+  // Категорії — у тому порядку, що й у banks/index.json
+  Object.keys(CAT_UA).forEach(cat => {
+    const cards = THEORY
+      .filter(c => c.category === cat)
+      .map(c => ({ c, levels: cardLevels(c), weak: cardIsWeak(c, weak) }))
+      .filter(x => x.levels.length && (!mine || x.levels.includes(mine)) && (!onlyWeak || x.weak))
+      .sort((a, b) => (b.weak - a.weak) ||
+        (Level.ORDER.indexOf(a.levels[0]) - Level.ORDER.indexOf(b.levels[0])));
+    if (!cards.length) return;
+    const g = document.createElement("section");
+    g.className = "th-group";
+    const h = document.createElement("h2");
+    h.textContent = CAT_UA[cat];
+    g.appendChild(h);
+    cards.forEach(({ c, levels, weak: wk }) => {
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "th-row";
+      const t = document.createElement("span");
+      t.className = "t";
+      t.textContent = c.title;
+      row.appendChild(t);
+      if (wk && !onlyWeak) {   // у фільтрі «Повторити» мітка на кожному рядку зайва
+        const w = document.createElement("span");
+        w.className = "wk";
+        w.textContent = "повторити";
+        row.appendChild(w);
+      }
+      const lvBox = document.createElement("span");
+      lvBox.className = "lv";
+      levels.forEach(l => {
+        const b = document.createElement("span");
+        b.dataset.level = l;
+        b.textContent = l;
+        lvBox.appendChild(b);
+      });
+      row.appendChild(lvBox);
+      row.onclick = () => openTheory(c.id, "list");
+      g.appendChild(row);
+    });
+    box.appendChild(g);
+  });
+  if (!box.children.length) box.innerHTML = '<p class="note dim">Для цього рівня теорії поки немає.</p>';
+
+}
+
+/* Блок на головній: картки слабких тем, а якщо їх немає — кілька тем свого рівня. */
+function renderHomeTheory(weak) {
+  const block = $("th-home");
+  block.hidden = !THEORY.length;
+  if (!THEORY.length) return;
+  const lv = window.Level ? Level.current().level : null;
+  let picks = THEORY.filter(c => cardIsWeak(c, weak));
+  let note;
+  if (picks.length) {
+    note = "Тут у тебе найбільше помилок — варто перечитати правило й потренуватися:";
+  } else {
+    picks = lv ? THEORY.filter(c => cardLevels(c).includes(lv)) : THEORY;
+    picks = shuffle(picks);
+    note = "Коротко про правило з прикладами, а потім вправи саме з цієї теми.";
+  }
+  $("th-home-note").textContent = note;
+  const chips = $("th-home-chips");
+  chips.innerHTML = "";
+  picks.slice(0, 4).forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "th-chip" + (cardIsWeak(c, weak) ? " weak" : "");
+    b.textContent = c.title;
+    b.onclick = () => openTheory(c.id, "home");
+    chips.appendChild(b);
+  });
+}
+
+/* Вправи з теми: до 10 питань з тем картки, ближчі до рівня — першими.
+   Відповіді не йдуть у рівень (Store.savePractice не пише в answers),
+   але помилки оновлюють слабкі місця. */
+function startTopicSession(card) {
+  const lv = window.Level ? Level.current().level : null;
+  const dist = q => lv ? Math.abs(Level.ORDER.indexOf(q.level) - Level.ORDER.indexOf(lv)) : 0;
+  const pool = shuffle(cardQuestions(card)).sort((a, b) => dist(a) - dist(b));
+  if (!pool.length) return;
+  navReset();
+  PRACTICE = card;
+  PROBES = new Set();
+  WEAK_IDS = new Set();
+  queue = shuffle(pool.slice(0, PRACTICE_LEN));
+  idx = 0;
+  streak = Store.getStreak().current;
+  answersLog = [];
+  UA_PREF = null;
+  session = {
+    started_at: new Date().toISOString(),
+    total: queue.length,
+    correct: 0,
+    bestStreak: streak
+  };
+  track("theory-practice", { card: card.id });
+  show("play");
+  renderQuestion();
 }
 
 /* ---------- вибір питань ---------- */
@@ -300,6 +662,7 @@ async function startSession(weakOnly) {
     alert("Поки замало даних про слабкі місця — зіграй кілька звичайних сесій.");
     return;
   }
+  PRACTICE = null;
   queue = q;
   idx = 0;
   streak = Store.getStreak().current;   // серія тягнеться між сесіями
@@ -347,7 +710,7 @@ function renderQuestion() {
   qCard.update({
     category: CAT_UA[q.category] || q.category,
     prompt: q.prompt,
-    badge: PROBES.has(q.id) ? "Перевірка рівня" : "",
+    badge: PRACTICE ? "Вправи з теми" : PROBES.has(q.id) ? "Перевірка рівня" : "",
     review: WEAK_IDS.has(q.id)
   });
   feedback.hidden = true;
@@ -445,7 +808,10 @@ function grade(q, correct) {
     answer: q.answer,
     explain: q.explain,
     ua: q.ua,
-    uaOpen: (UA_PREF === null) ? UA_OPEN.has(q.level) : UA_PREF
+    uaOpen: (UA_PREF === null) ? UA_OPEN.has(q.level) : UA_PREF,
+    theory: THEORY_BY_TOPIC[q.topic]
+      ? { label: THEORY_BY_TOPIC[q.topic].title, onOpen: () => openTheory(THEORY_BY_TOPIC[q.topic].id, "play") }
+      : null
   });
   feedback.hidden = false;
   btnNext.hidden = false;
@@ -459,7 +825,8 @@ async function finish() {
   const btn = btnNext;
   setBtnLoading(btn, true);
   try {
-    await Store.saveSession(session, answersLog);
+    if (PRACTICE) await Store.savePractice(answersLog);
+    else await Store.saveSession(session, answersLog);
   } finally {
     setBtnLoading(btn, false);
   }
@@ -468,7 +835,11 @@ async function finish() {
   $("res-score").textContent = session.correct + " / " + session.total;
   const pct = Math.round(session.correct / session.total * 100);
   let line;
-  if (pct >= 90) line = "Рівень тримається впевнено. Час підвищувати складність.";
+  if (PRACTICE) {
+    if (pct >= 80) line = "Правило працює. Тема повертатиметься у звичайних сесіях — там і перевіриться.";
+    else if (pct >= 50) line = "Частина правила вже є. Перечитай типові помилки й спробуй ще раз.";
+    else line = "Поки складно — це нормально. Повернись до прикладів і спробуй ще раз.";
+  } else if (pct >= 90) line = "Рівень тримається впевнено. Час підвищувати складність.";
   else if (pct >= 70) line = "Міцний B1+ результат. Кілька категорій ще просідають.";
   else if (pct >= 50) line = "Основа є, але половина правил ще не стала автоматичною.";
   else line = "Багато нового — це нормально. Пояснення важливіші за рахунок.";
@@ -486,6 +857,31 @@ async function finish() {
   Object.entries(byCat).forEach(([cat, d]) => {
     box.appendChild(NivoUI.createResultRow({ label: CAT_UA[cat] || cat, value: `${d.ok}/${d.n}` }));
   });
+  // У вправах з теми розбивка за категоріями — одна категорія, її ховаємо.
+  box.style.display = PRACTICE ? "none" : "";
+  $("res-eyebrow").textContent = PRACTICE ? "Вправи з теми" : "Сесію завершено";
+
+  // Теорія до тем, у яких сьогодні були помилки
+  const resTh = $("res-theory");
+  resTh.innerHTML = "";
+  const missed = [...new Set(answersLog.filter(a => !a.is_correct).map(a => THEORY_BY_TOPIC[a.item_key]).filter(Boolean))];
+  const toShow = PRACTICE ? [PRACTICE] : missed.slice(0, 3);
+  if (toShow.length) {
+    const p = document.createElement("p");
+    p.className = "note dim";
+    p.textContent = PRACTICE ? "Ще раз переглянути правило:" : "Теорія до тем, де були помилки:";
+    resTh.appendChild(p);
+    toShow.forEach(c => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "th-chip";
+      b.textContent = c.title;
+      b.onclick = () => openTheory(c.id, "result");
+      resTh.appendChild(b);
+    });
+  }
+  resTh.hidden = !toShow.length;
+  $("btn-again").textContent = PRACTICE ? "Ще раз ці вправи" : "Ще одна сесія";
 
   show("result");
 }
@@ -542,6 +938,7 @@ async function renderHome() {
 
   LAST_WEAK = stats.weak || [];
   LAST_ANSWERS = stats.answers || [];
+  renderHomeTheory(LAST_WEAK);
   renderLevelBadge(LAST_ANSWERS);
   renderLevelMenu();
 }
@@ -960,13 +1357,25 @@ btnNext.onclick = goNext;
 async function quitSession() {
   if (answersLog.length) {
     session.total = answersLog.length;
-    await Store.saveSession(session, answersLog);
+    if (PRACTICE) await Store.savePractice(answersLog);
+    else await Store.saveSession(session, answersLog);
   }
   await renderHome();
   show("home");
 }
 
-$("btn-again").onclick = () => startSession(false);
+$("btn-again").onclick = () => PRACTICE ? startTopicSession(PRACTICE) : startSession(false);
+
+$("btn-theory").onclick = openTheoryList;
+$("btn-topbar-back").onclick = () => navBack(goHomeFromTheory);
+$("btn-theory-back").onclick = () => navBack(() => theoryFrom === "list" ? show("theory-list", { scroll: listScroll })
+  : theoryFrom === "result" ? show("result") : goHomeFromTheory());
+$("th-sheet-close").onclick = () => closeSheet();
+$("th-sheet-back").onclick = () => closeSheet();
+$("th-sheet-backdrop").onclick = () => closeSheet();
+document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetOpen) closeSheet(); });
+$("btn-theory-practice").onclick = () => theoryCard && startTopicSession(theoryCard);
+
 $("btn-home").onclick = async () => { await renderHome(); show("home"); };
 
 function closeExportModal() {
@@ -1014,6 +1423,7 @@ Store.onPasswordRecovery(() => {
 (async function () {
   try {
     await loadBank();
+    await loadTheory();
   } catch (e) {
     console.error(e);
     document.body.innerHTML =

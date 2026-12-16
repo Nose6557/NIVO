@@ -1,0 +1,37 @@
+{
+  "id": "short-answers",
+  "title": "Короткі відповіді",
+  "category": "syntax",
+  "topics": [
+    "a2-syn-short-answers"
+  ],
+  "lead": "На питання «так / ні» англійці рідко кажуть просто Yes чи No. Відповідь повторює **допоміжне дієслово** з питання.",
+  "formula": [
+    "Do you …? → Yes, I **do**. / No, I **don't**.",
+    "Is she …? → Yes, she **is**. / No, she **isn't**.",
+    "Have you …? → Yes, I **have**. / No, I **haven't**.",
+    "Can you …? → Yes, I **can**. / No, I **can't**."
+  ],
+  "examples": [
+    [
+      "— Do you like tea? — Yes, I do.",
+      "— Ти любиш чай? — Так."
+    ],
+    [
+      "— Did they call? — No, they didn't.",
+      "— Вони дзвонили? — Ні."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "— Do you like tea? — Yes, I like.",
+      "right": "— Yes, I do.",
+      "why": "Повторюємо допоміжне, а не смислове дієслово."
+    },
+    {
+      "wrong": "— Is it ready? — Yes, it's.",
+      "right": "— Yes, it is.",
+      "why": "У стверджувальній короткій відповіді не скорочують."
+    }
+  ]
+}

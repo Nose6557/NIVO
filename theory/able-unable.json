@@ -1,0 +1,40 @@
+{
+  "id": "able-unable",
+  "title": "unable, enable",
+  "category": "vocabulary",
+  "topics": [
+    "voc-enable-unable"
+  ],
+  "lead": "Схожі на слух, але різні частини мови.",
+  "cases": [
+    {
+      "title": "be unable to — не змогти",
+      "examples": [
+        [
+          "We were unable to find a hotel.",
+          "Ми не змогли знайти готель."
+        ]
+      ]
+    },
+    {
+      "title": "enable — дієслово: увімкнути, дати змогу",
+      "examples": [
+        [
+          "Enable notifications in the settings.",
+          "Увімкни сповіщення в налаштуваннях."
+        ],
+        [
+          "The update enables users to export data.",
+          "Оновлення дає змогу експортувати дані."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "We were enable to find…",
+      "right": "We were unable to find…",
+      "why": "Після be — прикметник unable."
+    }
+  ]
+}

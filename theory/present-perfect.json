@@ -1,0 +1,132 @@
+{
+  "id": "present-perfect",
+  "title": "Present Perfect",
+  "category": "tenses",
+  "topics": [
+    "a2-ten-present-perfect-ever",
+    "a2-ten-present-perfect-yet",
+    "a2-ten-present-perfect-howlong",
+    "ten-present-perfect",
+    "ten-for-since"
+  ],
+  "lead": "Дія вже сталася, але важлива **зараз**: як досвід, як результат або як період, що досі триває. Коли саме — не називаємо.",
+  "formula": [
+    "+ I / you / we / they **have** + V3",
+    "+ he / she / it **has** + V3",
+    "− **haven't / hasn't** + V3",
+    "? **Have / Has** + підмет + V3?"
+  ],
+  "note": "V3 — третя форма: `worked`, `finished`; неправильні треба знати: `seen`, `gone`, `done`, `written`. Скорочено: `I've`, `she's`.",
+  "cases": [
+    {
+      "title": "Досвід за життя",
+      "markers": [
+        "ever",
+        "never",
+        "before",
+        "twice"
+      ],
+      "examples": [
+        [
+          "I've been to Kraków twice.",
+          "Я двічі був у Кракові."
+        ],
+        [
+          "Have you ever tried surfing?",
+          "Ти колись пробував серфінг?"
+        ]
+      ]
+    },
+    {
+      "title": "Результат видно зараз",
+      "markers": [
+        "just",
+        "already",
+        "yet"
+      ],
+      "examples": [
+        [
+          "She's lost her keys.",
+          "Вона загубила ключі — і досі їх немає."
+        ],
+        [
+          "They haven't replied yet.",
+          "Вони ще не відповіли."
+        ]
+      ]
+    },
+    {
+      "title": "Почалося раніше й триває досі",
+      "markers": [
+        "for",
+        "since",
+        "how long"
+      ],
+      "examples": [
+        [
+          "We've lived here since 2022.",
+          "Ми живемо тут з 2022 року."
+        ],
+        [
+          "How long have you worked here?",
+          "Скільки ти тут працюєш?"
+        ]
+      ]
+    },
+    {
+      "title": "for — скільки, since — з якого моменту",
+      "examples": [
+        [
+          "for three years · for a week · for ages",
+          "три роки · тиждень · цілу вічність"
+        ],
+        [
+          "She's been a vegetarian since she was sixteen.",
+          "Вона вегетаріанка відтоді, як їй було шістнадцять."
+        ]
+      ]
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "I live here for five years.",
+      "right": "I've lived here for five years.",
+      "why": "Українською «живу п'ять років» — теперішній час. Англійською період, що досі триває, з `for` / `since` вимагає Present Perfect."
+    },
+    {
+      "wrong": "I've seen him yesterday.",
+      "right": "I saw him yesterday.",
+      "why": "Названо конкретний момент у минулому — тільки Past Simple."
+    }
+  ],
+  "compare": {
+    "title": "Сусідня тема: Past Simple",
+    "items": [
+      {
+        "name": "Present Perfect",
+        "when": "Коли — не важливо або період ще не скінчився",
+        "markers": [
+          "ever",
+          "just",
+          "yet",
+          "for",
+          "since",
+          "this week"
+        ],
+        "example": "I've finished the report."
+      },
+      {
+        "name": "Past Simple",
+        "when": "Є конкретний момент у минулому",
+        "markers": [
+          "yesterday",
+          "last year",
+          "in 2020",
+          "ago"
+        ],
+        "example": "I finished it an hour ago."
+      }
+    ],
+    "note": "Пастка: питання з `When` завжди в Past Simple — `When did you arrive?`"
+  }
+}

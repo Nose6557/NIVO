@@ -1,0 +1,36 @@
+{
+  "id": "adverbs-ly",
+  "title": "Прислівник чи прикметник: quick — quickly",
+  "category": "word order",
+  "topics": [
+    "a2-adv-manner-ly",
+    "wf-adverb-adjective"
+  ],
+  "lead": "Прикметник описує **іменник** (який?), прислівник — **дію** (як?). Прислівник зазвичай має **-ly**.",
+  "formula": [
+    "quick → quick**ly** · careful → careful**ly** · partial → partial**ly**",
+    "неправильні: good → **well** · fast → **fast** · hard → **hard**"
+  ],
+  "examples": [
+    [
+      "He speaks English very well.",
+      "Він дуже добре говорить англійською."
+    ],
+    [
+      "This screen partially matches the design.",
+      "Цей екран частково відповідає дизайну."
+    ]
+  ],
+  "mistakes": [
+    {
+      "wrong": "He speaks very good.",
+      "right": "He speaks very well.",
+      "why": "Дія — прислівник well."
+    },
+    {
+      "wrong": "It works perfect.",
+      "right": "It works perfectly.",
+      "why": "Як працює? — perfectly."
+    }
+  ]
+}
