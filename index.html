@@ -64,6 +64,7 @@
             <p class="note dim level-est" id="level-est"></p>
             <button class="btn ghost" id="btn-remind-menu" type="button">Нагадування</button>
             <div class="menu-foot">
+              <button class="btn ghost" id="btn-domain-menu" type="button">Сфера англійської</button>
               <button class="btn ghost" id="btn-install-menu" type="button" hidden>Встановити застосунок</button>
               <button class="btn ghost" id="btn-retest">Пройти тест рівня</button>
               <button class="link-btn" id="btn-signout" type="button">Вийти</button>
@@ -182,6 +183,12 @@
           <button class="btn primary big" id="btn-start">Почати сесію</button>
           <button class="btn ghost" id="btn-weak">Тренувати слабкі місця</button>
         </div>
+        <!-- Сфера англійської: обрана сфера й посилання на шторку. Заповнює app.js -->
+        <p class="domain-chip" id="domain-chip" hidden>
+          <button class="link-btn" id="btn-domain-chip" type="button" aria-label="Змінити сферу англійської">
+            Сфера: <b id="domain-chip-name">Загальна</b> · змінити
+          </button>
+        </p>
         <!-- Денна ціль: прогрес за сьогодні й дні поспіль. Заповнює app.js -->
         <div class="goal" id="goal" hidden>
           <svg class="goal-ring" viewBox="0 0 40 40" aria-hidden="true">
@@ -232,6 +239,17 @@
       </div>
       <div class="th-chips" id="th-home-chips"></div>
       <button class="btn ghost" id="btn-theory">Усі теми</button>
+    </div>
+
+    <!-- Твій прогрес: точність за рівнями A1–C2 і шлях до наступного. Заповнює app.js -->
+    <div class="temper lvl-progress" id="lvl-progress" role="region" aria-labelledby="lvl-progress-title" hidden>
+      <div class="temper-head">
+        <h2 id="lvl-progress-title">Твій прогрес</h2>
+        <p class="note dim">Точність за рівнями питань — у звичайних сесіях.</p>
+      </div>
+      <div id="lvl-progress-bars" class="temper-bars" role="list"></div>
+      <p class="lvl-path" id="lvl-path"></p>
+      <p class="note dim lvl-window" id="lvl-window"></p>
     </div>
 
     <div class="temper">
@@ -425,6 +443,34 @@
     </div>
     <div class="sheet-foot">
       <button class="btn primary" id="install-sheet-ok" type="button">Зрозуміло</button>
+    </div>
+  </div>
+</div>
+
+<!-- Шторка сфери англійської: обирається з меню аватара або з рядка «Сфера» на головній -->
+<div class="sheet habit-sheet" id="domain-sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="domain-sheet-title">
+    <div class="sheet-head">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <button class="icon-btn" type="button" data-close aria-label="Закрити">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <h2 class="habit-title" id="domain-sheet-title">Сфера англійської</h2>
+      <p class="note dim">Граматика та сама, змінюються приклади й лексика.</p>
+      <div class="domain-opts" id="domain-opts" role="radiogroup" aria-labelledby="domain-sheet-title">
+        <button type="button" role="radio" data-domain="general" aria-checked="false"><b>Загальна</b><span>усі приклади впереміш</span></button>
+        <button type="button" role="radio" data-domain="it" aria-checked="false"><b>IT</b><span>код, релізи, команда</span></button>
+        <button type="button" role="radio" data-domain="business" aria-checked="false"><b>Робота і бізнес</b><span>зустрічі, листи, клієнти</span></button>
+        <button type="button" role="radio" data-domain="travel" aria-checked="false"><b>Подорожі</b><span>дорога, готелі, нові місця</span></button>
+        <button type="button" role="radio" data-domain="daily" aria-checked="false"><b>Побут</b><span>дім, покупки, люди поруч</span></button>
+      </div>
+      <p class="note dim domain-note">Понад половину звичайної сесії — приклади з цієї сфери, якщо їх вистачає на твоєму рівні. На рівень це не впливає.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary" type="button" data-close>Готово</button>
     </div>
   </div>
 </div>

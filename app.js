@@ -131,6 +131,10 @@ async function loadBank() {
   Object.entries(index.categories || {}).forEach(([slug, c]) => {
     CAT_UA[slug] = c.label || slug;
   });
+  // Назви сфер — звідти ж (розділ «сфера англійської»)
+  Object.entries(index.domains || {}).forEach(([slug, d]) => {
+    if (d && d.label) DOMAIN_UA[slug] = d.label;
+  });
 
   const loaded = await Promise.all(
     (index.packs || []).map(meta =>
@@ -753,9 +757,13 @@ function buildQueue(weak) {
   const review = pickWeak(weak, PROBES);
   WEAK_IDS = new Set(review.map(q => q.id));
 
-  const rest = top(
+  // Сфера (розділ «сфера англійської») лише перерозподіляє ці місця всередині
+  // пулу рівня; проби й повторення вже обрано, їх вона не чіпає.
+  const rest = domainRest(
     levelPool().filter(q => !PROBES.has(q.id) && !WEAK_IDS.has(q.id)),
-    SESSION_LEN - probes.length - review.length
+    SESSION_LEN - probes.length - review.length,
+    [...probes, ...review],
+    top
   );
   // Проби й повторення розкидаємо по сесії, а не ставимо блоком на початку.
   [...probes, ...review].forEach(q => rest.splice(Math.floor(Math.random() * (rest.length + 1)), 0, q));
@@ -1487,6 +1495,8 @@ async function renderHome() {
   renderHomeTheory(LAST_WEAK);
   renderLevelBadge(LAST_ANSWERS);
   renderLevelMenu();
+  renderLevelProgress(LAST_ANSWERS);
+  renderDomainChip();
   renderGoal(LAST_ANSWERS);
   renderInstall(stats.sessions.length);
 }
@@ -1857,6 +1867,7 @@ function renderLevelMenu() {
       estEl.innerHTML = `Оцінка додатка: <b>${st.estimate}</b> — ${rel}.`;
     }
   }
+  renderMenuPath();   // шлях до наступного рівня (розділ «твій прогрес»)
 }
 
 $("btn-signout").onclick = async () => {
@@ -1962,6 +1973,218 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !$("export-modal").hidden) closeExportModal();
 });
 
+/* ---------- твій прогрес: точність за рівнями й шлях до наступного ----------
+   Точність — лише за відповідями звичайних сесій на питання, що годують рівень
+   (LEVEL_BY_ID: без паків "scored": false; вправи з теми в answers не пишуться).
+   Шлях до наступного рівня — Level.promotionPath: та сама арифметика, що
+   й у Level.compute (вікна, пороги, підтвердження). Викликати після compute. */
+const PROGRESS_MIN = 5;   // менше відповідей на рівні — відсоток ще нічого не каже
+
+function plural(n, one, few, many) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+}
+
+function accuracyByLevel(answers) {
+  const by = {};
+  Level.ORDER.forEach(lv => { by[lv] = { n: 0, ok: 0 }; });
+  (answers || []).forEach(a => {
+    const lv = a && LEVEL_BY_ID[a.question_id];
+    if (!lv || !by[lv]) return;
+    by[lv].n++;
+    if (a.is_correct) by[lv].ok++;
+  });
+  return by;
+}
+
+/* Рядок про шлях до наступного рівня. short — для меню аватара: лише скільки
+   відповідей, без проміжного результату перевірки (в авто його не світимо). */
+function pathText(pp, { short = false } = {}) {
+  if (!pp) return "";
+  const cur = Level.current();
+  if (pp.status === "top") {
+    return short ? "" : `${pp.est} — найвищий рівень у NIVO. Далі — тримати точність.`;
+  }
+  if (pp.status === "pending") return short ? "" : "Перевірка рівня — після наступної сесії.";
+  if (pp.status === "falling") {
+    // В авто зниження не анонсуємо (див. LEVEL-SPEC «Що бачить користувач»)
+    if (short || !cur.locked) return short ? "" : `Шлях до ${pp.next} покажемо після наступної перевірки рівня.`;
+    return `Оцінка ${pp.est}: у поточній перевірці замало правильних — до ${pp.next} поки не рахуємо.`;
+  }
+
+  const n = pp.minAnswers;
+  const unit = pp.probing ? plural(n, "проба", "проби", "проб") : plural(n, "відповідь", "відповіді", "відповідей");
+  const sessions = pp.probing ? ` (≈ ${Math.ceil(n / Level.CFG.PROBES)} ${plural(Math.ceil(n / Level.CFG.PROBES), "сесія", "сесії", "сесій")})` : "";
+  const who = cur.locked ? `Оцінка додатка: до ${pp.next}` : `До ${pp.next}`;
+  const head = `${who} — ≈ ${n} ${unit} рівня ${pp.est}${sessions}`;
+  if (short) return head + ".";
+
+  const upPct = Math.round(Level.CFG.UP * 100), fastPct = Math.round(Level.CFG.FAST_UP * 100);
+  const two = `дві перевірки поспіль по ${pp.size} відповідей з точністю від ${upPct}%`;
+  let text;
+  if (pp.canUp && pp.upDone + 1 >= pp.upNeed) {
+    text = `${head}: у цій перевірці треба ${pp.needUp} правильних із ${pp.size} (від ${upPct}%).`;
+  } else if (pp.canFast) {
+    text = `${head}: у цій перевірці треба ${pp.needFast} правильних із ${pp.size} (від ${fastPct}%)` +
+           (pp.canUp ? ` — або ${two}.` : ".");
+  } else if (pp.canUp) {
+    text = `${head}: ${two}.`;
+  } else {
+    text = `${head}. Поточна перевірка вже не зарахується (треба було б ${pp.needUp} правильних із ${pp.size}); ` +
+           `далі — перевірка від ${fastPct}% або ${two}.`;
+  }
+  if (cur.locked) text = "Рівень обрано вручну — сам він не зміниться. " + text;
+  return text;
+}
+
+function renderLevelProgress(answers) {
+  const box = $("lvl-progress");
+  if (!box || !window.Level) return;
+  const cur = Level.current();
+  const by = accuracyByLevel(answers);
+  const any = Level.ORDER.some(lv => by[lv].n > 0);
+  box.hidden = !cur.level && !any;
+  if (box.hidden) return;
+
+  const bars = $("lvl-progress-bars");
+  bars.innerHTML = "";
+  Level.ORDER.forEach(lv => {
+    const d = by[lv];
+    const enough = d.n >= PROGRESS_MIN;
+    const acc = d.n ? d.ok / d.n : null;
+    const isCur = lv === cur.level;
+    const isEst = cur.locked && lv === cur.est && cur.est !== cur.level;
+    const tag = isCur ? (cur.locked ? "обраний" : "твій рівень") : isEst ? "оцінка" : "";
+    const row = NivoUI.createCategoryBar({
+      name: lv,
+      accuracy: acc,
+      value: d.n ? `${Math.round(acc * 100)}%` : "—"
+    });
+    row.classList.add("lvl-bar");
+    row.dataset.level = lv;
+    row.classList.toggle("cur", isCur);
+    row.classList.toggle("few", d.n > 0 && !enough);
+    const name = row.querySelector(".tbar-name");
+    name.textContent = "";
+    const b = document.createElement("b");
+    b.textContent = lv;
+    name.append(b, " " + (d.n ? `${d.n} ${plural(d.n, "відповідь", "відповіді", "відповідей")}` : "ще немає"));
+    if (tag) {
+      const t = document.createElement("span");
+      t.className = "lvl-tag";
+      t.textContent = tag;
+      name.append(t);
+    }
+    // Для читачів екрана — одне речення замість трьох шматків
+    row.setAttribute("role", "listitem");
+    row.setAttribute("aria-label", `${lv}: ` +
+      (d.n ? `точність ${Math.round(acc * 100)}%, ${d.n} ${plural(d.n, "відповідь", "відповіді", "відповідей")}` : "відповідей ще немає") +
+      (d.n && !enough ? ", замало даних" : "") + (tag ? `, ${tag}` : ""));
+    [...row.children].forEach(c => c.setAttribute("aria-hidden", "true"));
+    bars.appendChild(row);
+  });
+
+  const pp = cur.level ? Level.promotionPath(answers, LEVEL_BY_ID) : null;
+  $("lvl-path").textContent = pathText(pp);
+  const win = $("lvl-window");
+  if (pp && pp.status === "path" && pp.fresh >= PROGRESS_MIN) {
+    win.textContent = `Поточна перевірка: ${pp.fresh} з ${pp.size} відповідей, правильних ${pp.freshOk}.`;
+  } else if (pp && pp.status === "path") {
+    win.textContent = `Поточна перевірка: ${pp.fresh} з ${pp.size} відповідей — точність покажемо від ${PROGRESS_MIN}.`;
+  } else win.textContent = "";
+}
+
+/* Той самий шлях коротко — у меню аватара, другим рядком у #level-est
+   (renderLevelMenu щоразу перезаписує його вміст, тож дублів не буває) */
+function renderMenuPath() {
+  const el = $("level-est");
+  if (!el || !window.Level || !Level.current().level) return;
+  const text = pathText(Level.promotionPath(LAST_ANSWERS, LEVEL_BY_ID), { short: true });
+  if (!text) return;
+  const span = document.createElement("span");
+  span.className = "level-path";
+  span.textContent = text;
+  el.append(span);
+}
+
+/* ---------- сфера англійської ----------
+   Вибір у меню аватара (шторка .habit-sheet — той самий патерн, що й денна ціль).
+   Сфера лише перерозподіляє місця звичайної сесії всередині пулу рівня:
+   щонайменше DOMAIN_MIN з SESSION_LEN — зі сфери, решта — з general. Проби
+   й «Повторення» обираються раніше й не змінюються. На скоринг не впливає:
+   LEVEL_BY_ID будується з паків і "scored", сфери там немає. */
+const DOMAIN_MIN = 8;
+const DOMAIN_UA = {   // підміняється назвами з banks/index.json у loadBank
+  general: "Загальна", it: "IT", business: "Робота і бізнес", travel: "Подорожі", daily: "Побут"
+};
+
+/* pool — пул рівня без проб і повторень; n — скільки місць лишилось;
+   fixed — уже обрані проби й повторення (їхні питання сфери теж рахуються). */
+function domainRest(pool, n, fixed, top) {
+  const d = Store.getDomain();
+  if (d === "general" || n <= 0) return top(pool, n);
+  const have = fixed.filter(q => q.domain === d).length;
+  const taken = new Set();
+  const take = list => { list.forEach(q => taken.add(q.id)); return list; };
+  // Питань сфери на рівні буває лише кілька десятків, тож спершу ті, яких не було
+  // у двох останніх сесіях, і лише потім — нещодавні (як у pickWeak).
+  const want = Math.min(n, Math.max(0, DOMAIN_MIN - have));
+  const recent = Store.getRecentQids();
+  const fresh = take(top(pool.filter(q => q.domain === d && !recent.has(q.id)), want));
+  const mine = [...fresh, ...take(top(pool.filter(q => q.domain === d && !taken.has(q.id)), want - fresh.length))];
+  const gen = take(top(pool.filter(q => q.domain === "general" && !taken.has(q.id)), n - mine.length));
+  // Запас, якщо general не вистачило: спершу ще зі сфери, потім будь-що з пулу
+  const extra = take(top(pool.filter(q => q.domain === d && !taken.has(q.id)), n - mine.length - gen.length));
+  const other = top(pool.filter(q => !taken.has(q.id)), n - mine.length - gen.length - extra.length);
+  if (mine.length + have < DOMAIN_MIN) {
+    console.info(`сфера ${d}: на рівні лише ${mine.length + have} питань сфери замість ${DOMAIN_MIN}, решту добрали з general`);
+  }
+  return shuffle([...mine, ...gen, ...extra, ...other]);
+}
+
+function syncDomainOpts() {
+  const d = Store.getDomain();
+  document.querySelectorAll("#domain-opts [data-domain]").forEach(b => {
+    b.setAttribute("aria-checked", String(b.dataset.domain === d));
+    const lab = b.querySelector("b");
+    if (lab && DOMAIN_UA[b.dataset.domain]) lab.textContent = DOMAIN_UA[b.dataset.domain];
+  });
+}
+
+function renderDomainChip() {
+  const d = Store.getDomain();
+  $("domain-chip-name").textContent = DOMAIN_UA[d] || d;
+  $("domain-chip").hidden = false;
+}
+
+function openDomainSheet() { syncDomainOpts(); openHabitSheet("domain-sheet"); }
+
+$("domain-opts").addEventListener("click", async e => {
+  const b = e.target.closest("[data-domain]");
+  if (!b) return;
+  const d = b.dataset.domain;
+  if (d === Store.getDomain()) return;
+  const saved = Store.setDomain(d);   // на пристрої — одразу, у профіль — у фоні
+  syncDomainOpts();
+  renderDomainChip();
+  track("domain-set", { domain: d });
+  await saved;
+});
+$("domain-opts").addEventListener("keydown", e => {
+  if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+  const opts = [...document.querySelectorAll("#domain-opts [data-domain]")];
+  const i = opts.indexOf(document.activeElement);
+  if (i < 0) return;
+  e.preventDefault();
+  const next = opts[(i + (e.key === "ArrowLeft" || e.key === "ArrowUp" ? opts.length - 1 : 1)) % opts.length];
+  next.focus();
+  next.click();
+});
+$("btn-domain-menu").onclick = openDomainSheet;
+$("btn-domain-chip").onclick = openDomainSheet;
+
 /* ---------- старт ---------- */
 Store.onPasswordRecovery(() => {
   setMsg($("newpass-msg"), "");
@@ -1995,6 +2218,7 @@ Store.onPasswordRecovery(() => {
    перезавантаження сторінки лишав би людину взагалі без рівня. */
 async function enterAccount() {
   await syncLevelFromProfile();
+  await Store.syncDomain();   // сфера з профілю (розділ «сфера англійської»)
   if (needsOnboarding()) {
     Onboard.start(BANK, async () => { await renderHome(); show("home"); });
     return;

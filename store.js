@@ -146,6 +146,7 @@
 
     async signOut() {
       if (sb && mode === "supabase") await sb.auth.signOut();
+      if (mode === "supabase") this.forgetDomain();   // див. розділ «сфера англійської»
       user = null;
       mode = "local";
     },
@@ -495,6 +496,80 @@
     },
     setReminders(r) {
       try { localStorage.setItem(LS_REMIND, JSON.stringify(r)); } catch {}
+    }
+  });
+
+  /* ---------- сфера англійської ----------
+     Фіксована таксономія з banks/index.json (поле domain у питаннях). Сфера
+     змінює лише добір прикладів у звичайній сесії, на рівень не впливає.
+     Акаунт: колонка profiles.domain (міграція в README). Гість — і акаунт,
+     поки колонки немає, — localStorage nivo.domain. Для акаунта з колонкою той
+     самий ключ працює як кеш: getDomain() синхронний, бо сесію збирають одразу. */
+  const LS_DOMAIN = "nivo.domain";
+  const DOMAINS = ["general", "it", "business", "travel", "daily"];
+  const DOMAIN_DEFAULT = "general";
+
+  function readDomain() {
+    try {
+      const d = localStorage.getItem(LS_DOMAIN);
+      return DOMAINS.includes(d) ? d : DOMAIN_DEFAULT;
+    } catch { return DOMAIN_DEFAULT; }
+  }
+  function writeDomain(d) {
+    try {
+      if (d === DOMAIN_DEFAULT) localStorage.removeItem(LS_DOMAIN);
+      else localStorage.setItem(LS_DOMAIN, d);
+    } catch {}
+  }
+
+  Object.assign(Store, {
+    DOMAINS,
+
+    // Колонка profiles.domain — як _estCol: true, поки сервер не сказав інакше.
+    _domainCol: true,
+
+    _noDomainCol() {
+      this._domainCol = false;
+      console.info("profiles: колонки domain ще немає — сферу тримаємо на пристрої, потрібна міграція з README");
+    },
+
+    getDomain() { return readDomain(); },
+
+    /** Зберегти сферу: одразу на пристрої, для акаунта — ще й у профіль. */
+    async setDomain(d) {
+      if (!DOMAINS.includes(d)) return false;
+      writeDomain(d);
+      if (mode !== "supabase" || !sb || !user || !this._domainCol) return false;
+      const { error } = await sb.from("profiles").upsert({ id: user.id, domain: d }, { onConflict: "id" });
+      if (!error) return true;
+      if (this._missingCol(error)) this._noDomainCol();
+      else console.warn("domain upsert", error);
+      return false;
+    },
+
+    /** Після входу: сервер виграє. Якщо в профілі сфери ще немає, а на пристрої
+        її обрали (гостем до реєстрації) — переносимо її нагору, як рівень. */
+    async syncDomain() {
+      if (mode !== "supabase" || !sb || !user || !this._domainCol) return readDomain();
+      const { data, error } = await sb.from("profiles").select("domain").eq("id", user.id).maybeSingle();
+      if (error) {
+        if (this._missingCol(error)) this._noDomainCol();
+        else console.warn("domain select", error);
+        return readDomain();
+      }
+      // select повертає лише наявні колонки: немає ключа — немає колонки
+      if (data && !("domain" in data)) { this._noDomainCol(); return readDomain(); }
+      const srv = data && DOMAINS.includes(data.domain) ? data.domain : null;
+      if (srv) writeDomain(srv);
+      else if (readDomain() !== DOMAIN_DEFAULT) await this.setDomain(readDomain());
+      return readDomain();
+    },
+
+    /** Вихід з акаунта: сфера лежить у профілі, тож кеш на пристрої прибираємо,
+        щоб наступна людина не отримала чужу. Без колонки сфера живе лише тут —
+        тоді лишаємо. */
+    forgetDomain() {
+      if (this._domainCol) writeDomain(DOMAIN_DEFAULT);
     }
   });
 
