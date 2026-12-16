@@ -539,6 +539,13 @@ http://localhost:8000
 бере зі змінних, які Supabase підставляє сам (`SUPABASE_SECRET_KEYS`, для старих
 проєктів — `SUPABASE_SERVICE_ROLE_KEY`).
 
+**Стан (2026-12-16): увімкнено.** Таблиця, RLS, `nivo_push_config()`, `pg_cron` і `pg_net`, задача
+`nivo-send-reminders` і функція `send-reminders` (без перевірки JWT) уже в проєкті. VAPID-ключі,
+`VAPID_SUBJECT` і секрет cron лежать у Vault (`nivo_vapid_public`, `nivo_vapid_private`,
+`nivo_vapid_subject`, `nivo_cron_secret`) — функція бере їх через `nivo_push_config()`, секретів функції
+не потрібно. Публічний ключ — у `config.js`. Кроки нижче — для повторного налаштування з нуля
+(замість кроку 3 можна покласти ключі у Vault, як описано в міграції).
+
 **Кроки для власника** (усе руками, по порядку; потрібні Node і
 [Supabase CLI](https://supabase.com/docs/guides/cli), `supabase login`,
 `supabase link --project-ref owdjnqqpvxybcgzjhznk`):

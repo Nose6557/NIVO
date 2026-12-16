@@ -2,10 +2,10 @@
 -- Виконує власник руками в Supabase → SQL Editor (див. README, розділ «Пуші»).
 -- Скрипт можна запускати повторно: усе через if not exists / or replace / unschedule.
 --
--- ПЕРЕД ЦИМ у тому ж SQL Editor один раз покласти у Vault секрет для виклику функції
--- (випадковий рядок, той самий, що в `supabase secrets set CRON_SECRET=…`):
---   select vault.create_secret('<випадковий рядок>', 'nivo_cron_secret');
--- У файлі секрету немає і бути не повинно.
+-- ПЕРЕД ЦИМ у тому ж SQL Editor один раз покласти у Vault секрети (у файлі їх немає
+-- і бути не повинно): nivo_cron_secret (випадковий рядок), а також — якщо не задавати
+-- секрети функції — nivo_vapid_public, nivo_vapid_private, nivo_vapid_subject:
+--   select vault.create_secret('<значення>', '<назва>');
 
 -- 1. Підписки ---------------------------------------------------------------
 -- Один рядок = один браузер (endpoint від push-сервісу). Розклад — локальний час
@@ -36,7 +36,7 @@ create index if not exists push_subscriptions_user_idx on public.push_subscripti
 
 -- updated_at ставить база, а не клієнт
 create or replace function public.push_subscriptions_touch()
-returns trigger language plpgsql as $$
+returns trigger language plpgsql set search_path = '' as $$
 begin
   new.updated_at := now();
   return new;
@@ -80,6 +80,24 @@ $$;
 
 revoke all on function public.push_release_endpoint(text) from public, anon;
 grant execute on function public.push_release_endpoint(text) to authenticated;
+
+-- 2б. Налаштування функції з Vault ---------------------------------------------
+-- Edge Function бере VAPID-ключі й секрет cron із секретів функції, а чого там немає —
+-- звідси. Так усе вмикається одним SQL, без `supabase secrets set`. Викликати може
+-- лише service_role (сама функція); anon і authenticated — ні.
+create or replace function public.nivo_push_config()
+returns jsonb
+language sql
+security definer
+set search_path = ''
+as $$
+  select coalesce(jsonb_object_agg(name, decrypted_secret), '{}'::jsonb)
+  from vault.decrypted_secrets
+  where name in ('nivo_cron_secret', 'nivo_vapid_public', 'nivo_vapid_private', 'nivo_vapid_subject');
+$$;
+
+revoke all on function public.nivo_push_config() from public, anon, authenticated;
+grant execute on function public.nivo_push_config() to service_role;
 
 -- 3. Розклад: кожні 15 хвилин викликати Edge Function send-reminders -------------
 create extension if not exists pg_cron;

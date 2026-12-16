@@ -5,8 +5,11 @@
 // секретом у заголовку x-cron-secret (функціональний секрет CRON_SECRET, у базі — Vault).
 // Без правильного секрету функція відповідає 401 і нічого не робить.
 //
-// Секрети функції (supabase secrets set …):
+// Налаштування — з секретів функції (supabase secrets set …):
 //   VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT (mailto:… або https://…), CRON_SECRET.
+// Якщо їх немає — з Vault через RPC public.nivo_push_config() (лише service_role):
+//   nivo_vapid_public, nivo_vapid_private, nivo_vapid_subject, nivo_cron_secret.
+// Так усе налаштовується одним SQL, без секретів функції. Секрети функції, якщо задані, мають пріоритет.
 // SUPABASE_URL і ключ доступу до бази Supabase підставляє сам.
 //
 // Що робить один запуск:
@@ -131,24 +134,51 @@ function buildBody(sub: Sub, date: string, due: number): string | null {
   return "10 хвилин англійської — почнемо?";
 }
 
+type Cfg = { cron: string; vapidPublic: string; vapidPrivate: string; vapidSubject: string };
+let cfgCache: Cfg | null = null;
+
+// Секрети функції мають пріоритет; чого бракує — беремо з Vault (кешуємо на час життя інстансу)
+// deno-lint-ignore no-explicit-any
+async function loadCfg(db: any): Promise<Cfg> {
+  if (cfgCache) return cfgCache;
+  const cfg: Cfg = {
+    cron: env("CRON_SECRET"),
+    vapidPublic: env("VAPID_PUBLIC_KEY"),
+    vapidPrivate: env("VAPID_PRIVATE_KEY"),
+    vapidSubject: env("VAPID_SUBJECT"),
+  };
+  if (!cfg.cron || !cfg.vapidPublic || !cfg.vapidPrivate || !cfg.vapidSubject) {
+    const { data, error } = await db.rpc("nivo_push_config");
+    if (error) console.error("nivo_push_config", error.message);
+    const v = (data ?? {}) as Record<string, string>;
+    cfg.cron ||= v.nivo_cron_secret ?? "";
+    cfg.vapidPublic ||= v.nivo_vapid_public ?? "";
+    cfg.vapidPrivate ||= v.nivo_vapid_private ?? "";
+    cfg.vapidSubject ||= v.nivo_vapid_subject ?? "";
+  }
+  if (cfg.cron && cfg.vapidPublic && cfg.vapidPrivate && cfg.vapidSubject) cfgCache = cfg;
+  return cfg;
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("Method Not Allowed", { status: 405 });
-  if (!sameSecret(req.headers.get("x-cron-secret") ?? "", env("CRON_SECRET"))) {
-    return new Response("Unauthorized", { status: 401 });
-  }
 
-  const vapidPublic = env("VAPID_PUBLIC_KEY");
-  const vapidPrivate = env("VAPID_PRIVATE_KEY");
-  const vapidSubject = env("VAPID_SUBJECT");
   const key = serviceKey();
-  if (!vapidPublic || !vapidPrivate || !vapidSubject || !env("SUPABASE_URL") || !key) {
-    return Response.json({ error: "Не налаштовано: VAPID_* або ключ бази" }, { status: 500 });
+  if (!env("SUPABASE_URL") || !key) {
+    return Response.json({ error: "Не налаштовано: ключ бази" }, { status: 500 });
   }
-  webpush.setVapidDetails(vapidSubject, vapidPublic, vapidPrivate);
-
   const db = createClient(env("SUPABASE_URL"), key, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
+  const cfg = await loadCfg(db);
+
+  if (!sameSecret(req.headers.get("x-cron-secret") ?? "", cfg.cron)) {
+    return new Response("Unauthorized", { status: 401 });
+  }
+  if (!cfg.vapidPublic || !cfg.vapidPrivate || !cfg.vapidSubject) {
+    return Response.json({ error: "Не налаштовано: VAPID_*" }, { status: 500 });
+  }
+  webpush.setVapidDetails(cfg.vapidSubject, cfg.vapidPublic, cfg.vapidPrivate);
 
   // Для перевірки вручну: { "dry_run": true } — нічого не шле й не пише,
   // лише показує, кому що пішло б зараз.

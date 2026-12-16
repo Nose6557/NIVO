@@ -7,5 +7,5 @@ window.NIVO_CONFIG = {
   // Публічний VAPID-ключ для пушів-нагадувань (README → «Пуші»). Публічний за
   // визначенням; приватний живе лише в секретах Edge Function. Порожньо — пушів
   // в інтерфейсі немає, лишається тільки .ics.
-  VAPID_PUBLIC_KEY: ""
+  VAPID_PUBLIC_KEY: "BI3SE515q1loELk-a_GABZtCQgs8Q1cHHfPVGWlyj1reHmYHZ7xqu3V3T7kwB_dvbPE7ChMa5uqBBoxjsSZU4CY"
 };
