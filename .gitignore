@@ -9,3 +9,12 @@
 node_modules
 storybook-static
 *storybook.log
+
+# /design-sync — усе, що перегенеровується; решта .design-sync/ у репозиторії.
+.design-sync/sb-reference/
+.design-sync/learnings/
+.design-sync/.cache/
+.design-sync/node_modules
+.design-sync/react/dist/
+.ds-sync/
+ds-bundle/

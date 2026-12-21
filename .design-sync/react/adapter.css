@@ -1,0 +1,4 @@
+/* ——— React-обгортки (.design-sync/react) ———
+   Вузол фабрики лежить у обгортці display:contents, тому сусідський селектор
+   сайту «.feedback + .btn» тут не спрацьовує — повторюємо його для обгортки. */
+[data-nivo]:has(> .feedback) + .btn{margin-top:16px}

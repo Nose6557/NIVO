@@ -202,8 +202,9 @@ Umami: `push-on`, `push-off`, `push-denied`.
 | `LEVEL-SPEC.md` | специфікація рівня й оцінки: історії, критерії, звірка з кодом |
 | `ROADMAP.md` | черга завдань |
 | `CLAUDE.md` | пам'ятка для Claude Code: правила правок, гілки, запуск |
-| `.gitignore` | `.DS_Store`, `node_modules`, `storybook-static` |
+| `.gitignore` | `.DS_Store`, `node_modules`, `storybook-static`, робочі файли `/design-sync` |
 | `stories/`, `.storybook/` | Storybook — вітрина компонентів з `ui/`, лише для розробки |
+| `.design-sync/` | Синхронізація дизайн-системи з Claude Design: React-обгортки над `ui/`, прев'ю, налаштування. На сайт не впливає; деталі — у `.design-sync/NOTES.md` |
 | `package.json`, `package-lock.json` | залежності Storybook; сам застосунок збірки не має |
 | `banks/index.json` | маніфест банку: список паків, категорії, рівні, домени |
 | `banks/*.json` | паки питань |
