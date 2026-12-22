@@ -30,6 +30,7 @@ const SHELL = [
   "ui/level-badge.js",
   "ui/category-bar.js",
   "ui/result-row.js",
+  "ui/nav-row.js",
   "ui/theory-card.js",
   "store.js",
   "config.js",

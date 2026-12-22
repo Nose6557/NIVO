@@ -786,14 +786,28 @@ body.sheet-open{overflow:hidden}
 @keyframes sheet-up{from{transform:translateY(100%)}to{transform:none}}
 @keyframes sheet-fade{from{opacity:0}to{opacity:1}}
 
-.th-home{max-width:640px; margin:0 auto 24px; text-align:center}
-.th-home .th-chips{justify-content:center}
-.th-home .temper-head{margin-bottom:12px}
+.th-home .nav-list + .nav-list{margin-top:16px}
+
+/* ——— список рядків, як у «Параметрах» iOS (ui/nav-row.js) ——— */
+.nav-list{max-width:640px; margin:0 auto; background:var(--surface); border-radius:26px; overflow:hidden; text-align:left}
+.nav-list[hidden]{display:none}
+.nav-row{display:flex; align-items:center; gap:14px; width:100%; padding:0 0 0 16px; text-align:left;
+  font:inherit; color:var(--text); cursor:pointer}
+.nav-row-icon{flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:8px}
+.nav-row-icon svg{width:22px; height:22px; fill:none; stroke:#fff; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.nav-row-body{flex:1; min-width:0; display:flex; align-items:center; gap:10px; min-height:54px; padding:10px 16px 10px 0}
+.nav-row + .nav-row .nav-row-body{box-shadow:inset 0 1px 0 var(--border)}
+.nav-row-title{flex:1; min-width:0; font-size:16px; line-height:1.3; color:#fff}
+.nav-row-value{flex:none; font-size:15px; color:var(--text-muted)}
+.nav-row-chev{flex:none; width:8px; height:14px; fill:none; stroke:var(--text-muted); stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.nav-row:active{background:var(--border)}
+@media (hover:hover){ .nav-row:hover{background:var(--border)} }
+.nav-row:focus-visible{outline:2px solid var(--green); outline-offset:-2px; border-radius:26px}
+
 .th-chips{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 16px}
 .th-chip{font:inherit; font-size:14px; color:var(--text); background:var(--surface); border:1px solid var(--border);
   border-radius:99px; padding:8px 14px; min-height:40px; cursor:pointer}
 .th-chip:hover{border-color:var(--text-muted)}
-.th-chip.weak{border-color:var(--orange)}
 
 .th-lib h1{font-size:28px; margin-bottom:8px}
 .th-weak-btn{display:block; width:100%; margin-top:12px; font:inherit; font-size:15px; font-weight:600; color:var(--orange);
