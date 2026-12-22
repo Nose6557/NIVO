@@ -1356,6 +1356,38 @@ async function pushCurrentSub() {
   } catch (e) { return null; }
 }
 
+// Підписка зроблена під інший VAPID-ключ: push-сервіс відхиляє такі пуші (Apple — 400)
+function pushKeyStale(sub) {
+  if (!sub || !sub.options || !sub.options.applicationServerKey) return false;
+  const key = pushKeyBytes(PUSH_KEY), old = new Uint8Array(sub.options.applicationServerKey);
+  return old.length !== key.length || old.some((b, i) => b !== key[i]);
+}
+
+// Ключ змінили, а пуші тут увімкнено — переплітаємо підписку з тим самим розкладом.
+// Раз на запуск. Не вийшло — перемикач стане вимкненим, а шторка попросить увімкнути знову.
+let pushHealing = null;
+let pushHealFailed = false;
+function pushHeal() {
+  if (!pushHealing) pushHealing = pushHealRun().catch(e => console.warn("push heal", e));
+  return pushHealing;
+}
+async function pushHealRun() {
+  if (!PUSH_KEY || !pushSupported() || Notification.permission !== "granted" || !Store.getPushLocal()) return;
+  const sub = await pushCurrentSub();
+  if (!pushKeyStale(sub)) return;
+  const row = await Store.getPushSubscription(sub.endpoint);
+  if (!row) return;   // немає зв'язку або рядка — старе не чіпаємо
+  pushHealFailed = true;
+  const reg = await pushRegistration();
+  await sub.unsubscribe();
+  await Store.deletePushSubscription(sub.endpoint);
+  const fresh = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushKeyBytes(PUSH_KEY) });
+  const res = await Store.savePushSubscription(fresh.toJSON(), { days: row.days, time: row.time_local, tz: pushSched().tz });
+  if (!res.ok) return;
+  pushHealFailed = false;
+  track("push-heal");
+}
+
 function pushSetSwitch(on) {
   pushOn = on;
   $("push-switch").setAttribute("aria-checked", String(on));
@@ -1406,13 +1438,15 @@ async function pushRender() {
     pushNote("Сповіщення заблоковано в налаштуваннях браузера. Дозволь їх для цього сайту — і ввімкни тут знову.", "error");
     return;
   }
+  await pushHeal();
   const sub = await pushCurrentSub();
   const row = sub && Notification.permission === "granted" ? await Store.getPushSubscription(sub.endpoint) : null;
   if (!Store._pushTable) { box.hidden = true; return; }
   pushSetSwitch(!!row);
   if (row) Store.setPushLocal(sub.endpoint);
   else if (Store.getPushLocal()) Store.setPushLocal(null);
-  pushNote(row ? "Увімкнено: " + remindSummary({ days: row.days || [], time: row.time_local }) + "." : "");
+  pushNote(row ? "Увімкнено: " + remindSummary({ days: row.days || [], time: row.time_local }) + "."
+    : pushHealFailed ? "Сповіщення оновилися — увімкни їх ще раз." : "", !row && pushHealFailed ? "error" : "");
 }
 
 // Розклад з форми зберігаємо й локально — шторка відкриється з ним же
@@ -1443,10 +1477,7 @@ async function pushEnable() {
     const key = pushKeyBytes(PUSH_KEY);
     sub = await reg.pushManager.getSubscription();
     // Підписка з іншим VAPID-ключем (ключ змінили) — переплітаємо
-    if (sub && sub.options && sub.options.applicationServerKey) {
-      const old = new Uint8Array(sub.options.applicationServerKey);
-      if (old.length !== key.length || old.some((b, i) => b !== key[i])) { await sub.unsubscribe(); sub = null; }
-    }
+    if (pushKeyStale(sub)) { await sub.unsubscribe(); sub = null; }
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
   } catch (e) {
     console.warn("push subscribe", e);
@@ -1467,6 +1498,7 @@ async function pushEnable() {
     pushNote("Не вдалося зберегти розклад. Перевір зв’язок і спробуй ще раз.", "error");
     return;
   }
+  pushHealFailed = false;
   pushKeepSchedule(s);
   pushSetSwitch(true);
   pushNote("Увімкнено: " + remindSummary(s) + ". Нагадаємо в цей час.", "success");
@@ -1523,11 +1555,13 @@ function pushSyncSummary(st) {
   const now = new Date();
   const today = Store.localDay(now);
   const yesterday = Store.localDay(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
-  Store.syncPushSummary({
+  const summary = {
     streak_days: st.days,
     streak_through: st.days ? (st.met ? today : yesterday) : null,
     goal_met_on: st.met ? today : null
-  });
+  };
+  // Спершу лагодимо підписку, щоб зведення потрапило вже в новий рядок
+  pushHeal().then(() => Store.syncPushSummary(summary));
 }
 
 function openRemindersPush() {

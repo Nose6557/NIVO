@@ -14,19 +14,20 @@
 //
 // Що робить один запуск:
 // 1. Бере всі підписки й для кожної рахує локальний час у її зоні (tz).
-// 2. Підписка «настала», якщо обраний час потрапляє в поточне 15-хвилинне вікно
-//    [час; час + 15 хв) у обраний день тижня і сьогодні (за локальною датою) ще не слали.
+// 2. Підписка «настала», якщо обраний час потрапляє у вікно
+//    [час; час + 60 хв) у обраний день тижня і сьогодні (за локальною датою) ще не слали.
 //    Вікно рахується і через північ: 23:55 надішле запуск о 00:00 наступного дня,
 //    але день тижня й дата — від 23:55.
 // 3. Спершу «застовплює» день (last_sent_on), потім шле — два паралельні запуски
-//    не надішлють двічі. Тимчасова помилка push-сервісу — лише в лог: вікно одне,
-//    нагадування за цей день пропадає, наступне прийде за розкладом.
+//    не надішлють двічі. Не вдалося надіслати — день звільняємо,
+//    і наступний запуск у межах вікна спробує ще раз. Так само вікно в 4 запуски
+//    перекриває запуск, що не відбувся (503 від шлюзу).
 // 4. 404 / 410 від push-сервісу — підписка мертва, рядок видаляємо.
 
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const WINDOW_MIN = 15;
+const WINDOW_MIN = 60;
 const DAY_CODES = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"]; // індекс = getUTCDay()
 
 type Sub = {
@@ -236,7 +237,10 @@ Deno.serve(async (req) => {
         stats.removed++;
       } else {
         stats.failed++;
-        console.warn("push failed", sub.id, code, (e as Error).message);
+        console.warn("push failed", sub.id, code, (e as Error).message, (e as { body?: string }).body ?? "");
+        const back = await db.from("push_subscriptions").update({ last_sent_on: sub.last_sent_on })
+          .eq("id", sub.id).eq("last_sent_on", date);
+        if (back.error) console.error("release claim", back.error.message);
       }
     }
   }
