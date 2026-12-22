@@ -607,7 +607,10 @@ function renderTenseMap(stats) {
 
 $("btn-tense-map").onclick = openTenseMap;
 
-/* Блок на головній: картки слабких тем, а якщо їх немає — кілька тем свого рівня. */
+/* Секція на головній: список слабких тем, а якщо їх немає — кілька тем свого рівня.
+   Порядок випадковий, але сталий до перезапуску: після «назад» рядки на тих самих місцях. */
+const HOME_THEORY_ROWS = 5;
+let homeTheoryOrder = null;
 function renderHomeTheory(weak) {
   const block = $("th-home");
   block.hidden = !THEORY.length;
@@ -622,20 +625,30 @@ function renderHomeTheory(weak) {
       : "Час повторити ці теми — перечитай правило й потренуйся:";
   } else {
     picks = lv ? THEORY.filter(c => cardLevels(c).includes(lv)) : THEORY;
-    picks = shuffle(picks);
+    if (!homeTheoryOrder) homeTheoryOrder = new Map(shuffle(THEORY).map((c, i) => [c.id, i]));
+    picks = [...picks].sort((a, b) => homeTheoryOrder.get(a.id) - homeTheoryOrder.get(b.id));
     note = "Коротко про правило з прикладами, а потім вправи саме з цієї теми.";
   }
   $("th-home-note").textContent = note;
-  const chips = $("th-home-chips");
-  chips.innerHTML = "";
-  picks.slice(0, 4).forEach(c => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "th-chip" + (cardIsWeak(c, weak) ? " weak" : "");
-    b.textContent = c.title;
-    b.onclick = () => openTheory(c.id, "home");
-    chips.appendChild(b);
+  const list = $("th-home-list");
+  list.innerHTML = "";
+  picks.slice(0, HOME_THEORY_ROWS).forEach(c => {
+    const lvls = cardLevels(c);
+    list.appendChild(NivoUI.createNavRow({
+      title: c.title,
+      value: lvls.length > 1 ? lvls[0] + "–" + lvls[lvls.length - 1] : lvls[0],
+      onClick: () => openTheory(c.id, "home")
+    }));
   });
+  list.hidden = !picks.length;
+  const more = $("th-home-more");
+  more.innerHTML = "";
+  if (THEORY.some(c => c.category === "tenses")) {
+    more.appendChild(NivoUI.createNavRow({ title: "Мапа часів", onClick: openTenseMap }));
+  }
+  more.appendChild(NivoUI.createNavRow({
+    title: "Усі теми", value: String(THEORY.length), onClick: openTheoryList
+  }));
 }
 
 /* Вправи з теми: до 10 питань з тем картки, ближчі до рівня — першими.
@@ -2240,7 +2253,6 @@ async function quitSession() {
 
 $("btn-again").onclick = () => PRACTICE ? startTopicSession(PRACTICE) : startSession(false);
 
-$("btn-theory").onclick = openTheoryList;
 $("btn-topbar-back").onclick = () => navBack(goHomeFromTheory);
 $("btn-theory-back").onclick = () => navBack(() => theoryFrom === "list" ? show("theory-list", { scroll: listScroll })
   : theoryFrom === "tenses" ? show("tense-map", { scroll: mapScroll })

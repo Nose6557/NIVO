@@ -232,14 +232,15 @@
       </div>
     </div>
 
-    <div class="th-home" id="th-home" hidden>
+    <!-- Теорія: список тем рядками (ui/nav-row.js), нижче — мапа часів і всі теми. Заповнює app.js -->
+    <section class="temper th-home" id="th-home" aria-labelledby="th-home-title" hidden>
       <div class="temper-head">
-        <h2>Теорія</h2>
+        <h2 id="th-home-title">Теорія</h2>
         <p class="note dim" id="th-home-note">Коротко про правило з прикладами, а потім вправи саме з цієї теми.</p>
       </div>
-      <div class="th-chips" id="th-home-chips"></div>
-      <button class="btn ghost" id="btn-theory">Усі теми</button>
-    </div>
+      <div class="nav-list" id="th-home-list"></div>
+      <div class="nav-list" id="th-home-more"></div>
+    </section>
 
     <!-- Твій прогрес: точність за рівнями A1–C2 і шлях до наступного. Заповнює app.js -->
     <div class="temper lvl-progress" id="lvl-progress" role="region" aria-labelledby="lvl-progress-title" hidden>
@@ -528,6 +529,7 @@
 <script src="ui/level-badge.js"></script>
 <script src="ui/category-bar.js"></script>
 <script src="ui/result-row.js"></script>
+<script src="ui/nav-row.js"></script>
 <script src="ui/theory-card.js"></script>
 <script src="onboard.js"></script>
 <script src="app.js"></script>
