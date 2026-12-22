@@ -99,7 +99,7 @@ $$;
 revoke all on function public.nivo_push_config() from public, anon, authenticated;
 grant execute on function public.nivo_push_config() to service_role;
 
--- 3. Розклад: кожні 15 хвилин викликати Edge Function send-reminders -------------
+-- 3. Розклад: щохвилини викликати Edge Function send-reminders -------------
 create extension if not exists pg_cron;
 create extension if not exists pg_net;
 
@@ -108,7 +108,7 @@ select cron.unschedule(jobid) from cron.job where jobname = 'nivo-send-reminders
 
 select cron.schedule(
   'nivo-send-reminders',
-  '*/15 * * * *',
+  '* * * * *',
   $$
   select net.http_post(
     url := 'https://owdjnqqpvxybcgzjhznk.supabase.co/functions/v1/send-reminders',
