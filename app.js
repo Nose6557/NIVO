@@ -636,7 +636,6 @@ function renderHomeTheory(weak) {
     const lvls = cardLevels(c);
     list.appendChild(NivoUI.createNavRow({
       title: c.title,
-      icon: c.category,
       value: lvls.length > 1 ? lvls[0] + "–" + lvls[lvls.length - 1] : lvls[0],
       onClick: () => openTheory(c.id, "home")
     }));
@@ -645,10 +644,10 @@ function renderHomeTheory(weak) {
   const more = $("th-home-more");
   more.innerHTML = "";
   if (THEORY.some(c => c.category === "tenses")) {
-    more.appendChild(NivoUI.createNavRow({ title: "Мапа часів", icon: "map", onClick: openTenseMap }));
+    more.appendChild(NivoUI.createNavRow({ title: "Мапа часів", onClick: openTenseMap }));
   }
   more.appendChild(NivoUI.createNavRow({
-    title: "Усі теми", icon: "all", value: String(THEORY.length), onClick: openTheoryList
+    title: "Усі теми", value: String(THEORY.length), onClick: openTheoryList
   }));
 }
 
