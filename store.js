@@ -350,6 +350,9 @@
     // глушити синхронізацію рівня цілком — вимикаємо тільки оцінку.
     _estCol: true,
 
+    // Те саме для лічильників трекера (level_tracker).
+    _trackerCol: true,
+
     _missingCol(error) {
       const s = ((error && (error.message || error.details || "")) + "").toLowerCase();
       return error && (error.code === "42703" || s.includes("column") || s.includes("schema cache"));
@@ -357,13 +360,18 @@
 
     async getProfile() {
       if (mode !== "supabase" || !sb || !user || !this._levelCols) return null;
-      const cols = this._estCol
-        ? "level,level_source,level_locked,level_est"
-        : "level,level_source,level_locked";
+      const cols = "level,level_source,level_locked"
+        + (this._estCol ? ",level_est" : "")
+        + (this._trackerCol ? ",level_tracker" : "");
       const { data, error } = await sb.from("profiles")
         .select(cols)
         .eq("id", user.id).maybeSingle();
       if (error) {
+        if (this._missingCol(error) && this._trackerCol) {
+          this._trackerCol = false;
+          console.info("profiles: колонки level_tracker ще немає — лічильники рівня тримаємо локально");
+          return this.getProfile();   // ще раз, уже без лічильників
+        }
         if (this._missingCol(error) && this._estCol) {
           this._estCol = false;
           console.info("profiles: колонки level_est ще немає — оцінку тримаємо локально");
@@ -405,6 +413,19 @@
         this._levelCols = false;
         console.info("profiles: колонок рівня ще немає — рівень тримаємо локально");
       } else console.warn("level upsert", error);
+      return false;
+    },
+
+    // Лічильники трекера рівня (Level.tracker()) — щоб перевірки не починалися
+    // з нуля на новому пристрої чи після перевстановлення.
+    async saveLevelTracker(tracker) {
+      if (mode !== "supabase" || !sb || !user || !this._levelCols || !this._trackerCol) return false;
+      const { error } = await sb.from("profiles").update({ level_tracker: tracker }).eq("id", user.id);
+      if (!error) return true;
+      if (this._missingCol(error)) {
+        this._trackerCol = false;
+        console.info("profiles: колонки level_tracker ще немає — лічильники рівня тримаємо локально");
+      } else console.warn("level tracker update", error);
       return false;
     },
 

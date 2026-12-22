@@ -1,4 +1,4 @@
 /* version.js — єдине джерело версії оболонки.
    Звідси беруть BANK_VERSION (app.js) і CACHE (sw.js). */
-const NIVO_VERSION = "37";
-const NIVO_RELEASED = "2026-12-22.4";
+const NIVO_VERSION = "38";
+const NIVO_RELEASED = "2026-12-22.5";

@@ -33,16 +33,17 @@
     PROBE_WINDOW: 20,
 
     // Довіра до джерела: слабша гіпотеза виправляється швидше.
-    // Зниження всюди вимагає на одне підтвердження більше за підвищення —
-    // захист від тимчасового спаду форми.
+    // Зниження — дві перевірки поспіль: одна невдала сесія рівень не рухає.
+    // Три (до v38) означали ~9 сесій на завищеному рівні. За симуляцією дві
+    // майже не дають хибних знижень тому, хто тримає свої ~70%.
     TRUST: {
       self:      { window: 15, min: 15, confirmUp: 1, confirmDown: 2 },
-      placement: { window: 20, min: 20, confirmUp: 2, confirmDown: 3 },
+      placement: { window: 20, min: 20, confirmUp: 2, confirmDown: 2 },
       // Ручний вибір більше не є джерелом для трекера: він міняє лише рівень,
       // оцінку не чіпає. Запис лишається для станів і профілів, збережених
       // до v5, де source "manual" ще трапляється.
-      manual:    { window: 20, min: 20, confirmUp: 2, confirmDown: 3 },
-      adaptive:  { window: 30, min: 30, confirmUp: 2, confirmDown: 3 }
+      manual:    { window: 20, min: 20, confirmUp: 2, confirmDown: 2 },
+      adaptive:  { window: 30, min: 30, confirmUp: 2, confirmDown: 2 }
     },
 
     DEFAULT_SOURCE: "adaptive"
@@ -139,16 +140,35 @@
       // дорівнює рівню, що б не лежало в колонці.
       est: valid(profile.level_est) ? profile.level_est : (cur.locked ? cur.est : null)
     });
-    // Лічильники трекера живуть лише в браузері. Якщо сервер підтвердив ту саму
-    // оцінку з того самого джерела — це той самий трекер, і він продовжує
-    // рахувати. Інакше оцінку змінили деінде: починаємо з чистого вікна.
-    if (cur.est === next.est && cur.source === next.source) {
-      next.up = cur.up;
-      next.down = cur.down;
-      next.seen = cur.seen;
+    // Лічильники є і в браузері, і в профілі (level_tracker). Підходять лише ті,
+    // що міряли цю саму оцінку з того самого джерела; з двох беремо свіжіші —
+    // з більшим seen: він росте з кожною перевіркою, а відповіді в акаунта
+    // спільні для всіх пристроїв. Немає жодних — починаємо з чистого вікна.
+    const best = [cur, serverTracker(profile.level_tracker)]
+      .filter(t => t && t.seen !== null && t.est === next.est && t.source === next.source)
+      .sort((a, b) => b.seen - a.seen)[0];
+    if (best) {
+      next.up = best.up;
+      next.down = best.down;
+      next.seen = best.seen;
     }
     writeState(next);
     return next;
+  }
+
+  // Лічильники з профілю або null, якщо їх немає, вони зіпсовані чи іншої версії
+  // (в іншій версії seen міг рахувати інші відповіді).
+  function serverTracker(t) {
+    const num = x => Number.isInteger(x) && x >= 0;
+    if (!t || t.v !== CFG.VERSION || !num(t.up) || !num(t.down) || !num(t.seen)) return null;
+    return t;
+  }
+
+  /** Лічильники для профілю або null, поки точку відліку не поставлено. */
+  function tracker() {
+    const s = readState();
+    if (!s.level || s.seen === null) return null;
+    return { v: s.v, est: s.est, source: s.source, up: s.up, down: s.down, seen: s.seen };
   }
 
   /** Самооцінка при онбордингу. Слабка гіпотеза — виправляється швидко. */
@@ -409,7 +429,7 @@
 
   window.Level = {
     compute, progressToNext, promotionPath, reset, hydrate,
-    setSelf, setPlacement, setManual, setLocked, current, probeLevel,
+    setSelf, setPlacement, setManual, setLocked, current, probeLevel, tracker,
     ORDER, CFG
   };
 })();
