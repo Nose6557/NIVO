@@ -21,6 +21,7 @@ let BANK = [];
 let LAST_WEAK = [];        // слабкі теми з останнього рендера — годують тост зниження
 let LAST_ANSWERS = [];     // відповіді з останнього рендера — годують меню рівня
 let SYNCED_EST = null;     // оцінка, вже записана в профіль — щоб не слати те саме двічі
+let SYNCED_TRACKER = null; // так само лічильники трекера (JSON)
 const LEVEL_BY_ID = {};   // id питання -> "B1"|"B2", годує level.js
 let queue = [];
 let PROBES = new Set();    // id проб у поточній сесії — картка показує на них мітку
@@ -737,18 +738,21 @@ function reviewTopics(weak) {
   return [...due, ...weakOnes];
 }
 
-/* Гарантовані повторення: до WEAK_SLOTS тем з будь-якого рівня — спершу теми,
-   чий строк повернення настав, потім слабкі (див. reviewTopics), по одному
-   питанню з кожної. Питання — не з двох останніх сесій, якщо тема має інші.
+/* Гарантовані повторення: до WEAK_SLOTS тем — спершу теми, чий строк повернення
+   настав (з будь-якого рівня: людина сама взяла їх у «Вправах з теми»), потім
+   слабкі (див. reviewTopics), по одному питанню з кожної. Слабкі — не вищі за
+   рівень сесії: складніші питання дають помилки, але рівня не міряють. Питання — не з двох останніх сесій, якщо тема має інші.
    taken — id, уже зайняті пробами. */
 function pickWeak(weak, taken) {
   const recent = Store.getRecentQids();
   const topics = reviewTopics(weak);
   const picked = [];
+  const lv = window.Level ? Level.current().level : null;
+  const above = q => !!lv && Level.ORDER.indexOf(q.level) > Level.ORDER.indexOf(lv);
   for (const w of topics) {
     if (picked.length >= WEAK_SLOTS) break;
-    const pool = BANK.filter(q => q.topic === w.item_key && !taken.has(q.id));
-    if (!pool.length) continue;          // теми вже немає в банку
+    const pool = BANK.filter(q => q.topic === w.item_key && !taken.has(q.id) && (isDue(w) || !above(q)));
+    if (!pool.length) continue;          // теми вже немає в банку або вона вища за рівень
     const fresh = pool.filter(q => !recent.has(q.id));
     const from = fresh.length ? fresh : pool;
     picked.push({ w, q: from[Math.floor(Math.random() * from.length)] });
@@ -1852,14 +1856,29 @@ function renderLevelBadge(answers) {
   // відповідей. Тому синхронізуємо її саме тут, після кожного перерахунку.
   // У ручному режимі зміна оцінки тиха: ні привітання, ні тосту — її видно
   // в меню, а рішення про рівень лишається за людиною.
+  let saved = null;
   if (st.changed) {
     SYNCED_EST = st.estimate;
-    Store.saveLevel(st.level, st.source, false, st.estimate);
+    saved = Store.saveLevel(st.level, st.source, false, st.estimate);
     onLevelChanged(st.changed);
   } else if (st.estimate && st.estimate !== SYNCED_EST) {
     SYNCED_EST = st.estimate;
-    Store.saveLevel(st.level, st.source, locked, st.estimate);
+    saved = Store.saveLevel(st.level, st.source, locked, st.estimate);
   }
+  syncLevelTracker(saved);
+}
+
+/* Лічильники трекера — у профіль, після самого рівня: вони мають сенс лише разом
+   з оцінкою, яку міряли. Не записалося — спробуємо з наступним рендером. */
+async function syncLevelTracker(after) {
+  if (Store.mode !== "supabase" || !Store.user) return;
+  const t = Level.tracker();
+  const json = JSON.stringify(t);
+  if (!t || json === SYNCED_TRACKER) return;
+  SYNCED_TRACKER = json;
+  await after;
+  const ok = await Store.saveLevelTracker(t);
+  if (!ok && SYNCED_TRACKER === json) SYNCED_TRACKER = null;
 }
 
 /* Асиметрія навмисна: підвищення святкуємо повноекранно, зниження —
@@ -2202,6 +2221,7 @@ $("btn-signout").onclick = async () => {
   // і записала б у власний профіль, щойно створить акаунт.
   if (window.Level) Level.reset();
   SYNCED_EST = null;
+  SYNCED_TRACKER = null;
   closeAvatarMenu();
   setMsg($("auth-msg"), "");
   show("auth");

@@ -58,7 +58,7 @@
 **Слабкі місця.** Кожне питання прив'язане до теми (`topic`), по темах копиться
 статистика спроб і помилок. Тема слабка, коли помилок більше 30% щонайменше з двох
 спроб і в ній ще немає двох правильних відповідей поспіль. У звичайній сесії до 3 місць
-із 15 гарантовано займають повторення з будь-якого рівня — по одному питанню з теми,
+із 15 гарантовано займають повторення не вище за твій рівень — по одному питанню з теми,
 з позначкою «Повторення» і не з двох останніх сесій; решта питань і далі зважується
 за часткою помилок.
 
@@ -410,7 +410,7 @@ const NIVO_RELEASED = "2026-10-12";   // дата релізу     → BANK_VERS
 
 | Таблиця | Колонки |
 |---|---|
-| `profiles` | `id`, `level`, `level_source`, `level_locked`, `level_est`, `level_updated_at`, `domain` |
+| `profiles` | `id`, `level`, `level_source`, `level_locked`, `level_est`, `level_tracker`, `level_updated_at`, `domain` |
 | `sessions` | `user_id`, `started_at`, `finished_at`, `total_questions`, `correct_count`, `best_streak` |
 | `answers` | `user_id`, `session_id`, `question_id`, `category`, `is_correct`, `response_ms`, `answered_at` |
 | `weak_items` | `user_id`, `item_key`, `category`, `attempts`, `errors`, `ok_streak`, `review_step`, `next_review`, `last_seen` — унікальний ключ `(user_id, item_key)` |
@@ -440,6 +440,13 @@ alter table profiles add column if not exists level_est text;
 Без неї все працює, просто оцінка лишається локальною: `store.js` побачить помилку
 про невідому колонку, вимкне синхронізацію саме оцінки — не рівня цілком — і більше
 не смикатиме сервер.
+
+**`level_tracker`** — лічильники перевірок рівня, щоб вони не губилися на новому пристрої.
+Без колонки лишаються в браузері. Міграція (виконано 2026-12-22):
+
+```sql
+alter table profiles add column if not exists level_tracker jsonb;
+```
 
 **`domain`** — обрана сфера англійської (див. «Сфера англійської»); `null` = Загальна.
 Міграція:
