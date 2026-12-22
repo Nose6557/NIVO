@@ -84,7 +84,7 @@ function mapAuthError(err) {
 /* ---------- навігація між екранами ---------- */
 /* Спільна шапка видна на розділах (головна, список теорії). Деталі (картка) мають
    власну компактну панель, гра й онбординг — без шапки. */
-const TOPBAR_SCREENS = new Set(["home", "theory-list"]);
+const TOPBAR_SCREENS = new Set(["home", "theory-list", "tense-map"]);
 
 function show(name, { scroll = 0 } = {}) {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
@@ -92,6 +92,7 @@ function show(name, { scroll = 0 } = {}) {
   currentScreen = name;
   $("app-topbar").hidden = !TOPBAR_SCREENS.has(name);
   $("btn-topbar-back").hidden = name === "home";
+  $("btn-topbar-back").setAttribute("aria-label", name === "tense-map" ? "До списку тем" : "На головну");
   window.scrollTo(0, scroll);
 }
 let currentScreen = "auth";
@@ -129,6 +130,10 @@ async function loadBank() {
   CAT_UA = {};
   Object.entries(index.categories || {}).forEach(([slug, c]) => {
     CAT_UA[slug] = c.label || slug;
+  });
+  // Назви сфер — звідти ж (розділ «сфера англійської»)
+  Object.entries(index.domains || {}).forEach(([slug, d]) => {
+    if (d && d.label) DOMAIN_UA[slug] = d.label;
   });
 
   const loaded = await Promise.all(
@@ -220,8 +225,9 @@ function cardLevels(card) {
   return order.filter(l => set.has(l));
 }
 
+// «Повторити»: тема слабка або настав строк повторення — так само, як у Мапі часів
 const cardIsWeak = (card, weak) =>
-  (weak || []).some(w => isWeak(w) && card.topics.includes(w.item_key));
+  (weak || []).some(w => (isWeak(w) || isDue(w)) && card.topics.includes(w.item_key));
 
 function track(name, data) {
   try { if (window.umami) umami.track(name, data); } catch (e) { /* аналітика не має ламати гру */ }
@@ -242,19 +248,28 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 let navDepth = 0;
 let listScroll = 0;
 
+// Глибину зберігаємо в самому стані: тоді й «вперед» у браузері не збиває лічильник
 function navPush(state) {
-  history.pushState({ nivo: state }, "");
   navDepth++;
+  history.pushState({ nivo: { ...state, idx: navDepth } }, "");
 }
 
 /* Виходячи з теорії не через «назад» (почали вправи), прибираємо її кроки з історії,
    інакше пізніше «назад» відкрив би стару картку. */
 let navUnwinding = false;
-function navReset() {
-  if (!navDepth) return;
+let navAfterUnwind = null;   // що зробити, коли history.go(-n) справді завершиться (він асинхронний)
+function navReset(then) {
+  if (!navDepth) { if (then) then(); return; }
   navUnwinding = true;
+  navAfterUnwind = then || null;
   history.go(-navDepth);
   navDepth = 0;
+}
+
+/* Сесія й вправи — теж крок в історії: системне «назад» посеред гри не закриває
+   застосунок, а завершує сесію так само, як кнопка «Вийти» (відповіді зберігаються). */
+function navEnterPlay() {
+  navReset(() => navPush({ screen: "play" }));
 }
 
 // Кнопки «назад» у застосунку роблять те саме, що й системне «назад»
@@ -264,13 +279,21 @@ function navBack(fallback) {
 }
 
 window.addEventListener("popstate", e => {
-  if (navUnwinding) { navUnwinding = false; return; }
-  navDepth = Math.max(0, navDepth - 1);
+  if (navUnwinding) {
+    navUnwinding = false;
+    const then = navAfterUnwind; navAfterUnwind = null;
+    if (then) then();
+    return;
+  }
   const st = e.state && e.state.nivo;
+  navDepth = (st && st.idx) || 0;
   if (sheetOpen) { closeSheet({ fromHistory: true }); return; }
+  if (currentScreen === "play") { quitSession(); return; }
+  if (currentScreen === "result") { renderHome().then(() => show("home")); return; }
   // Поза теорією системне «назад» нічого не робить: так випадково не загубиш сесію.
-  if (currentScreen !== "theory" && currentScreen !== "theory-list") return;
+  if (currentScreen !== "theory" && currentScreen !== "theory-list" && currentScreen !== "tense-map") return;
   if (st && st.screen === "theory-list") { show("theory-list", { scroll: listScroll }); return; }
+  if (st && st.screen === "tense-map") { show("tense-map", { scroll: mapScroll }); return; }
   if (st && st.screen === "theory") { renderTheoryScreen(st.id, st.from); return; }
   if (navBase === "result") show("result");
   else renderHome().then(() => show("home"));
@@ -281,6 +304,7 @@ function openTheory(id, from) {
   // Із питання — шторка поверх гри, а не окрема сторінка
   if (from === "play") { openSheet(id); return; }
   if (from === "list") listScroll = window.scrollY;
+  else if (from === "tenses") mapScroll = window.scrollY;
   else navBase = from;
   navPush({ screen: "theory", id, from });
   renderTheoryScreen(id, from);
@@ -298,7 +322,7 @@ function renderTheoryScreen(id, from) {
     eyebrow: "Теорія · " + (CAT_UA[card.category] || card.category)
   }));
   $("th-bar-title").textContent = card.title;
-  const label = { list: "До списку тем", result: "До підсумку", home: "На головну" };
+  const label = { list: "До списку тем", tenses: "До мапи часів", result: "До підсумку", home: "На головну" };
   $("btn-theory-back").setAttribute("aria-label", label[from] || "Назад");
   const n = Math.min(PRACTICE_LEN, cardQuestions(card).length);
   $("th-cta").hidden = !n;
@@ -407,6 +431,7 @@ async function openTheoryList() {
 }
 
 function renderTheoryList(weak) {
+  $("btn-tense-map").hidden = !THEORY.some(c => c.category === "tenses");
   const lv = window.Level ? Level.current().level : null;
   if (theoryFilter === undefined) theoryFilter = lv || null;
   const weakCount = THEORY.filter(c => cardIsWeak(c, weak)).length;
@@ -485,6 +510,103 @@ function renderTheoryList(weak) {
 
 }
 
+/* ---------- мапа часів ----------
+   Усі картки категорії tenses за рівнями: картка стоїть під найнижчим рівнем своїх
+   питань. Точність — лише зі звичайних сесій (answers; вправи з теми туди не пишуться),
+   відповідь прив'язується до теми через id питання. «повторити» — тема слабка
+   або настав строк повернення. Рядок відкриває картку, «назад» вертає сюди. */
+let mapScroll = 0;
+let TOPIC_BY_QID = null;   // id питання -> тема, будується ліниво з BANK
+
+async function openTenseMap() {
+  listScroll = window.scrollY;
+  const stats = await Store.getStats();
+  renderTenseMap(stats);
+  navPush({ screen: "tense-map" });
+  show("tense-map");
+  track("tense-map");
+}
+
+function renderTenseMap(stats) {
+  if (!TOPIC_BY_QID) {
+    TOPIC_BY_QID = {};
+    BANK.forEach(q => { TOPIC_BY_QID[q.id] = q.topic; });
+  }
+  const byTopic = {};
+  (stats.answers || []).forEach(a => {
+    const t = TOPIC_BY_QID[a.question_id];
+    if (!t) return;
+    const d = byTopic[t] || (byTopic[t] = { n: 0, ok: 0 });
+    d.n++;
+    if (a.is_correct) d.ok++;
+  });
+  const weak = stats.weak || [];
+  const repeat = c => cardIsWeak(c, weak) || weak.some(w => isDue(w) && c.topics.includes(w.item_key));
+
+  const box = $("tmap-list");
+  box.innerHTML = "";
+  const cards = THEORY.filter(c => c.category === "tenses")
+    .map(c => ({ c, lvl: cardLevels(c)[0] }))
+    .filter(x => x.lvl);
+  Level.ORDER.forEach(lvl => {
+    const mine = cards.filter(x => x.lvl === lvl);
+    if (!mine.length) return;
+    const g = document.createElement("section");
+    g.className = "tmap-group";
+    g.dataset.level = lvl;
+    const h = document.createElement("h2");
+    h.textContent = lvl;
+    g.appendChild(h);
+    mine.forEach(({ c }) => {
+      const d = c.topics.reduce((s, t) => {
+        const x = byTopic[t];
+        if (x) { s.n += x.n; s.ok += x.ok; }
+        return s;
+      }, { n: 0, ok: 0 });
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "tmap-row";
+      const t = document.createElement("span");
+      t.className = "t";
+      t.textContent = c.title;
+      row.appendChild(t);
+      if (repeat(c)) {
+        const w = document.createElement("span");
+        w.className = "wk";
+        w.textContent = "повторити";
+        row.appendChild(w);
+      }
+      const acc = document.createElement("span");
+      acc.className = "tmap-acc";
+      // Відсоток — лише від 3 відповідей: одна-дві дають «100%» чи «0%», які нічого не кажуть
+      if (d.n >= 3) {
+        const pct = Math.round(d.ok / d.n * 100);
+        const rail = document.createElement("span");
+        rail.className = "tmap-rail";
+        const fill = document.createElement("span");
+        fill.className = "tmap-fill" + (pct >= 80 ? " ok" : pct >= 50 ? " mid" : " low");
+        fill.style.width = pct + "%";
+        rail.appendChild(fill);
+        const v = document.createElement("span");
+        v.className = "tmap-pct";
+        v.textContent = pct + "%";
+        acc.append(rail, v);
+        row.title = `${d.ok} з ${d.n} правильно`;
+      } else {
+        acc.classList.add("none");
+        acc.textContent = d.n ? `${d.ok} з ${d.n}` : "ще не було";
+      }
+      row.appendChild(acc);
+      row.onclick = () => openTheory(c.id, "tenses");
+      g.appendChild(row);
+    });
+    box.appendChild(g);
+  });
+  if (!box.children.length) box.innerHTML = '<p class="note dim">Карток про часи поки немає.</p>';
+}
+
+$("btn-tense-map").onclick = openTenseMap;
+
 /* Блок на головній: картки слабких тем, а якщо їх немає — кілька тем свого рівня. */
 function renderHomeTheory(weak) {
   const block = $("th-home");
@@ -494,7 +616,10 @@ function renderHomeTheory(weak) {
   let picks = THEORY.filter(c => cardIsWeak(c, weak));
   let note;
   if (picks.length) {
-    note = "Тут у тебе найбільше помилок — варто перечитати правило й потренуватися:";
+    const anyWeak = (weak || []).some(w => isWeak(w) && picks.some(c => c.topics.includes(w.item_key)));
+    note = anyWeak
+      ? "Тут у тебе найбільше помилок — варто перечитати правило й потренуватися:"
+      : "Час повторити ці теми — перечитай правило й потренуйся:";
   } else {
     picks = lv ? THEORY.filter(c => cardLevels(c).includes(lv)) : THEORY;
     picks = shuffle(picks);
@@ -521,7 +646,7 @@ function startTopicSession(card) {
   const dist = q => lv ? Math.abs(Level.ORDER.indexOf(q.level) - Level.ORDER.indexOf(lv)) : 0;
   const pool = shuffle(cardQuestions(card)).sort((a, b) => dist(a) - dist(b));
   if (!pool.length) return;
-  navReset();
+  navEnterPlay();
   PRACTICE = card;
   PROBES = new Set();
   WEAK_IDS = new Set();
@@ -580,14 +705,32 @@ function isWeak(w) {
   return w.attempts >= 2 && w.errors / w.attempts > 0.3 && (w.ok_streak ?? 0) < 2;
 }
 
-/* Гарантовані повторення: до WEAK_SLOTS слабких тем з будь-якого рівня,
-   по одному питанню з кожної. Беремо теми з найвищою часткою помилок
-   (рівні — випадково), а питання — не з двох останніх сесій, якщо тема
-   має інші. taken — id, уже зайняті пробами. */
+/* ---------- інтервальні повернення тем (1 / 3 / 7 / 21 день) ----------
+   Графік ставить Store.savePractice після «Вправ з теми» і рухає Store.saveSession
+   (див. reviewAfter у store.js). Тут — лише вибір: тема, чий строк настав, займає
+   слот «Повторення» раніше за слабкі теми, а самі слоти спільні (WEAK_SLOTS). */
+function isDue(w, now = Date.now()) {
+  return !!w.next_review && Date.parse(w.next_review) <= now;
+}
+
+// Черга тем на повторення: спершу ті, чий строк настав (давніші першими),
+// потім слабкі — з найвищою часткою помилок (рівні — випадково).
+function reviewTopics(weak) {
+  const due = (weak || []).filter(w => isDue(w))
+    .sort((a, b) => Date.parse(a.next_review) - Date.parse(b.next_review));
+  const dueKeys = new Set(due.map(w => w.item_key));
+  const weakOnes = shuffle((weak || []).filter(w => isWeak(w) && !dueKeys.has(w.item_key)))
+    .sort((a, b) => b.errors / b.attempts - a.errors / a.attempts);
+  return [...due, ...weakOnes];
+}
+
+/* Гарантовані повторення: до WEAK_SLOTS тем з будь-якого рівня — спершу теми,
+   чий строк повернення настав, потім слабкі (див. reviewTopics), по одному
+   питанню з кожної. Питання — не з двох останніх сесій, якщо тема має інші.
+   taken — id, уже зайняті пробами. */
 function pickWeak(weak, taken) {
   const recent = Store.getRecentQids();
-  const topics = shuffle((weak || []).filter(isWeak))
-    .sort((a, b) => b.errors / b.attempts - a.errors / a.attempts);
+  const topics = reviewTopics(weak);
   const picked = [];
   for (const w of topics) {
     if (picked.length >= WEAK_SLOTS) break;
@@ -598,8 +741,8 @@ function pickWeak(weak, taken) {
     picked.push({ w, q: from[Math.floor(Math.random() * from.length)] });
   }
   if (topics.length) {
-    console.info(`повторення: ${picked.length} із ${topics.length} слабких тем — ` +
-      picked.map(p => `${p.w.item_key} (${p.w.errors}/${p.w.attempts}) → ${p.q.id}`).join(", "));
+    console.info(`повторення: ${picked.length} із ${topics.length} тем — ` +
+      picked.map(p => `${p.w.item_key} (${isDue(p.w) ? "строк " + p.w.review_step : p.w.errors + "/" + p.w.attempts}) → ${p.q.id}`).join(", "));
   }
   return picked.map(p => p.q);
 }
@@ -635,9 +778,13 @@ function buildQueue(weak) {
   const review = pickWeak(weak, PROBES);
   WEAK_IDS = new Set(review.map(q => q.id));
 
-  const rest = top(
+  // Сфера (розділ «сфера англійської») лише перерозподіляє ці місця всередині
+  // пулу рівня; проби й повторення вже обрано, їх вона не чіпає.
+  const rest = domainRest(
     levelPool().filter(q => !PROBES.has(q.id) && !WEAK_IDS.has(q.id)),
-    SESSION_LEN - probes.length - review.length
+    SESSION_LEN - probes.length - review.length,
+    [...probes, ...review],
+    top
   );
   // Проби й повторення розкидаємо по сесії, а не ставимо блоком на початку.
   [...probes, ...review].forEach(q => rest.splice(Math.floor(Math.random() * (rest.length + 1)), 0, q));
@@ -663,6 +810,7 @@ async function startSession(weakOnly) {
     return;
   }
   PRACTICE = null;
+  navEnterPlay();
   queue = q;
   idx = 0;
   streak = Store.getStreak().current;   // серія тягнеться між сесіями
@@ -800,8 +948,11 @@ function grade(q, correct) {
   } else {
     streak = 0;
   }
-  const st = Store.getStreak();
-  Store.setStreak(streak, Math.max(st.best, streak));
+  // Вправи з теми йдуть одразу після правила — серію з них у «найкращу» не пишемо
+  if (!PRACTICE) {
+    const st = Store.getStreak();
+    Store.setStreak(streak, Math.max(st.best, streak));
+  }
 
   feedback.update({
     correct,
@@ -821,6 +972,8 @@ function grade(q, correct) {
 
 /* ---------- кінець сесії ---------- */
 async function finish() {
+  // Крок «гра» стає кроком «підсумок»: системне «назад» з підсумку веде на головну
+  if (navDepth > 0) history.replaceState({ nivo: { screen: "result", idx: navDepth } }, "");
   playProgress.update({ value: 1 });
   const btn = btnNext;
   setBtnLoading(btn, true);
@@ -840,7 +993,7 @@ async function finish() {
     else if (pct >= 50) line = "Частина правила вже є. Перечитай типові помилки й спробуй ще раз.";
     else line = "Поки складно — це нормально. Повернись до прикладів і спробуй ще раз.";
   } else if (pct >= 90) line = "Рівень тримається впевнено. Час підвищувати складність.";
-  else if (pct >= 70) line = "Міцний B1+ результат. Кілька категорій ще просідають.";
+  else if (pct >= 70) line = "Міцний результат. Кілька категорій ще просідають.";
   else if (pct >= 50) line = "Основа є, але половина правил ще не стала автоматичною.";
   else line = "Багато нового — це нормально. Пояснення важливіші за рахунок.";
   $("res-line").textContent = line;
@@ -882,9 +1035,715 @@ async function finish() {
   }
   resTh.hidden = !toShow.length;
   $("btn-again").textContent = PRACTICE ? "Ще раз ці вправи" : "Ще одна сесія";
+  renderGoalResult();
 
   show("result");
 }
+
+/* ---------- денна ціль і нагадування ----------
+   Ціль — скільки відповідей на день (Store.getGoal: 10 / 15 / 30). Рахуються відповіді
+   звичайних сесій з answers (за answered_at) і вправ з теми (локальний лічильник
+   Store.getPracticeDays — у answers вони не пишуться). Дні — за локальною датою.
+   «Днів поспіль» — дні з виконаною ціллю, що закінчуються сьогодні; поки сьогодні
+   ціль не виконана, відлік іде від учора: день ще не скінчився, ланцюг не перервано.
+   Це не «серія» — серія в NIVO означає правильні відповіді поспіль. */
+function goalCounts(answers) {
+  const by = {};
+  (answers || []).forEach(a => {
+    const d = a.answered_at && Store.localDay(a.answered_at);
+    if (d) by[d] = (by[d] || 0) + 1;
+  });
+  Object.entries(Store.getPracticeDays()).forEach(([d, n]) => { by[d] = (by[d] || 0) + (n || 0); });
+  return by;
+}
+
+function goalState(answers) {
+  const goal = Store.getGoal();
+  const by = goalCounts(answers);
+  const now = new Date();
+  const today = by[Store.localDay(now)] || 0;
+  const met = today >= goal;
+  let days = 0;
+  // new Date(р, м, д - 1) коректно переходить через місяці й літній час
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (met ? 0 : 1));
+  while ((by[Store.localDay(d)] || 0) >= goal) {
+    days++;
+    d.setDate(d.getDate() - 1);
+  }
+  return { goal, today, met, days };
+}
+
+function renderGoal(answers) {
+  const st = goalState(answers);
+  const box = $("goal");
+  box.hidden = false;
+  box.classList.toggle("met", st.met);
+  const pct = Math.min(100, Math.round(st.today / st.goal * 100));
+  $("goal-arc").setAttribute("stroke-dasharray", pct + " 100");
+  $("goal-today").textContent = st.met
+    ? `Ціль на сьогодні виконано · ${st.today} / ${st.goal}`
+    : `Сьогодні ${st.today} / ${st.goal}`;
+  $("goal-days").textContent = "Днів поспіль: " + st.days;
+  pushSyncSummary(st);   // зведення для тексту пушів (етап 2), без пушів нічого не робить
+}
+
+// Рядок у підсумку. Після збереження відповідей, тож рахує й щойно зіграну сесію.
+async function renderGoalResult() {
+  const el = $("res-goal");
+  el.hidden = true;   // не показувати рядок від попередньої сесії, поки рахуємо
+  const stats = await Store.getStats();
+  const st = goalState(stats.answers);
+  el.textContent = st.met
+    ? `Ціль на сьогодні: ${st.today} / ${st.goal} — виконано`
+    : `Ціль на сьогодні: ${st.today} / ${st.goal} — ще ${st.goal - st.today} до цілі`;
+  el.classList.toggle("met", st.met);
+  el.hidden = false;
+  pushSyncSummary(st);
+}
+
+/* Шторки цілі й нагадувань. Історію браузера не чіпають (на відміну від шторки
+   теорії): закриваються хрестиком, тлом, «Готово», Esc або свайпом униз. */
+let habitSheet = null;
+let habitReturnFocus = null;
+
+function openHabitSheet(id) {
+  if (habitSheet) closeHabitSheet();
+  closeAvatarMenu();
+  habitReturnFocus = document.activeElement;
+  habitSheet = $(id);
+  habitSheet.querySelector(".sheet-panel").style.transform = "";
+  habitSheet.hidden = false;
+  document.body.classList.add("sheet-open");
+  const first = habitSheet.querySelector("[aria-checked='true'], [aria-pressed], input, .btn");
+  if (first) first.focus({ preventScroll: true });
+}
+
+function closeHabitSheet() {
+  if (!habitSheet) return;
+  habitSheet.hidden = true;
+  habitSheet = null;
+  if (!sheetOpen) document.body.classList.remove("sheet-open");
+  // Відкрили з меню аватара — пункт меню вже схований, тож фокус повертаємо на аватар
+  const back = habitReturnFocus && habitReturnFocus.isConnected && habitReturnFocus.offsetParent !== null
+    ? habitReturnFocus : $("avatar-btn");
+  if (back && back.focus) back.focus({ preventScroll: true });
+}
+
+document.querySelectorAll(".habit-sheet").forEach(sh => {
+  sh.querySelectorAll("[data-close]").forEach(b => { b.onclick = closeHabitSheet; });
+  // Свайп униз за «ручку» — як у шторки теорії
+  const head = sh.querySelector(".sheet-head"), panel = sh.querySelector(".sheet-panel");
+  let y0 = null, t0 = 0, dy = 0;
+  head.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    y0 = e.clientY; t0 = performance.now(); dy = 0;
+    panel.classList.add("dragging");
+    head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener("pointermove", e => {
+    if (y0 === null) return;
+    dy = Math.max(0, e.clientY - y0);
+    panel.style.transform = `translateY(${dy}px)`;
+  });
+  const end = () => {
+    if (y0 === null) return;
+    const fast = dy / Math.max(1, performance.now() - t0) > 0.6;
+    panel.classList.remove("dragging");
+    y0 = null;
+    if (dy > 80 || (fast && dy > 30)) {
+      panel.style.transform = "translateY(100%)";
+      setTimeout(closeHabitSheet, 180);
+    } else panel.style.transform = "";
+  };
+  head.addEventListener("pointerup", end);
+  head.addEventListener("pointercancel", end);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && habitSheet) closeHabitSheet(); });
+
+/* Вибір цілі: зберігаємо одразу, блок на головній оновлюється під шторкою */
+function syncGoalOpts() {
+  const g = Store.getGoal();
+  document.querySelectorAll("#goal-opts [data-goal]").forEach(b => {
+    b.setAttribute("aria-checked", String(+b.dataset.goal === g));
+  });
+}
+$("goal-opts").addEventListener("click", e => {
+  const b = e.target.closest("[data-goal]");
+  if (!b) return;
+  Store.setGoal(+b.dataset.goal);
+  syncGoalOpts();
+  renderGoal(LAST_ANSWERS);
+  track("goal-set", { goal: +b.dataset.goal });
+});
+// Стрілки в групі радіокнопок
+$("goal-opts").addEventListener("keydown", e => {
+  if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+  const opts = [...document.querySelectorAll("#goal-opts [data-goal]")];
+  const i = opts.indexOf(document.activeElement);
+  if (i < 0) return;
+  e.preventDefault();
+  const next = opts[(i + (e.key === "ArrowLeft" || e.key === "ArrowUp" ? opts.length - 1 : 1)) % opts.length];
+  next.focus();
+  next.click();
+});
+$("btn-goal-change").onclick = () => { syncGoalOpts(); openHabitSheet("goal-sheet"); };
+
+/* ---------- нагадування, етап 1: .ics ----------
+   Щотижнева подія з RRULE і сигналом на старті. DTSTART — «плаваючий» локальний час
+   без TZID: календар ставить подію на 19:00 там, де людина зараз, і так найнадійніше
+   імпортують і iOS Calendar, і Google Calendar. UID постійний для розкладу, тож
+   повторний імпорт оновлює подію, а не дублює її (SEQUENCE росте). */
+const ICS_DAYS = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];   // індекс = Date.getDay()
+const REMIND_DEFAULT = { days: ["MO", "TU", "WE", "TH", "FR"], time: "19:00" };
+
+function remindForm() {
+  const days = [...document.querySelectorAll("#remind-days [data-day]")]
+    .filter(b => b.getAttribute("aria-pressed") === "true").map(b => b.dataset.day);
+  return { days, time: $("remind-time").value || REMIND_DEFAULT.time };
+}
+
+function syncRemindForm() {
+  const r = Store.getReminders() || REMIND_DEFAULT;
+  document.querySelectorAll("#remind-days [data-day]").forEach(b => {
+    b.setAttribute("aria-pressed", String(r.days.includes(b.dataset.day)));
+  });
+  $("remind-time").value = r.time;
+  $("btn-remind-ics").disabled = !r.days.length;
+  setMsg($("remind-msg"), Store.getReminders()
+    ? "Збережено: " + remindSummary(r) + ". Змінив розклад — додай у календар ще раз, подія оновиться."
+    : "");
+}
+
+function remindSummary(r) {
+  const ua = { MO: "Пн", TU: "Вт", WE: "Ср", TH: "Чт", FR: "Пт", SA: "Сб", SU: "Нд" };
+  const order = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
+  return order.filter(d => r.days.includes(d)).map(d => ua[d]).join(", ") + " о " + r.time;
+}
+
+$("remind-days").addEventListener("click", e => {
+  const b = e.target.closest("[data-day]");
+  if (!b) return;
+  b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+  $("btn-remind-ics").disabled = !remindForm().days.length;
+  setMsg($("remind-msg"), remindForm().days.length ? "" : "Обери хоча б один день.");
+});
+
+// Текст властивості iCalendar: екрануємо \ ; , і переноси рядків
+const icsText = s => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+
+// Рядки довші за 75 октетів (UTF-8) переносимо: CRLF + пробіл. Багатобайтові літери не ріжемо.
+function icsFold(line) {
+  const enc = new TextEncoder();
+  const out = [];
+  let cur = "", bytes = 0, limit = 75;
+  for (const ch of line) {
+    const n = enc.encode(ch).length;
+    if (bytes + n > limit) {
+      out.push(cur);
+      cur = " "; bytes = 1; limit = 75;
+    }
+    cur += ch; bytes += n;
+  }
+  out.push(cur);
+  return out.join("\r\n");
+}
+
+const pad2 = n => String(n).padStart(2, "0");
+const icsLocal = d => d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) +
+  "T" + pad2(d.getHours()) + pad2(d.getMinutes()) + "00";
+const icsUtc = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+
+function buildIcs(r, now = new Date()) {
+  const [hh, mm] = r.time.split(":").map(Number);
+  // Перша подія — найближчий обраний день, час якого ще не минув: DTSTART має збігатися з RRULE
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm);
+  for (let i = 0; i < 8; i++) {
+    if (r.days.includes(ICS_DAYS[start.getDay()]) && start > now) break;
+    start.setDate(start.getDate() + 1);
+  }
+  const end = new Date(start.getTime() + 10 * 60000);
+  const url = location.origin + location.pathname;
+  const title = "NIVO — 10 хвилин англійської";
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//NIVO//Reminders//UK",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    "UID:" + r.uid,
+    "SEQUENCE:" + (r.seq || 0),
+    "DTSTAMP:" + icsUtc(now),
+    "DTSTART:" + icsLocal(start),
+    "DTEND:" + icsLocal(end),
+    "RRULE:FREQ=WEEKLY;BYDAY=" + ICS_DAYS.filter(d => r.days.includes(d)).join(","),
+    "SUMMARY:" + icsText(title),
+    "DESCRIPTION:" + icsText("Час для англійської: одна сесія — 15 завдань.\nВідкрити NIVO: " + url),
+    "URL:" + url,
+    "BEGIN:VALARM",
+    "ACTION:DISPLAY",
+    "DESCRIPTION:" + icsText(title),
+    "TRIGGER:PT0M",
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ];
+  return lines.map(icsFold).join("\r\n") + "\r\n";
+}
+
+$("btn-remind-ics").onclick = () => {
+  const form = remindForm();
+  if (!form.days.length) { setMsg($("remind-msg"), "Обери хоча б один день.", "error"); return; }
+  const prev = Store.getReminders();
+  const uid = (prev && prev.uid) ||
+    ((crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)) + "@nivo");
+  const r = { ...form, uid, seq: prev ? (prev.seq || 0) + 1 : 0, updated_at: new Date().toISOString() };
+  Store.setReminders(r);
+  const blob = new Blob([buildIcs(r)], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "nivo-nagaduvannia.ics";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  setMsg($("remind-msg"), "Файл завантажено — відкрий його, щоб додати подію: " + remindSummary(r) + ".", "success");
+  track("reminder-ics", { days: r.days.length, time: r.time });
+};
+
+function openReminders() { syncRemindForm(); openHabitSheet("remind-sheet"); }
+$("btn-goal-remind").onclick = openReminders;
+$("btn-remind-menu").onclick = openReminders;
+
+/* ---------- нагадування, етап 2: пуші ----------
+   Вмикається лише тоді, коли в config.js є VAPID_PUBLIC_KEY: без нього шторка
+   така сама, як на етапі 1. Пуш шле Edge Function send-reminders (README → «Пуші»)
+   за розкладом із push_subscriptions, тож це працює лише з акаунтом.
+   Дозвіл на сповіщення питаємо тільки на дотик до перемикача. На iPhone/iPad пуші
+   приходять лише встановленому застосунку — у Safari показуємо підказку
+   й ведемо в шторку встановлення.
+   Текст пуша функція складає зі зведення, яке тут синхронізується: дні поспіль,
+   де закінчується ланцюг і чи виконано ціль сьогодні (pushSyncSummary). */
+const PUSH_KEY = ((window.NIVO_CONFIG || {}).VAPID_PUBLIC_KEY || "").trim();
+let pushOn = false;        // підписка цього браузера є і належить цьому акаунту
+let pushBusy = false;
+let pushSchedTimer = null;
+
+const pushSupported = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const pushSched = () => ({ ...remindForm(), tz: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC" });
+
+// VAPID-ключ у base64url → байти для applicationServerKey
+function pushKeyBytes(b64) {
+  const s = (b64 + "=".repeat((4 - b64.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/");
+  const raw = atob(s);
+  return Uint8Array.from(raw, c => c.charCodeAt(0));
+}
+
+// Реєстрація SW: чекаємо не вічно — без неї підписатися неможливо
+async function pushRegistration() {
+  const reg = await navigator.serviceWorker.getRegistration();
+  if (reg) return reg;
+  return Promise.race([
+    navigator.serviceWorker.ready,
+    new Promise((_, rej) => setTimeout(() => rej(new Error("sw-timeout")), 10000))
+  ]);
+}
+
+async function pushCurrentSub() {
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    return reg ? await reg.pushManager.getSubscription() : null;
+  } catch (e) { return null; }
+}
+
+// Підписка зроблена під інший VAPID-ключ: push-сервіс відхиляє такі пуші (Apple — 400)
+function pushKeyStale(sub) {
+  if (!sub || !sub.options || !sub.options.applicationServerKey) return false;
+  const key = pushKeyBytes(PUSH_KEY), old = new Uint8Array(sub.options.applicationServerKey);
+  return old.length !== key.length || old.some((b, i) => b !== key[i]);
+}
+
+// Ключ змінили, а пуші тут увімкнено — переплітаємо підписку з тим самим розкладом.
+// Раз на запуск. Не вийшло — перемикач стане вимкненим, а шторка попросить увімкнути знову.
+let pushHealing = null;
+let pushHealFailed = false;
+function pushHeal() {
+  if (!pushHealing) pushHealing = pushHealRun().catch(e => console.warn("push heal", e));
+  return pushHealing;
+}
+async function pushHealRun() {
+  if (!PUSH_KEY || !pushSupported() || Notification.permission !== "granted" || !Store.getPushLocal()) return;
+  const sub = await pushCurrentSub();
+  if (!pushKeyStale(sub)) return;
+  const row = await Store.getPushSubscription(sub.endpoint);
+  if (!row) return;   // немає зв'язку або рядка — старе не чіпаємо
+  pushHealFailed = true;
+  const reg = await pushRegistration();
+  await sub.unsubscribe();
+  await Store.deletePushSubscription(sub.endpoint);
+  const fresh = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushKeyBytes(PUSH_KEY) });
+  const res = await Store.savePushSubscription(fresh.toJSON(), { days: row.days, time: row.time_local, tz: pushSched().tz });
+  if (!res.ok) return;
+  pushHealFailed = false;
+  track("push-heal");
+}
+
+function pushSetSwitch(on) {
+  pushOn = on;
+  $("push-switch").setAttribute("aria-checked", String(on));
+}
+
+function pushNote(text, type = "") { setMsg($("push-note"), text, type); }
+
+// Стан блоку в шторці. Викликається при відкритті шторки й після дій
+async function pushRender() {
+  const box = $("push-box");
+  if (!PUSH_KEY) { box.hidden = true; return; }
+  box.hidden = false;
+  if (!Store._pushTable) {
+    // Таблиці на сервері ще немає — показуємо причину, а не ховаємо блок мовчки
+    pushSetSwitch(false);
+    $("push-switch").disabled = true;
+    pushNote("Сповіщення від NIVO ще налаштовуються. Поки що додай подію в календар — кнопка нижче.", "error");
+    return;
+  }
+  $("remind-intro").textContent = "Обери дні й час — NIVO надішле сповіщення, або додай щотижневу подію в календар.";
+  const sw = $("push-switch"), inst = $("push-install");
+  inst.hidden = true;
+  sw.hidden = false;
+  sw.disabled = false;
+
+  if (Store.mode !== "supabase" || !Store.user) {
+    sw.hidden = true;
+    pushNote("Сповіщення від NIVO працюють з акаунтом. Без акаунта — додай подію в календар.");
+    return;
+  }
+  if (isIOS() && !isStandalone()) {
+    sw.hidden = true;
+    pushNote("На iPhone сповіщення працюють, коли NIVO встановлено на екран „Додому“");
+    inst.hidden = false;
+    return;
+  }
+  if (!pushSupported()) {
+    sw.hidden = true;
+    pushNote("Цей браузер не вміє показувати сповіщення — додай подію в календар.");
+    return;
+  }
+
+  // Швидко — з пристрою, потім звіряємо з браузером і сервером
+  pushSetSwitch(!!Store.getPushLocal());
+  if (Notification.permission === "denied") {
+    pushSetSwitch(false);
+    sw.disabled = true;
+    pushNote("Сповіщення заблоковано в налаштуваннях браузера. Дозволь їх для цього сайту — і ввімкни тут знову.", "error");
+    return;
+  }
+  await pushHeal();
+  const sub = await pushCurrentSub();
+  const row = sub && Notification.permission === "granted" ? await Store.getPushSubscription(sub.endpoint) : null;
+  if (!Store._pushTable) { box.hidden = true; return; }
+  pushSetSwitch(!!row);
+  if (row) Store.setPushLocal(sub.endpoint);
+  else if (Store.getPushLocal()) Store.setPushLocal(null);
+  pushNote(row ? "Увімкнено: " + remindSummary({ days: row.days || [], time: row.time_local }) + "."
+    : pushHealFailed ? "Сповіщення оновилися — увімкни їх ще раз." : "", !row && pushHealFailed ? "error" : "");
+}
+
+// Розклад з форми зберігаємо й локально — шторка відкриється з ним же
+function pushKeepSchedule(s) {
+  const prev = Store.getReminders();
+  Store.setReminders({ ...(prev || {}), days: s.days, time: s.time });
+}
+
+async function pushEnable() {
+  const s = pushSched();
+  if (!s.days.length) { pushNote("Обери хоча б один день.", "error"); return; }
+  // Дозвіл — лише тут, на дотик
+  let perm = Notification.permission;
+  if (perm !== "granted") perm = await Notification.requestPermission();
+  if (perm !== "granted") {
+    track("push-denied", { perm });
+    pushSetSwitch(false);
+    if (perm === "denied") {
+      $("push-switch").disabled = true;
+      pushNote("Сповіщення заблоковано. Дозволь їх для цього сайту в налаштуваннях браузера — і ввімкни тут знову.", "error");
+    } else pushNote("Без дозволу сповіщення не прийдуть. Спробуй ще раз, коли будеш готовий.");
+    return;
+  }
+  pushNote("Вмикаю…");
+  let sub;
+  try {
+    const reg = await pushRegistration();
+    const key = pushKeyBytes(PUSH_KEY);
+    sub = await reg.pushManager.getSubscription();
+    // Підписка з іншим VAPID-ключем (ключ змінили) — переплітаємо
+    if (pushKeyStale(sub)) { await sub.unsubscribe(); sub = null; }
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+  } catch (e) {
+    console.warn("push subscribe", e);
+    pushSetSwitch(false);
+    pushNote("Не вдалося підписатися на сповіщення в цьому браузері. Спробуй пізніше або додай подію в календар.", "error");
+    return;
+  }
+  const res = await Store.savePushSubscription(sub.toJSON(), s);
+  if (!res.ok) {
+    pushSetSwitch(false);
+    if (res.error === "unavailable") {
+      // Таблиці на сервері ще немає (міграцію не виконано) — пояснюємо, а не ховаємо мовчки
+      try { await sub.unsubscribe(); } catch (e) { /* не страшно */ }
+      $("push-switch").disabled = true;
+      pushNote("Сповіщення від NIVO ще налаштовуються. Поки що додай подію в календар — кнопка нижче.", "error");
+      return;
+    }
+    pushNote("Не вдалося зберегти розклад. Перевір зв’язок і спробуй ще раз.", "error");
+    return;
+  }
+  pushHealFailed = false;
+  pushKeepSchedule(s);
+  pushSetSwitch(true);
+  pushNote("Увімкнено: " + remindSummary(s) + ". Нагадаємо в цей час.", "success");
+  track("push-on", { days: s.days.length, time: s.time });
+  pushSyncSummary(goalState(LAST_ANSWERS));
+}
+
+async function pushDisable() {
+  const sub = await pushCurrentSub();
+  const endpoint = (sub && sub.endpoint) || (Store.getPushLocal() || {}).endpoint;
+  await Store.deletePushSubscription(endpoint);
+  try { if (sub) await sub.unsubscribe(); } catch (e) { /* браузер уже забув підписку */ }
+  pushSetSwitch(false);
+  pushNote("Сповіщення вимкнено.");
+  track("push-off");
+}
+
+$("push-switch").onclick = async () => {
+  if (pushBusy) return;
+  pushBusy = true;
+  $("push-switch").disabled = true;
+  try {
+    if (pushOn) await pushDisable();
+    else await pushEnable();
+  } finally {
+    pushBusy = false;
+    if (Notification.permission !== "denied" && Store._pushTable !== false) $("push-switch").disabled = false;
+  }
+};
+
+// Змінили дні чи час при увімкнених пушах — оновлюємо рядок (з паузою, щоб
+// не писати на кожен дотик)
+function pushScheduleChanged() {
+  if (!pushOn) return;
+  clearTimeout(pushSchedTimer);
+  pushSchedTimer = setTimeout(async () => {
+    const s = pushSched();
+    if (!s.days.length) return;   // «Обери хоча б один день» уже показано
+    const endpoint = (Store.getPushLocal() || {}).endpoint;
+    const ok = await Store.updatePushSchedule(endpoint, s);
+    if (ok) pushKeepSchedule(s);
+    pushNote(ok ? "Розклад сповіщень оновлено: " + remindSummary(s) + "."
+      : "Не вдалося оновити розклад сповіщень. Спробуй ще раз.", ok ? "success" : "error");
+  }, 600);
+}
+$("remind-days").addEventListener("click", e => { if (e.target.closest("[data-day]")) pushScheduleChanged(); });
+$("remind-time").addEventListener("change", pushScheduleChanged);
+
+$("push-install").onclick = () => { closeHabitSheet(); openInstallSheet(); };
+
+// Зведення цілі для тексту пуша; викликається з renderGoal / renderGoalResult
+function pushSyncSummary(st) {
+  if (!PUSH_KEY || !st) return;
+  const now = new Date();
+  const today = Store.localDay(now);
+  const yesterday = Store.localDay(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+  const summary = {
+    streak_days: st.days,
+    streak_through: st.days ? (st.met ? today : yesterday) : null,
+    goal_met_on: st.met ? today : null
+  };
+  // Спершу лагодимо підписку, щоб зведення потрапило вже в новий рядок
+  pushHeal().then(() => Store.syncPushSummary(summary));
+}
+
+function openRemindersPush() {
+  openReminders();
+  if (!PUSH_KEY) return;
+  // Розклад, збережений лише для пушів (без .ics), не підписуємо «додай у календар ще раз»
+  if (!(Store.getReminders() || {}).uid) setMsg($("remind-msg"), "");
+  pushRender();
+}
+$("btn-goal-remind").onclick = openRemindersPush;
+$("btn-remind-menu").onclick = openRemindersPush;
+
+/* ---------- встановлення PWA ----------
+   Пропонуємо не з першого візиту: картка на головній з'являється після першої
+   звичайної сесії, «Не зараз» ховає її на 7 днів. У меню аватара пункт
+   «Встановити застосунок» доступний завжди, поки встановлення можливе.
+   Chromium (Android, десктоп) дає beforeinstallprompt: ховаємо системну плашку
+   й показуємо свій запит за кнопкою. На iPhone/iPad такої події немає —
+   кнопка відкриває шторку з трьома кроками через «Поділитися». */
+const INSTALL_SNOOZE_KEY = "nivo.installSnooze";
+const INSTALL_SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
+let installPrompt = null;      // відкладена подія beforeinstallprompt; prompt() працює лише раз
+let installDone = false;       // appinstalled у цій вкладці: вона сама лишається в браузері
+let installSessions = 0;       // звичайних сесій завершено (оновлює renderHome)
+let installCardTracked = false;
+let installSheetOpen = false;
+let installReturnFocus = null;
+
+function isStandalone() {
+  try {
+    if (window.matchMedia && matchMedia("(display-mode: standalone)").matches) return true;
+  } catch (e) { /* старі браузери без matchMedia */ }
+  return navigator.standalone === true;
+}
+
+// iPadOS у режимі «як на комп'ютері» називає себе Mac, але має сенсорний екран
+function isIOS() {
+  const ua = navigator.userAgent || "";
+  return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+}
+
+function canInstall() {
+  if (installDone || isStandalone()) return false;
+  return !!installPrompt || isIOS();
+}
+
+const installPlatform = () => installPrompt ? "prompt" : "ios";
+
+function installSnoozed() {
+  try { return Number(localStorage.getItem(INSTALL_SNOOZE_KEY) || 0) > Date.now(); }
+  catch (e) { return false; }
+}
+
+function snoozeInstall() {
+  try { localStorage.setItem(INSTALL_SNOOZE_KEY, String(Date.now() + INSTALL_SNOOZE_MS)); } catch (e) {}
+}
+
+// Викликається з renderHome (з кількістю сесій) і на події встановлення (без аргументу)
+function renderInstall(sessions) {
+  if (typeof sessions === "number") installSessions = sessions;
+  const can = canInstall();
+  $("btn-install-menu").hidden = !can;
+  const show = can && installSessions > 0 && !installSnoozed();
+  $("install-card").hidden = !show;
+  if (show && !installCardTracked) {
+    installCardTracked = true;
+    track("install-card", { platform: installPlatform() });
+  }
+}
+
+async function startInstall(from) {
+  track("install-click", { from, platform: installPlatform() });
+  if (installPrompt) {
+    const ev = installPrompt;
+    installPrompt = null;
+    try {
+      ev.prompt();
+      const choice = await ev.userChoice;
+      const outcome = choice && choice.outcome;
+      track("install-outcome", { outcome: outcome || "unknown" });
+      // Відмовились у системному вікні — картка не нагадує ще 7 днів, як після «Не зараз»
+      if (outcome === "dismissed") snoozeInstall();
+    } catch (e) { /* запит уже використано або браузер його скасував */ }
+    renderInstall();
+    return;
+  }
+  if (isIOS()) openInstallSheet();
+}
+
+function openInstallSheet() {
+  if (installSheetOpen) return;
+  const active = document.activeElement;
+  // З меню аватара фокус повертаємо на аватар: сам пункт ховається разом із меню
+  installReturnFocus = active && active.closest && active.closest(".avatar-menu") ? $("avatar-btn") : active;
+  closeAvatarMenu();
+  $("install-sheet-panel").style.transform = "";
+  $("install-sheet").hidden = false;
+  document.body.classList.add("sheet-open");
+  installSheetOpen = true;
+  track("install-ios-sheet");
+  $("install-sheet-close").focus({ preventScroll: true });
+}
+
+function closeInstallSheet() {
+  if (!installSheetOpen) return;
+  installSheetOpen = false;
+  $("install-sheet").hidden = true;
+  if (!sheetOpen) document.body.classList.remove("sheet-open");
+  const f = installReturnFocus;
+  installReturnFocus = null;
+  if (f && f.focus && document.contains(f)) f.focus({ preventScroll: true });
+}
+
+// Свайп униз за «ручку» — як у шторки теорії, але без запису в історію
+(function installSheetDrag() {
+  const head = $("install-sheet-head"), panel = $("install-sheet-panel");
+  let y0 = null, t0 = 0, dy = 0;
+  head.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    y0 = e.clientY; t0 = performance.now(); dy = 0;
+    panel.classList.add("dragging");
+    head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener("pointermove", e => {
+    if (y0 === null) return;
+    dy = Math.max(0, e.clientY - y0);
+    panel.style.transform = `translateY(${dy}px)`;
+  });
+  const end = () => {
+    if (y0 === null) return;
+    const fast = dy / Math.max(1, performance.now() - t0) > 0.6;
+    panel.classList.remove("dragging");
+    y0 = null;
+    if (dy > 120 || (fast && dy > 30)) {
+      panel.style.transform = "translateY(100%)";
+      setTimeout(closeInstallSheet, 180);
+    } else {
+      panel.style.transform = "";
+    }
+  };
+  head.addEventListener("pointerup", end);
+  head.addEventListener("pointercancel", end);
+})();
+
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  installPrompt = e;
+  renderInstall();
+});
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  installDone = true;
+  closeInstallSheet();
+  renderInstall();
+});
+
+$("btn-install").onclick = () => startInstall("card");
+$("btn-install-menu").onclick = () => startInstall("menu");
+$("btn-install-later").onclick = () => {
+  snoozeInstall();
+  track("install-later");
+  $("install-card").hidden = true;
+  $("btn-start").focus({ preventScroll: true });
+};
+$("install-sheet-close").onclick = closeInstallSheet;
+$("install-sheet-ok").onclick = closeInstallSheet;
+$("install-sheet-backdrop").onclick = closeInstallSheet;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && installSheetOpen) closeInstallSheet(); });
+
+/* Фокус не виходить за межі відкритої шторки (усі шторки — aria-modal) */
+document.addEventListener("keydown", e => {
+  if (e.key !== "Tab") return;
+  const sheet = [...document.querySelectorAll(".sheet")].find(s => !s.hidden);
+  if (!sheet) return;
+  const items = [...sheet.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")]
+    .filter(el => !el.disabled && el.offsetParent !== null);
+  if (!items.length) return;
+  const first = items[0], last = items[items.length - 1];
+  if (!sheet.contains(document.activeElement)) { e.preventDefault(); first.focus(); return; }
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 
 /* ---------- головний екран ---------- */
 // найдовший ланцюг is_correct поспіль у хронологічному масиві відповідей
@@ -941,6 +1800,10 @@ async function renderHome() {
   renderHomeTheory(LAST_WEAK);
   renderLevelBadge(LAST_ANSWERS);
   renderLevelMenu();
+  renderLevelProgress(LAST_ANSWERS);
+  renderDomainChip();
+  renderGoal(LAST_ANSWERS);
+  renderInstall(stats.sessions.length);
 }
 
 /* ---------- бейдж рівня ---------- */
@@ -1207,6 +2070,8 @@ $("newpass-submit").onclick = async () => {
 };
 
 $("auth-skip").onclick = async () => {
+  await BANK_READY;   // натиснули ще під час завантаження — чекаємо банк, інакше онбординг без питань
+  guestChosen = true;
   Store.useGuest();
   if (needsOnboarding()) {
     Onboard.start(BANK, async () => { await renderHome(); show("home"); });
@@ -1309,9 +2174,15 @@ function renderLevelMenu() {
       estEl.innerHTML = `Оцінка додатка: <b>${st.estimate}</b> — ${rel}.`;
     }
   }
+  renderMenuPath();   // шлях до наступного рівня (розділ «твій прогрес»)
 }
 
 $("btn-signout").onclick = async () => {
+  // Пуші належать акаунту: після виходу цей браузер не має отримувати чужі нагадування.
+  // Поки сесія ще жива — видаляємо рядок і відписуємо браузер.
+  if (Store.getPushLocal && Store.getPushLocal()) {
+    try { await pushDisable(); } catch (e) { console.warn("push off on signout", e); }
+  }
   await Store.signOut();
   // Рівень належить акаунту, а не браузеру. Якби він лишався, наступна людина
   // на цьому пристрої отримала б його в гостьовому режимі без самооцінки —
@@ -1355,6 +2226,9 @@ function goNext() {
 btnNext.onclick = goNext;
 
 async function quitSession() {
+  if (currentScreen !== "play") return;   // уже вийшли (кнопка й системне «назад» разом)
+  navReset();
+  show("home");   // одразу, щоб повторне «назад» не запустило вихід удруге
   if (answersLog.length) {
     session.total = answersLog.length;
     if (PRACTICE) await Store.savePractice(answersLog);
@@ -1369,6 +2243,7 @@ $("btn-again").onclick = () => PRACTICE ? startTopicSession(PRACTICE) : startSes
 $("btn-theory").onclick = openTheoryList;
 $("btn-topbar-back").onclick = () => navBack(goHomeFromTheory);
 $("btn-theory-back").onclick = () => navBack(() => theoryFrom === "list" ? show("theory-list", { scroll: listScroll })
+  : theoryFrom === "tenses" ? show("tense-map", { scroll: mapScroll })
   : theoryFrom === "result" ? show("result") : goHomeFromTheory());
 $("th-sheet-close").onclick = () => closeSheet();
 $("th-sheet-back").onclick = () => closeSheet();
@@ -1376,7 +2251,7 @@ $("th-sheet-backdrop").onclick = () => closeSheet();
 document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetOpen) closeSheet(); });
 $("btn-theory-practice").onclick = () => theoryCard && startTopicSession(theoryCard);
 
-$("btn-home").onclick = async () => { await renderHome(); show("home"); };
+$("btn-home").onclick = async () => { navReset(); await renderHome(); show("home"); };
 
 function closeExportModal() {
   $("export-modal").hidden = true;
@@ -1413,6 +2288,240 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !$("export-modal").hidden) closeExportModal();
 });
 
+/* ---------- твій прогрес: точність за рівнями й шлях до наступного ----------
+   Точність — лише за відповідями звичайних сесій на питання, що годують рівень
+   (LEVEL_BY_ID: без паків "scored": false; вправи з теми в answers не пишуться).
+   Шлях до наступного рівня — Level.promotionPath: та сама арифметика, що
+   й у Level.compute (вікна, пороги, підтвердження). Викликати після compute. */
+const PROGRESS_MIN = 5;   // менше відповідей на рівні — відсоток ще нічого не каже
+
+function plural(n, one, few, many) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+}
+
+function accuracyByLevel(answers) {
+  const by = {};
+  Level.ORDER.forEach(lv => { by[lv] = { n: 0, ok: 0 }; });
+  (answers || []).forEach(a => {
+    const lv = a && LEVEL_BY_ID[a.question_id];
+    if (!lv || !by[lv]) return;
+    by[lv].n++;
+    if (a.is_correct) by[lv].ok++;
+  });
+  return by;
+}
+
+/* Рядок про шлях до наступного рівня. short — для меню аватара: лише скільки
+   відповідей, без проміжного результату перевірки (в авто його не світимо). */
+function pathText(pp, { short = false } = {}) {
+  if (!pp) return "";
+  const cur = Level.current();
+  if (pp.status === "top") {
+    if (short) return "";
+    return cur.locked
+      ? `Рівень обрано вручну. Оцінка додатка — ${pp.est}, найвищий рівень у NIVO.`
+      : `${pp.est} — найвищий рівень у NIVO. Далі — тримати точність.`;
+  }
+  if (pp.status === "pending") return short ? "" : "Перевірка рівня — після наступної сесії.";
+  if (pp.status === "falling") {
+    // В авто зниження не анонсуємо (див. LEVEL-SPEC «Що бачить користувач»)
+    if (short || !cur.locked) return short ? "" : `Шлях до ${pp.next} покажемо після наступної перевірки рівня.`;
+    return `Оцінка ${pp.est}: у поточній перевірці замало правильних — до ${pp.next} поки не рахуємо.`;
+  }
+
+  const n = pp.minAnswers;
+  const unit = pp.probing ? plural(n, "проба", "проби", "проб") : plural(n, "відповідь", "відповіді", "відповідей");
+  const sessions = pp.probing ? ` (≈ ${Math.ceil(n / Level.CFG.PROBES)} ${plural(Math.ceil(n / Level.CFG.PROBES), "сесія", "сесії", "сесій")})` : "";
+  const who = cur.locked ? `Оцінка додатка: до ${pp.next}` : `До ${pp.next}`;
+  const head = `${who} — ≈ ${n} ${unit} рівня ${pp.est}${sessions}`;
+  if (short) return head + ".";
+
+  const upPct = Math.round(Level.CFG.UP * 100), fastPct = Math.round(Level.CFG.FAST_UP * 100);
+  const unitSize = pp.probing ? plural(pp.size, "проба", "проби", "проб") : plural(pp.size, "відповідь", "відповіді", "відповідей");
+  const two = `дві перевірки поспіль по ${pp.size} ${unitSize} з точністю від ${upPct}%`;
+  let text;
+  if (pp.canUp && pp.upDone + 1 >= pp.upNeed) {
+    text = `${head}: у цій перевірці треба ${pp.needUp} правильних із ${pp.size} (від ${upPct}%).`;
+  } else if (pp.canFast) {
+    text = `${head}: у цій перевірці треба ${pp.needFast} правильних із ${pp.size} (від ${fastPct}%)` +
+           (pp.canUp ? ` — або ${two}.` : ".");
+  } else if (pp.canUp) {
+    text = `${head}: ${two}.`;
+  } else {
+    text = `${head}. Поточна перевірка вже не зарахується (треба було б ${pp.needUp} правильних із ${pp.size}); ` +
+           `далі — перевірка від ${fastPct}% або ${two}.`;
+  }
+  if (cur.locked) text = "Рівень обрано вручну — сам він не зміниться. " + text;
+  return text;
+}
+
+function renderLevelProgress(answers) {
+  const box = $("lvl-progress");
+  if (!box || !window.Level) return;
+  const cur = Level.current();
+  const by = accuracyByLevel(answers);
+  const any = Level.ORDER.some(lv => by[lv].n > 0);
+  box.hidden = !cur.level && !any;
+  if (box.hidden) return;
+
+  const bars = $("lvl-progress-bars");
+  bars.innerHTML = "";
+  Level.ORDER.forEach(lv => {
+    const d = by[lv];
+    const enough = d.n >= PROGRESS_MIN;
+    const acc = d.n ? d.ok / d.n : null;
+    const isCur = lv === cur.level;
+    const isEst = cur.locked && lv === cur.est && cur.est !== cur.level;
+    const tag = isCur ? (cur.locked ? "обраний" : "твій рівень") : isEst ? "оцінка" : "";
+    const row = NivoUI.createCategoryBar({
+      name: lv,
+      accuracy: acc,
+      value: d.n ? `${Math.round(acc * 100)}%` : "—"
+    });
+    row.classList.add("lvl-bar");
+    row.dataset.level = lv;
+    row.classList.toggle("cur", isCur);
+    row.classList.toggle("few", d.n > 0 && !enough);
+    const name = row.querySelector(".tbar-name");
+    name.textContent = "";
+    const b = document.createElement("b");
+    b.textContent = lv;
+    name.append(b, " " + (d.n ? `${d.n} ${plural(d.n, "відповідь", "відповіді", "відповідей")}` : "ще немає"));
+    if (tag) {
+      const t = document.createElement("span");
+      t.className = "lvl-tag";
+      t.textContent = tag;
+      name.append(t);
+    }
+    // Для читачів екрана — одне речення замість трьох шматків
+    row.setAttribute("role", "listitem");
+    row.setAttribute("aria-label", `${lv}: ` +
+      (d.n ? `точність ${Math.round(acc * 100)}%, ${d.n} ${plural(d.n, "відповідь", "відповіді", "відповідей")}` : "відповідей ще немає") +
+      (d.n && !enough ? ", замало даних" : "") + (tag ? `, ${tag}` : ""));
+    [...row.children].forEach(c => c.setAttribute("aria-hidden", "true"));
+    bars.appendChild(row);
+  });
+
+  const pp = cur.level ? Level.promotionPath(answers, LEVEL_BY_ID) : null;
+  $("lvl-path").textContent = pathText(pp);
+  const win = $("lvl-window");
+  if (pp && pp.status === "path" && pp.fresh >= PROGRESS_MIN) {
+    win.textContent = `Поточна перевірка: ${pp.fresh} з ${pp.size} відповідей, правильних ${pp.freshOk}.`;
+  } else if (pp && pp.status === "path") {
+    win.textContent = `Поточна перевірка: ${pp.fresh} з ${pp.size} відповідей — точність покажемо від ${PROGRESS_MIN}.`;
+  } else win.textContent = "";
+}
+
+/* Той самий шлях коротко — у меню аватара, другим рядком у #level-est
+   (renderLevelMenu щоразу перезаписує його вміст, тож дублів не буває) */
+function renderMenuPath() {
+  const el = $("level-est");
+  if (!el || !window.Level || !Level.current().level) return;
+  const text = pathText(Level.promotionPath(LAST_ANSWERS, LEVEL_BY_ID), { short: true });
+  if (!text) return;
+  const span = document.createElement("span");
+  span.className = "level-path";
+  span.textContent = text;
+  el.append(span);
+}
+
+/* ---------- сфера англійської ----------
+   Вибір у меню аватара (шторка .habit-sheet — той самий патерн, що й денна ціль).
+   Сфера лише перерозподіляє місця звичайної сесії всередині пулу рівня:
+   щонайменше DOMAIN_MIN з SESSION_LEN — зі сфери, решта — з general. Проби
+   й «Повторення» обираються раніше й не змінюються. На скоринг не впливає:
+   LEVEL_BY_ID будується з паків і "scored", сфери там немає. */
+const DOMAIN_MIN = 8;
+const DOMAIN_UA = {   // підміняється назвами з banks/index.json у loadBank
+  general: "Загальна", it: "IT", business: "Робота і бізнес", travel: "Подорожі", daily: "Побут"
+};
+
+/* pool — пул рівня без проб і повторень; n — скільки місць лишилось;
+   fixed — уже обрані проби й повторення (їхні питання сфери теж рахуються). */
+function domainRest(pool, n, fixed, top) {
+  const d = Store.getDomain();
+  if (d === "general" || n <= 0) return top(pool, n);
+  const have = fixed.filter(q => q.domain === d).length;
+  const taken = new Set();
+  const take = list => { list.forEach(q => taken.add(q.id)); return list; };
+  // Питань сфери на рівні буває лише кілька десятків, тож спершу ті, яких не було
+  // у двох останніх сесіях, і лише потім — нещодавні (як у pickWeak).
+  const want = Math.min(n, Math.max(0, DOMAIN_MIN - have));
+  const recent = Store.getRecentQids();
+  const fresh = take(top(pool.filter(q => q.domain === d && !recent.has(q.id)), want));
+  // Нещодавні питання сфери не повторюємо, щоб сесії не ставали однаковими:
+  // якщо свіжих не вистачає — решту дає general (нещодавні сфери — лише як останній запас).
+  const half = Math.ceil(want / 2);
+  const mine = fresh.length >= half ? fresh
+    : [...fresh, ...take(top(pool.filter(q => q.domain === d && !taken.has(q.id)), half - fresh.length))];
+  const gen = take(top(pool.filter(q => q.domain === "general" && !taken.has(q.id)), n - mine.length));
+  // Запас, якщо general не вистачило: спершу ще зі сфери, потім будь-що з пулу
+  const extra = take(top(pool.filter(q => q.domain === d && !taken.has(q.id)), n - mine.length - gen.length));
+  const other = top(pool.filter(q => !taken.has(q.id)), n - mine.length - gen.length - extra.length);
+  if (mine.length + have < DOMAIN_MIN) {
+    console.info(`сфера ${d}: на рівні лише ${mine.length + have} питань сфери замість ${DOMAIN_MIN}, решту добрали з general`);
+  }
+  return shuffle([...mine, ...gen, ...extra, ...other]);
+}
+
+/* Попередження, коли для сфери на рівні замало питань: щоб людина не дивувалась,
+   чому прикладів зі сфери в сесії мало. */
+function renderDomainThin() {
+  const d = Store.getDomain(), el = $("domain-thin");
+  const lv = window.Level ? Level.current().level : null;
+  if (d === "general" || !lv) { el.hidden = true; return; }
+  const n = BANK.filter(q => q.domain === d && q.level === lv).length;
+  el.hidden = n >= DOMAIN_MIN * 2;
+  if (!el.hidden) el.textContent = n
+    ? `На рівні ${lv} для сфери «${DOMAIN_UA[d] || d}» поки лише ${n} ${plural(n, "питання", "питання", "питань")} — решту сесії доберемо із загальної англійської.`
+    : `На рівні ${lv} для сфери «${DOMAIN_UA[d] || d}» питань поки немає — сесії будуть із загальної англійської. Ми додамо їх згодом.`;
+}
+
+function syncDomainOpts() {
+  renderDomainThin();
+  const d = Store.getDomain();
+  document.querySelectorAll("#domain-opts [data-domain]").forEach(b => {
+    b.setAttribute("aria-checked", String(b.dataset.domain === d));
+    const lab = b.querySelector("b");
+    if (lab && DOMAIN_UA[b.dataset.domain]) lab.textContent = DOMAIN_UA[b.dataset.domain];
+  });
+}
+
+function renderDomainChip() {
+  const d = Store.getDomain();
+  $("domain-chip-name").textContent = DOMAIN_UA[d] || d;
+  $("domain-chip").hidden = false;
+}
+
+function openDomainSheet() { syncDomainOpts(); openHabitSheet("domain-sheet"); }
+
+$("domain-opts").addEventListener("click", async e => {
+  const b = e.target.closest("[data-domain]");
+  if (!b) return;
+  const d = b.dataset.domain;
+  if (d === Store.getDomain()) return;
+  const saved = Store.setDomain(d);   // на пристрої — одразу, у профіль — у фоні
+  syncDomainOpts();
+  renderDomainChip();
+  track("domain-set", { domain: d });
+  await saved;
+});
+$("domain-opts").addEventListener("keydown", e => {
+  if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+  const opts = [...document.querySelectorAll("#domain-opts [data-domain]")];
+  const i = opts.indexOf(document.activeElement);
+  if (i < 0) return;
+  e.preventDefault();
+  const next = opts[(i + (e.key === "ArrowLeft" || e.key === "ArrowUp" ? opts.length - 1 : 1)) % opts.length];
+  next.focus();
+  next.click();
+});
+$("btn-domain-menu").onclick = openDomainSheet;
+$("btn-domain-chip").onclick = openDomainSheet;
+
 /* ---------- старт ---------- */
 Store.onPasswordRecovery(() => {
   setMsg($("newpass-msg"), "");
@@ -1420,10 +2529,17 @@ Store.onPasswordRecovery(() => {
   show("newpass");
 });
 
+/* Банк і теорія — до будь-якої дії гостя. guestChosen: людина вже натиснула
+   «Спробувати без акаунта», поки вантажилось, — тоді не повертаємо її на екран входу. */
+let BANK_READY_DONE;
+const BANK_READY = new Promise(r => { BANK_READY_DONE = r; });
+let guestChosen = false;
+
 (async function () {
   try {
     await loadBank();
     await loadTheory();
+    BANK_READY_DONE();
   } catch (e) {
     console.error(e);
     document.body.innerHTML =
@@ -1434,6 +2550,7 @@ Store.onPasswordRecovery(() => {
     return;
   }
   const u = await Store.init();
+  if (guestChosen) return;
   if (u) {
     await enterAccount();
   } else {
@@ -1446,6 +2563,7 @@ Store.onPasswordRecovery(() => {
    перезавантаження сторінки лишав би людину взагалі без рівня. */
 async function enterAccount() {
   await syncLevelFromProfile();
+  await Store.syncDomain();   // сфера з профілю (розділ «сфера англійської»)
   if (needsOnboarding()) {
     Onboard.start(BANK, async () => { await renderHome(); show("home"); });
     return;

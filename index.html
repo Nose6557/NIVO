@@ -62,7 +62,10 @@
               <button type="button" data-lv="C2">C2</button>
             </div>
             <p class="note dim level-est" id="level-est"></p>
+            <button class="btn ghost" id="btn-remind-menu" type="button">Нагадування</button>
             <div class="menu-foot">
+              <button class="btn ghost" id="btn-domain-menu" type="button">Сфера англійської</button>
+              <button class="btn ghost" id="btn-install-menu" type="button" hidden>Встановити застосунок</button>
               <button class="btn ghost" id="btn-retest">Пройти тест рівня</button>
               <button class="link-btn" id="btn-signout" type="button">Вийти</button>
             </div>
@@ -180,6 +183,28 @@
           <button class="btn primary big" id="btn-start">Почати сесію</button>
           <button class="btn ghost" id="btn-weak">Тренувати слабкі місця</button>
         </div>
+        <!-- Сфера англійської: обрана сфера й посилання на шторку. Заповнює app.js -->
+        <p class="domain-chip" id="domain-chip" hidden>
+          <button class="link-btn" id="btn-domain-chip" type="button">
+            Сфера: <b id="domain-chip-name">Загальна</b> · змінити
+          </button>
+        </p>
+        <!-- Денна ціль: прогрес за сьогодні й дні поспіль. Заповнює app.js -->
+        <div class="goal" id="goal" hidden>
+          <svg class="goal-ring" viewBox="0 0 40 40" aria-hidden="true">
+            <circle class="goal-track" cx="20" cy="20" r="16"/>
+            <circle class="goal-arc" id="goal-arc" cx="20" cy="20" r="16" pathLength="100" stroke-dasharray="0 100"/>
+            <path class="goal-check" d="M14 20.5l4 4 8-9"/>
+          </svg>
+          <div class="goal-text">
+            <p class="goal-today" id="goal-today">Сьогодні 0 / 15</p>
+            <p class="goal-days" id="goal-days">Днів поспіль: 0</p>
+          </div>
+          <div class="goal-links">
+            <button class="link-btn" id="btn-goal-change" type="button" aria-label="Змінити денну ціль">Змінити</button>
+            <button class="link-btn" id="btn-goal-remind" type="button">Нагадування</button>
+          </div>
+        </div>
         <div class="stat-block">
           <div class="stat"><span class="stat-num" id="s-sessions">0</span><span class="stat-lab">сесій</span></div>
           <div class="stat"><span class="stat-num" id="s-answers">0</span><span class="stat-lab">відповідей</span></div>
@@ -188,6 +213,25 @@
         </div>
       </div>
 
+    <!-- Встановлення PWA: картка після першої сесії, показує app.js (розділ «встановлення PWA») -->
+    <div class="install-card" id="install-card" role="region" aria-labelledby="install-card-title" hidden>
+      <div class="install-head">
+        <svg class="mark-glyph" viewBox="0 0 512 512" aria-hidden="true">
+          <rect x="99" y="270" width="86" height="143" rx="18" fill="#ffcc00"/>
+          <rect x="213" y="200" width="86" height="213" rx="18" fill="#00c0e8"/>
+          <rect x="327" y="130" width="86" height="283" rx="18" fill="#6155f5"/>
+        </svg>
+        <div>
+          <h2 class="install-title" id="install-card-title">Встанови NIVO на телефон</h2>
+          <p class="note dim">Відкривається одним дотиком і працює без інтернету. А згодом — нагадування про заняття.</p>
+        </div>
+      </div>
+      <div class="install-actions">
+        <button class="btn primary" id="btn-install" type="button">Встановити</button>
+        <button class="link-btn" id="btn-install-later" type="button">Не зараз</button>
+      </div>
+    </div>
+
     <div class="th-home" id="th-home" hidden>
       <div class="temper-head">
         <h2>Теорія</h2>
@@ -195,6 +239,17 @@
       </div>
       <div class="th-chips" id="th-home-chips"></div>
       <button class="btn ghost" id="btn-theory">Усі теми</button>
+    </div>
+
+    <!-- Твій прогрес: точність за рівнями A1–C2 і шлях до наступного. Заповнює app.js -->
+    <div class="temper lvl-progress" id="lvl-progress" role="region" aria-labelledby="lvl-progress-title" hidden>
+      <div class="temper-head">
+        <h2 id="lvl-progress-title">Твій прогрес</h2>
+        <p class="note dim">Точність за рівнями питань — у звичайних сесіях.</p>
+      </div>
+      <div id="lvl-progress-bars" class="temper-bars" role="list"></div>
+      <p class="lvl-path" id="lvl-path"></p>
+      <p class="note dim lvl-window" id="lvl-window"></p>
     </div>
 
     <div class="temper">
@@ -240,9 +295,22 @@
   <div class="shell narrow th-lib">
     <h1>Теорія</h1>
     <p class="note dim">Обери тему — прочитай коротке пояснення й одразу потренуйся.</p>
+    <button type="button" class="tmap-entry" id="btn-tense-map" hidden>
+      <span class="tmap-entry-t">Мапа часів</span>
+      <span class="tmap-entry-s">Усі часи за рівнями і твоя точність у кожному</span>
+    </button>
     <button type="button" class="th-weak-btn" id="th-weak" aria-pressed="false" hidden></button>
     <div class="seg-row" id="th-levels" role="group" aria-label="Рівень тем"></div>
     <div id="th-list"></div>
+  </div>
+</section>
+
+<!-- ЕКРАН: мапа часів — картки категорії «Часи» за рівнями з точністю -->
+<section id="screen-tense-map" class="screen">
+  <div class="shell narrow th-lib tmap">
+    <h1>Мапа часів</h1>
+    <p class="note dim">Точність — за відповідями у звичайних сесіях. Натисни на час, щоб відкрити правило.</p>
+    <div id="tmap-list"></div>
   </div>
 </section>
 
@@ -282,6 +350,141 @@
   </div>
 </div>
 
+<!-- Шторка денної цілі -->
+<div class="sheet habit-sheet" id="goal-sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="goal-sheet-title">
+    <div class="sheet-head">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <button class="icon-btn" type="button" data-close aria-label="Закрити">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <h2 class="habit-title" id="goal-sheet-title">Денна ціль</h2>
+      <p class="note dim">Скільки відповідей на день. Рахуються і сесії, і вправи з теми.</p>
+      <div class="goal-opts" id="goal-opts" role="radiogroup" aria-labelledby="goal-sheet-title">
+        <button type="button" role="radio" data-goal="10" aria-checked="false"><b>10</b><span>коротко</span></button>
+        <button type="button" role="radio" data-goal="15" aria-checked="false"><b>15</b><span>одна сесія</span></button>
+        <button type="button" role="radio" data-goal="30" aria-checked="false"><b>30</b><span>дві сесії</span></button>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary" type="button" data-close>Готово</button>
+    </div>
+  </div>
+</div>
+
+<!-- Шторка нагадувань: етап 1 — повторювана подія в календар (.ics) -->
+<div class="sheet habit-sheet" id="remind-sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="remind-sheet-title">
+    <div class="sheet-head">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <button class="icon-btn" type="button" data-close aria-label="Закрити">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <h2 class="habit-title" id="remind-sheet-title">Нагадування</h2>
+      <p class="note dim" id="remind-intro">Нагадування житиме у твоєму календарі як щотижнева подія. Сповіщення від самого NIVO з’являться згодом.</p>
+      <p class="habit-label" id="remind-days-label">Дні</p>
+      <div class="remind-days" id="remind-days" role="group" aria-labelledby="remind-days-label">
+        <button type="button" data-day="MO" aria-pressed="false" aria-label="Понеділок">Пн</button>
+        <button type="button" data-day="TU" aria-pressed="false" aria-label="Вівторок">Вт</button>
+        <button type="button" data-day="WE" aria-pressed="false" aria-label="Середа">Ср</button>
+        <button type="button" data-day="TH" aria-pressed="false" aria-label="Четвер">Чт</button>
+        <button type="button" data-day="FR" aria-pressed="false" aria-label="П’ятниця">Пт</button>
+        <button type="button" data-day="SA" aria-pressed="false" aria-label="Субота">Сб</button>
+        <button type="button" data-day="SU" aria-pressed="false" aria-label="Неділя">Нд</button>
+      </div>
+      <label class="field remind-time">
+        <span>Час</span>
+        <input type="time" id="remind-time" value="19:00" step="300">
+      </label>
+      <p class="note" id="remind-msg" role="status" aria-live="polite"></p>
+      <!-- Пуші (етап 2): показуються, лише коли в config.js є VAPID_PUBLIC_KEY -->
+      <div class="push-box" id="push-box" hidden>
+        <div class="push-row">
+          <span class="push-label" id="push-label">Сповіщення від NIVO</span>
+          <button class="push-switch" type="button" id="push-switch" role="switch" aria-checked="false" aria-labelledby="push-label"><span aria-hidden="true"></span></button>
+        </div>
+        <p class="note dim" id="push-note" role="status" aria-live="polite"></p>
+        <button class="push-link" type="button" id="push-install" hidden>Як встановити</button>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary" type="button" id="btn-remind-ics">Додати в календар</button>
+    </div>
+  </div>
+</div>
+
+<!-- Шторка встановлення на iPhone/iPad: там немає системного запиту, лише «Поділитися» → «На екран „Додому“» -->
+<div class="sheet" id="install-sheet" hidden>
+  <div class="sheet-backdrop" id="install-sheet-backdrop"></div>
+  <div class="sheet-panel install-sheet-panel" id="install-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="install-sheet-title">
+    <div class="sheet-head" id="install-sheet-head">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <button class="icon-btn" id="install-sheet-close" type="button" aria-label="Закрити інструкцію">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <h2 class="install-sheet-title" id="install-sheet-title">Додай NIVO на екран «Додому»</h2>
+      <ol class="install-steps">
+        <li>
+          <span class="install-num" aria-hidden="true">1</span>
+          <span>Торкнись <b>«Поділитися»</b>
+            <svg class="install-ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 17.5 10H16"/></g></svg>
+            у панелі браузера</span>
+        </li>
+        <li>
+          <span class="install-num" aria-hidden="true">2</span>
+          <span>Обери <b>«На екран „Додому“»</b>
+            <svg class="install-ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></g></svg>
+            — якщо не видно, прокрути список донизу</span>
+        </li>
+        <li>
+          <span class="install-num" aria-hidden="true">3</span>
+          <span>Торкнись <b>«Додати»</b> угорі праворуч</span>
+        </li>
+      </ol>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary" id="install-sheet-ok" type="button">Зрозуміло</button>
+    </div>
+  </div>
+</div>
+
+<!-- Шторка сфери англійської: обирається з меню аватара або з рядка «Сфера» на головній -->
+<div class="sheet habit-sheet" id="domain-sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="domain-sheet-title">
+    <div class="sheet-head">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <button class="icon-btn" type="button" data-close aria-label="Закрити">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <h2 class="habit-title" id="domain-sheet-title">Сфера англійської</h2>
+      <p class="note dim">Граматика та сама, змінюються приклади й лексика.</p>
+      <div class="domain-opts" id="domain-opts" role="radiogroup" aria-labelledby="domain-sheet-title">
+        <button type="button" role="radio" data-domain="general" aria-checked="false"><b>Загальна</b><span>усі приклади впереміш</span></button>
+        <button type="button" role="radio" data-domain="it" aria-checked="false"><b>IT</b><span>код, релізи, команда</span></button>
+        <button type="button" role="radio" data-domain="business" aria-checked="false"><b>Робота і бізнес</b><span>зустрічі, листи, клієнти</span></button>
+        <button type="button" role="radio" data-domain="travel" aria-checked="false"><b>Подорожі</b><span>дорога, готелі, нові місця</span></button>
+        <button type="button" role="radio" data-domain="daily" aria-checked="false"><b>Побут</b><span>дім, покупки, люди поруч</span></button>
+      </div>
+      <p class="note dim domain-note">Понад половину звичайної сесії — приклади з цієї сфери, якщо їх вистачає на твоєму рівні. На рівень це не впливає.</p>
+      <p class="note domain-thin" id="domain-thin" role="status" aria-live="polite" hidden></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary" type="button" data-close>Готово</button>
+    </div>
+  </div>
+</div>
+
 <!-- ЕКРАН: підсумок -->
 <section id="screen-result" class="screen">
   <div class="shell narrow">
@@ -289,6 +492,7 @@
       <p class="eyebrow" id="res-eyebrow">Сесію завершено</p>
       <h1 class="result-score" id="res-score">0 / 15</h1>
       <p class="result-line" id="res-line"></p>
+      <p class="note res-goal" id="res-goal" hidden></p>
       <div id="res-breakdown" class="res-breakdown"></div>
       <div id="res-theory" class="res-theory" hidden></div>
       <button class="btn primary" id="btn-again">Ще одна сесія</button>

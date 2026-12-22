@@ -65,7 +65,14 @@ self.addEventListener("fetch", (e) => {
   if (req.mode === "navigate") {
     e.respondWith(
       fetch(req)
-        .then((res) => { caches.open(CACHE).then((c) => c.put("index.html", res.clone())); return res; })
+        .then((res) => {
+          // Як офлайн-оболонку зберігаємо лише сам застосунок (/ або index.html) і лише 200:
+          // інакше theory.html, check.html чи 404 підмінили б index.html у кеші
+          const p = url.pathname;
+          const isApp = p.endsWith("/") || p.endsWith("/index.html");
+          if (isApp && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put("index.html", copy)); }
+          return res;
+        })
         .catch(() => caches.match("index.html").then((r) => r || caches.match(".")))
     );
     return;
@@ -75,7 +82,7 @@ self.addEventListener("fetch", (e) => {
   if (url.pathname.includes("/banks/") || url.pathname.includes("/theory/")) {
     e.respondWith(
       fetch(req)
-        .then((res) => { caches.open(CACHE).then((c) => c.put(req, res.clone())); return res; })
+        .then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; })
         .catch(() => caches.match(req))
     );
     return;
@@ -85,7 +92,46 @@ self.addEventListener("fetch", (e) => {
   // Офлайн — з кешу.
   e.respondWith(
     fetch(req)
-      .then((res) => { if (res.ok) caches.open(CACHE).then((c) => c.put(req, res.clone())); return res; })
+      .then((res) => {
+        // clone — синхронно, до віддачі: коли браузер почне читати тіло, клонувати вже пізно
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+        return res;
+      })
       .catch(() => caches.match(req))
+  );
+});
+
+/* ---------- пуші-нагадування ----------
+   Payload від Edge Function send-reminders: { title, body, tag }. Порожній або
+   не-JSON пуш теж показуємо — інакше браузер покаже своє «сайт оновився у фоні».
+   tag збирає нагадування в одне: нове замінює старе, а не нашаровується.
+   Клік відкриває застосунок у межах scope цього SW (той самий сайт, з якого
+   підписались) або фокусує вже відкриту вкладку. */
+self.addEventListener("push", (e) => {
+  let data = {};
+  try { data = e.data ? e.data.json() : {}; } catch (err) { data = { body: e.data ? e.data.text() : "" }; }
+  const title = data.title || "NIVO";
+  e.waitUntil(self.registration.showNotification(title, {
+    body: data.body || "10 хвилин англійської — почнемо?",
+    icon: "favicon/icon-192.png",
+    badge: "favicon/favicon-32.png",
+    tag: data.tag || "nivo-reminder",
+    renotify: false,
+    lang: "uk",
+    data: { url: self.registration.scope }
+  }));
+});
+
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const scope = self.registration.scope;
+  let url = (e.notification.data && e.notification.data.url) || scope;
+  if (!String(url).startsWith(scope)) url = scope;   // лише свій сайт
+  e.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+      const open = list.find((c) => c.url.startsWith(scope));
+      if (open) return open.focus();
+      return self.clients.openWindow(url);
+    })
   );
 });

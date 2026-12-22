@@ -1,0 +1,42 @@
+{
+  "pkg": "nivo-react",
+  "globalName": "Nivo",
+  "shape": "storybook",
+  "storybookConfigDir": ".storybook",
+  "storybookStatic": ".design-sync/sb-reference",
+  "buildCmd": "node .design-sync/react/build.mjs",
+  "entry": ".design-sync/react/dist/index.js",
+  "cssEntry": "dist/style.css",
+  "titleMap": {
+    "Button": null,
+    "ExportModal": null,
+    "Field": null,
+    "LevelMenu": null,
+    "LevelPicker": null,
+    "LevelToast": null,
+    "LevelUp": null,
+    "LockSwitch": null,
+    "Logo": null,
+    "Note": null,
+    "Екрани": null,
+    "Segmented": null,
+    "StatBlock": null
+  },
+  "overrides": {
+    "QuestionCard": {
+      "cardMode": "column"
+    },
+    "Progress": {
+      "cardMode": "column"
+    },
+    "LevelBadge": {
+      "cardMode": "column"
+    },
+    "CategoryBar": {
+      "cardMode": "column"
+    }
+  },
+  "docsDir": "docs",
+  "guidelinesGlob": [],
+  "readmeHeader": ".design-sync/conventions.md"
+}
