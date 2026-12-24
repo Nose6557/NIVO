@@ -432,7 +432,7 @@ async function openTheoryList() {
 }
 
 function renderTheoryList(weak) {
-  $("btn-tense-map").hidden = !THEORY.some(c => c.category === "tenses");
+  $("th-map").hidden = !THEORY.some(c => c.category === "tenses");
   const lv = window.Level ? Level.current().level : null;
   if (theoryFilter === undefined) theoryFilter = lv || null;
   const weakCount = THEORY.filter(c => cardIsWeak(c, weak)).length;
@@ -606,12 +606,18 @@ function renderTenseMap(stats) {
   if (!box.children.length) box.innerHTML = '<p class="note dim">Карток про часи поки немає.</p>';
 }
 
-$("btn-tense-map").onclick = openTenseMap;
+$("th-map").appendChild(NivoUI.createNavRow({ title: "Мапа часів", onClick: openTenseMap }));
 
 /* Секція на головній: список слабких тем, а якщо їх немає — кілька тем свого рівня.
    Порядок випадковий, але сталий до перезапуску: після «назад» рядки на тих самих місцях. */
 const HOME_THEORY_ROWS = 5;
 let homeTheoryOrder = null;
+// Рівні картки для рядка списку: «B1» або «A1–B1»
+function cardLevelRange(c) {
+  const l = cardLevels(c);
+  return l.length > 1 ? l[0] + "–" + l[l.length - 1] : l[0];
+}
+
 function renderHomeTheory(weak) {
   const block = $("th-home");
   block.hidden = !THEORY.length;
@@ -634,10 +640,9 @@ function renderHomeTheory(weak) {
   const list = $("th-home-list");
   list.innerHTML = "";
   picks.slice(0, HOME_THEORY_ROWS).forEach(c => {
-    const lvls = cardLevels(c);
     list.appendChild(NivoUI.createNavRow({
       title: c.title,
-      value: lvls.length > 1 ? lvls[0] + "–" + lvls[lvls.length - 1] : lvls[0],
+      value: cardLevelRange(c),
       onClick: () => openTheory(c.id, "home")
     }));
   });
@@ -1041,14 +1046,12 @@ async function finish() {
     p.className = "note dim";
     p.textContent = PRACTICE ? "Ще раз переглянути правило:" : "Теорія до тем, де були помилки:";
     resTh.appendChild(p);
-    toShow.forEach(c => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "th-chip";
-      b.textContent = c.title;
-      b.onclick = () => openTheory(c.id, "result");
-      resTh.appendChild(b);
-    });
+    const list = document.createElement("div");
+    list.className = "nav-list";
+    toShow.forEach(c => list.appendChild(NivoUI.createNavRow({
+      title: c.title, value: cardLevelRange(c), onClick: () => openTheory(c.id, "result")
+    })));
+    resTh.appendChild(list);
   }
   resTh.hidden = !toShow.length;
   $("btn-again").textContent = PRACTICE ? "Ще раз ці вправи" : "Ще одна сесія";
